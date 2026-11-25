@@ -96,7 +96,6 @@
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 <link rel="preconnect" href="https://images.pexels.com" crossorigin />
 <link rel="preload" as="style" href="./styles.css?v=28" />
-<link rel="preload" as="image" href="https://images.pexels.com/photos/21764845/pexels-photo-21764845.jpeg?auto=compress&cs=tinysrgb&w=1920" fetchpriority="high" />
 <link rel="stylesheet" href="./styles.css?v=28" />
 <style id="uiz-critical-loader">
   html.is-preloading,html.is-preloading body{overflow:hidden!important}
@@ -217,13 +216,19 @@
       const validS = new Set(['auto', 'light', 'dark']);
       const validF = new Set(['system', 'editorial', 'geometric', 'humanist', 'swiss']);
       const validFw = new Set(['html', 'react', 'vue', 'svelte']);
-      const m = q.get('material') === 'glass' || q.get('material') === 'classic' ? q.get('material') : (localStorage.getItem('uiz-material') || 'glass');
+      if (!localStorage.getItem('uiz-default-v2')) {
+        localStorage.removeItem('uiz-material');
+        localStorage.removeItem('uiz-accent');
+        localStorage.removeItem('uiz-density');
+        localStorage.setItem('uiz-default-v2', '1');
+      }
+      const m = q.get('material') === 'glass' || q.get('material') === 'classic' ? q.get('material') : (localStorage.getItem('uiz-material') || 'classic');
       const validGb = new Set(['p1', 'p2', 'p3', 'p4', 'p5', 'rainier']);
       const gb = validGb.has(q.get('glassBg')) ? q.get('glassBg') : localStorage.getItem('uiz-glass-bg');
-      const a = validA.has(qTheme) ? qTheme : (localStorage.getItem('uiz-accent') || (m !== 'classic' ? 'mono' : 'lime'));
+      const a = validA.has(qTheme) ? qTheme : (localStorage.getItem('uiz-accent') || 'mono');
       const s = validS.has(q.get('scheme')) ? q.get('scheme') : localStorage.getItem('uiz-scheme');
       const f = validF.has(q.get('font')) ? q.get('font') : localStorage.getItem('uiz-font');
-      const d = q.get('density') === 'compact' || q.get('density') === 'comfortable' ? q.get('density') : localStorage.getItem('uiz-density');
+      const d = q.get('density') === 'compact' || q.get('density') === 'comfortable' ? q.get('density') : (localStorage.getItem('uiz-density') || 'comfortable');
       const l = q.get('loop') === 'paused' || q.get('loop') === 'running' ? q.get('loop') : localStorage.getItem('uiz-loop');
       const fw = validFw.has(q.get('fw')) ? q.get('fw') : localStorage.getItem('uiz-fw');
       if (a && a !== 'lime') r.dataset.accent = a;
@@ -232,7 +237,7 @@
       if (d === 'compact') r.dataset.density = d;
       if (l === 'paused') r.dataset.loop = l;
       if (fw && fw !== 'html') r.dataset.fw = fw;
-      if (m !== 'classic') r.dataset.material = 'glass';
+      if (m === 'glass') r.dataset.material = 'glass';
       if (gb && validGb.has(gb) && gb !== 'p1') r.dataset.glassBg = gb;
       const gc = JSON.parse(localStorage.getItem('uiz-glass-cfg') || 'null');
       if (gc && typeof gc === 'object') {
@@ -4176,8 +4181,8 @@
         <span class="dock-dot" aria-hidden="true"></span>
         <span>Theme<span class="hidden md:inline"> &amp; Fonts</span></span>
       </button>
-      <button id="glass-trigger" class="inline-flex text-footnote" type="button" popovertarget="glass-popover" aria-expanded="false" aria-controls="glass-popover" aria-pressed="true" title="Open Glass settings (Light, Refraction, Depth, Dispersion, Frost, Splay)">Glass ▾</button>
-      <button id="quick-glass-bg" class="inline-flex text-footnote" type="button" title="Switch Glass background (Vista I–V, Mt. Rainier)" aria-label="Glass background: Vista I">BG: Vista I</button>
+      <button id="glass-trigger" class="inline-flex text-footnote" type="button" popovertarget="glass-popover" aria-expanded="false" aria-controls="glass-popover" aria-pressed="false" title="Open Glass settings (Light, Refraction, Depth, Dispersion, Frost, Splay)">Glass ▾</button>
+      <button id="quick-glass-bg" class="inline-flex text-footnote" type="button" hidden title="Switch Glass background (Vista I–V, Mt. Rainier)" aria-label="Glass background: Vista I">BG: Vista I</button>
       <button id="quick-fw" class="inline-flex font-mono text-footnote" type="button" title="Switch copy framework (HTML, React TSX, Vue, Svelte)" aria-label="Copy framework: HTML">HTML</button>
     </div>
     <span role="separator" aria-orientation="vertical"></span>
@@ -4212,12 +4217,12 @@
     <div class="grid gap-2">
       <p class="sec text-footnote font-semibold uppercase tracking-wide">Main Color Theme</p>
       <div class="grid grid-cols-3 gap-2" role="group" aria-label="Main color theme">
-        <button class="swatch-btn" type="button" data-set-accent="lime" aria-pressed="true"><span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:#65a30d"></span>Olive</button>
+        <button class="swatch-btn" type="button" data-set-accent="lime" aria-pressed="false"><span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:#65a30d"></span>Olive</button>
         <button class="swatch-btn" type="button" data-set-accent="blue" aria-pressed="false"><span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:#0066cc"></span>Cobalt</button>
         <button class="swatch-btn" type="button" data-set-accent="indigo" aria-pressed="false"><span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:#4338ca"></span>Indigo</button>
         <button class="swatch-btn" type="button" data-set-accent="ember" aria-pressed="false"><span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:#d97706"></span>Ember</button>
         <button class="swatch-btn" type="button" data-set-accent="rose" aria-pressed="false"><span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:#be123c"></span>Rose</button>
-        <button class="swatch-btn" type="button" data-set-accent="mono" aria-pressed="false"><span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:#52525b"></span>Mono</button>
+        <button class="swatch-btn" type="button" data-set-accent="mono" aria-pressed="true"><span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:#52525b"></span>Mono</button>
       </div>
     </div>
 
@@ -4233,8 +4238,8 @@
     <div class="grid gap-2">
       <p class="sec text-footnote font-semibold uppercase tracking-wide">Surface Material</p>
       <div class="seg" role="group" aria-label="Surface material">
-        <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-material="classic" aria-pressed="false">Classic</button>
-        <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-material="glass" aria-pressed="true">Liquid Glass</button>
+        <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-material="classic" aria-pressed="true">Classic</button>
+        <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-material="glass" aria-pressed="false">Liquid Glass</button>
       </div>
       <div class="grid grid-cols-2 gap-2 pt-1" role="group" aria-label="Glass background image">
         <button class="swatch-btn" type="button" data-set-glass-bg="p1" aria-pressed="true"><span class="h-4 w-4 rounded-md shrink-0 border border-sep bg-cover bg-center" style="background-image:url('https://images.pexels.com/photos/21764845/pexels-photo-21764845.jpeg?auto=compress&cs=tinysrgb&w=120')"></span>Vista I</button>
@@ -4303,7 +4308,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button id="glass-active-switch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Toggle Liquid Glass"></button>
+        <button id="glass-active-switch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Toggle Liquid Glass"></button>
         <button id="glass-reset" class="btn btn-secondary !min-h-[2rem] px-2.5 text-footnote" type="button">Reset</button>
       </div>
     </div>
@@ -6502,13 +6507,13 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('uiz-glass-bg', studioState.glassBg);
         const u = new URL(location.href);
         const revT = { lime: 'olive', blue: 'cobalt' };
-        if (studioState.accent !== 'lime') u.searchParams.set('theme', revT[studioState.accent] || studioState.accent); else u.searchParams.delete('theme');
+        if (studioState.accent !== 'mono') u.searchParams.set('theme', revT[studioState.accent] || studioState.accent); else u.searchParams.delete('theme');
         if (studioState.scheme !== 'auto') u.searchParams.set('scheme', studioState.scheme); else u.searchParams.delete('scheme');
         if (studioState.font !== 'system') u.searchParams.set('font', studioState.font); else u.searchParams.delete('font');
         if (studioState.density !== 'comfortable') u.searchParams.set('density', studioState.density); else u.searchParams.delete('density');
         if (studioState.loopPaused) u.searchParams.set('loop', 'paused'); else u.searchParams.delete('loop');
         if (studioState.fw !== 'html') u.searchParams.set('fw', studioState.fw); else u.searchParams.delete('fw');
-        if (studioState.material === 'classic') u.searchParams.set('material', 'classic'); else u.searchParams.delete('material');
+        if (studioState.material === 'glass') u.searchParams.set('material', 'glass'); else u.searchParams.delete('material');
         if (studioState.glassBg !== 'p1') u.searchParams.set('glassBg', studioState.glassBg); else u.searchParams.delete('glassBg');
         history.replaceState(null, '', u);
       } catch {}
@@ -6674,7 +6679,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   if (resetStudioBtn) {
-    resetStudioBtn.addEventListener('click', () => applyStudio({ accent: 'mono', scheme: 'auto', font: 'system', density: 'comfortable', loopPaused: false, fw: 'html', material: 'glass', glassBg: 'p1' }, 'Studio preferences reset to White / Mono Liquid Glass'));
+    resetStudioBtn.addEventListener('click', () => applyStudio({ accent: 'mono', scheme: 'auto', font: 'system', density: 'comfortable', loopPaused: false, fw: 'html', material: 'classic', glassBg: 'p1' }, 'Studio preferences reset to Mono · Classic · Comfortable'));
   }
   const exportCssBtn = $('#studio-export-css');
   if (exportCssBtn) {
