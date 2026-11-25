@@ -155,7 +155,7 @@
 
   /* ---------- Cards (:where keeps specificity at 0 so Tailwind utilities like flex-row always win) ---------- */
   :where(.card) { display:flex; flex-direction:column; gap:var(--card-gap); }
-  .card { position:relative; min-width:0; padding:var(--card-pad); border-radius:var(--r-card); background:var(--surface); overflow:hidden; contain:layout style paint; transition:box-shadow .24s ease-out, border-color .24s ease-out; }
+  .card { position:relative; min-width:0; padding:var(--card-pad); border-radius:var(--r-card); background:var(--surface); overflow:hidden; contain:layout style; transition:box-shadow .24s ease-out, border-color .24s ease-out; }
   @media (prefers-reduced-motion: no-preference) { html:not(.motion) .card { transition:transform .24s ease-out, box-shadow .24s ease-out, border-color .24s ease-out; } }
   .card.ink { background:var(--ink); color:#fff; }
   html[data-scheme="dark"] .card.ink { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.14); }
@@ -1520,13 +1520,7 @@
     .sc-gta-sweep, .sc-gta-glint, .sc-bank-badge, .sc-curve-line, .sc-wanted-stars, .sc-key-btn, .sc-store-bar { animation:none !important; }
   }
 
-  /* ================= PERFORMANCE: Off-screen section containment & Consent Mode v2 Banner ================= */
-  /* Strictly below-the-fold sections use content-visibility:auto paired with accurate rem contain-intrinsic-size (never applied to above-the-fold .bento) */
-  .widgets { content-visibility:auto; contain-intrinsic-size:auto none auto 493rem; }
-  .seo-bento { content-visibility:auto; contain-intrinsic-size:auto none auto 192rem; }
-  .showcase-bento { content-visibility:auto; contain-intrinsic-size:auto none auto 621rem; }
-  .gta-bento { content-visibility:auto; contain-intrinsic-size:auto none auto 45.5rem; }
-
+  /* ================= Consent Mode v2 Banner ================= */
   .uiz-consent {
     position:fixed; left:50%; bottom:calc(max(1rem, env(safe-area-inset-bottom)) + 4.5rem); z-index:94;
     transform:translateX(-50%); width:min(36rem, calc(100vw - 1.5rem));
