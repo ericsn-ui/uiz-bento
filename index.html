@@ -95,20 +95,28 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-<link rel="preload" as="style" href="./styles.css?v=26" />
+<link rel="preload" as="style" href="./styles.css?v=27" />
 <link rel="preload" as="image" href="https://images.pexels.com/photos/21764845/pexels-photo-21764845.jpeg?auto=compress&cs=tinysrgb&w=1920" fetchpriority="high" />
-<link rel="stylesheet" href="./styles.css?v=26" />
+<link rel="stylesheet" href="./styles.css?v=27" />
 <style id="uiz-critical-loader">
-  #uiz-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:1.5rem;background:rgba(10,12,18,.88);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);color:#fff;opacity:1;visibility:visible;transition:opacity .32s cubic-bezier(.16,1,.3,1),visibility .32s ease}
-  #uiz-preloader.is-glass{background:rgba(12,16,26,.58)}
-  #uiz-preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
-  .uiz-pl-card{display:grid;gap:.875rem;justify-items:center;text-align:center;width:min(21rem,calc(100vw - 2rem));padding:1.5rem;border-radius:1.75rem;border:1px solid rgba(255,255,255,.24);background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 60px -18px rgba(0,0,0,.6);color:#fff}
-  @supports (corner-shape: squircle){.uiz-pl-card,.uiz-pl-mark{corner-shape:squircle}}
-  .uiz-pl-mark{display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:1rem;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.36);font:700 .8125rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
-  .uiz-pl-track{width:100%;height:.375rem;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
-  .uiz-pl-bar{width:24%;height:100%;border-radius:999px;background:#fff;transition:width .28s cubic-bezier(.16,1,.3,1)}
-  @media (prefers-reduced-motion:reduce){#uiz-preloader,.uiz-pl-bar{transition:none}}
+  html.is-preloading,html.is-preloading body{overflow:hidden!important}
+  #uiz-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(120% 90% at 50% 100%,#141824 0%,#090b10 56%,#050608 100%);color:#fff;transform:translate3d(0,0,0);box-shadow:0 36px 96px rgba(0,0,0,.82);will-change:transform;visibility:visible;pointer-events:auto;transition:transform .82s cubic-bezier(.76,0,.24,1),visibility 0s linear .84s}
+  #uiz-preloader.is-glass{background:radial-gradient(130% 95% at 50% 100%,#1a273c 0%,#0d1422 52%,#060911 100%)}
+  #uiz-preloader::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);pointer-events:none}
+  #uiz-preloader.is-entering{transition:transform .42s cubic-bezier(.16,1,.3,1),visibility 0s linear 0s;transform:translate3d(0,0,0);visibility:visible;pointer-events:auto}
+  #uiz-preloader.is-lifted{transform:translate3d(0,-106%,0);pointer-events:none;visibility:hidden}
+  .uiz-pl-stage{display:grid;gap:1rem;justify-items:center;text-align:center;width:min(24rem,calc(100vw - 2rem));transition:opacity .32s cubic-bezier(.4,0,.2,1),transform .42s cubic-bezier(.4,0,.2,1)}
+  #uiz-preloader.is-stage-out .uiz-pl-stage{opacity:0;transform:translate3d(0,-28px,0) scale(.97)}
+  .uiz-pl-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+  .uiz-pl-dot{width:.45rem;height:.45rem;border-radius:999px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.9)}
+  .uiz-pl-counter{display:flex;align-items:baseline;justify-content:center;gap:.35rem;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,system-ui,sans-serif);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.04em}
+  .uiz-pl-num{font-size:clamp(3rem,9vw,4.75rem);font-weight:800}
+  .uiz-pl-den{font-size:clamp(1.125rem,3vw,1.5rem);font-weight:600;opacity:.48}
+  .uiz-pl-track{width:100%;height:.25rem;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+  .uiz-pl-bar{width:6%;height:100%;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.72),#fff);will-change:width}
+  @media (prefers-reduced-motion:reduce){#uiz-preloader{transition:opacity .18s ease,visibility 0s linear .2s;transform:none!important}#uiz-preloader.is-lifted{opacity:0;transform:none!important}.uiz-pl-stage,.uiz-pl-bar{transition:none}}
 </style>
+<script>document.documentElement.classList.add('is-preloading');</script>
 <script>
   /* Google Tag (GA4 / Google Ads) + Consent Mode v2 (non-blocking, privacy-first) */
   window.UIZ_GA_ID = 'G-XXXXXXXXXX'; /* Replace with your real GA4 Measurement ID (G-...) */
@@ -250,12 +258,13 @@
      ============================================================ -->
 <body class="bg-bg font-sans text-label antialiased">
   <div id="uiz-preloader" role="status" aria-live="polite" aria-label="Loading UIzBENTO cards">
-    <div class="uiz-pl-card">
-      <div class="uiz-pl-mark" aria-hidden="true">ZDS</div>
-      <div>
-        <p id="uiz-pl-title" class="text-headline font-bold">ZDS · UIZ Bento</p>
-        <p id="uiz-pl-sub" class="text-footnote opacity-75 mt-0.5">Loading 203 interactive cards…</p>
+    <div class="uiz-pl-stage">
+      <div class="uiz-pl-badge"><span class="uiz-pl-dot" aria-hidden="true"></span><span id="uiz-pl-title">ZDS · UIZ BENTO</span></div>
+      <div class="uiz-pl-counter" aria-hidden="true">
+        <span id="uiz-pl-count" class="uiz-pl-num">000</span>
+        <span id="uiz-pl-total" class="uiz-pl-den">/ 203</span>
       </div>
+      <p id="uiz-pl-sub" class="text-footnote opacity-75">Loading all 203 interactive cards…</p>
       <div class="uiz-pl-track" aria-hidden="true"><div id="uiz-pl-bar" class="uiz-pl-bar"></div></div>
     </div>
   </div>
@@ -4070,8 +4079,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yieldToMain = () => ('scheduler' in window && 'yield' in scheduler) ? scheduler.yield() : new Promise(r => setTimeout(r, 0));
 
-  /* ---------- Preloader & Glass Surface Pre-decoder ---------- */
-  const preloader = $('#uiz-preloader'), plTitle = $('#uiz-pl-title'), plSub = $('#uiz-pl-sub'), plBar = $('#uiz-pl-bar');
+  /* ---------- Cinematic Curtain Lift Preloader & Glass Surface Pre-decoder ---------- */
+  const preloader = $('#uiz-preloader'), plTitle = $('#uiz-pl-title'), plSub = $('#uiz-pl-sub'), plBar = $('#uiz-pl-bar'),
+        plCount = $('#uiz-pl-count'), plTotal = $('#uiz-pl-total');
+  const TOTAL_CARDS = $$('.card', primary).length || 203;
+  if (plTotal) plTotal.textContent = `/ ${TOTAL_CARDS}`;
   const GB_URLS = {
     p1: 'https://images.pexels.com/photos/21764845/pexels-photo-21764845.jpeg?auto=compress&cs=tinysrgb&w=1920',
     p2: 'https://images.pexels.com/photos/16276584/pexels-photo-16276584.jpeg?auto=compress&cs=tinysrgb&w=1920',
@@ -4081,7 +4093,7 @@ document.addEventListener('DOMContentLoaded', () => {
     rainier: 'https://images.unsplash.com/photo-1794942367964-36710f065129?auto=format&fit=crop&w=1920&q=85'
   };
   const decodedBgs = new Set();
-  const preloadBackdrop = (url, maxMs = 600) => new Promise(resolve => {
+  const preloadBackdrop = (url, maxMs = 2000) => new Promise(resolve => {
     if (!url || decodedBgs.has(url)) { resolve(true); return; }
     let done = false;
     const finish = ok => { if (done) return; done = true; if (ok) decodedBgs.add(url); resolve(ok); };
@@ -4092,45 +4104,101 @@ document.addEventListener('DOMContentLoaded', () => {
     img.onerror = () => { clearTimeout(t); finish(false); };
     img.src = url;
   });
-  let preloaderSeq = 0;
-  const setPreloader = (pct, title, sub, isGlass = false) => {
+  let preloaderSeq = 0, displayedPct = 0, targetPct = 12, countRaf = 0;
+  const paintCurtainCount = pct => {
+    const clamped = Math.max(0, Math.min(100, pct));
+    const n = Math.round((clamped / 100) * TOTAL_CARDS);
+    if (plCount) plCount.textContent = String(n).padStart(3, '0');
+    if (plBar) plBar.style.width = `${Math.max(4, clamped)}%`;
+  };
+  const tickCurtainProgress = () => {
+    countRaf = 0;
+    const diff = targetPct - displayedPct;
+    if (Math.abs(diff) < 0.6) {
+      displayedPct = targetPct;
+      paintCurtainCount(displayedPct);
+      return;
+    }
+    displayedPct += diff * 0.22;
+    paintCurtainCount(displayedPct);
+    countRaf = requestAnimationFrame(tickCurtainProgress);
+  };
+  const setPreloader = (pct, title, sub, isGlass = false, entering = false) => {
     if (!preloader) return;
     if (title && plTitle) plTitle.textContent = title;
     if (sub && plSub) plSub.textContent = sub;
-    if (plBar) plBar.style.width = `${pct}%`;
+    targetPct = Math.max(targetPct, pct);
+    if (reduceMotion) { displayedPct = targetPct; paintCurtainCount(displayedPct); }
+    else if (!countRaf) countRaf = requestAnimationFrame(tickCurtainProgress);
     preloader.classList.toggle('is-glass', isGlass);
-    preloader.classList.remove('is-done');
+    preloader.classList.remove('is-stage-out', 'is-lifted');
+    if (entering) preloader.classList.add('is-entering');
+    else preloader.classList.remove('is-entering');
+    root.classList.add('is-preloading');
   };
-  const hidePreloader = () => {
-    if (!preloader) return;
-    if (plBar) plBar.style.width = '100%';
-    requestAnimationFrame(() => {
-      preloader.classList.add('is-done');
+  const liftCurtain = async (seq) => {
+    if (!preloader || (seq !== undefined && seq !== preloaderSeq)) return;
+    if (countRaf) { cancelAnimationFrame(countRaf); countRaf = 0; }
+    targetPct = 100; displayedPct = 100;
+    paintCurtainCount(100);
+    if (plSub) plSub.textContent = `All ${TOTAL_CARDS} cards ready`;
+    if (reduceMotion) {
+      preloader.classList.remove('is-entering');
+      preloader.classList.add('is-stage-out', 'is-lifted');
+      root.classList.remove('is-preloading');
       onRevealInView?.();
-    });
+      return;
+    }
+    await new Promise(r => setTimeout(r, 120));
+    if (seq !== undefined && seq !== preloaderSeq) return;
+    preloader.classList.remove('is-entering');
+    preloader.classList.add('is-stage-out');
+    await new Promise(r => setTimeout(r, 140));
+    if (seq !== undefined && seq !== preloaderSeq) return;
+    root.classList.remove('is-preloading');
+    preloader.classList.add('is-lifted');
+    onRevealInView?.();
   };
+  const waitEagerCardImages = (maxMs = 2200) => new Promise(resolve => {
+    const imgs = $$('img', primary).filter(img => {
+      if (img.complete && img.naturalWidth > 0) return false;
+      const lazy = img.getAttribute('loading') === 'lazy';
+      return !lazy || img.getBoundingClientRect().top < innerHeight * 1.8;
+    });
+    if (!imgs.length) { resolve(); return; }
+    let left = imgs.length, done = false;
+    const finish = () => { if (done) return; done = true; resolve(); };
+    const timer = setTimeout(finish, maxMs);
+    const step = () => { if (--left <= 0) { clearTimeout(timer); finish(); } };
+    imgs.forEach(img => {
+      if (img.complete) step();
+      else {
+        img.addEventListener('load', step, { once: true });
+        img.addEventListener('error', step, { once: true });
+      }
+    });
+  });
   const bootStartedAt = performance.now();
   const runGlassTransition = async (bgKey, title, sub, applyFn) => {
     const seq = ++preloaderSeq;
     const url = GB_URLS[bgKey] || GB_URLS.p1;
-    if (!reduceMotion) setPreloader(28, title, sub, true);
-    const decodePromise = preloadBackdrop(url, 700);
-    await new Promise(r => requestAnimationFrame(r));
+    const glassFailsafe = setTimeout(() => liftCurtain(seq), 2200);
+    displayedPct = 0; targetPct = 0;
+    paintCurtainCount(0);
+    setPreloader(34, title, sub, true, true);
+    await new Promise(r => setTimeout(r, reduceMotion ? 0 : 150));
+    if (seq !== preloaderSeq) { clearTimeout(glassFailsafe); return; }
     applyFn();
-    if (seq !== preloaderSeq) return;
-    if (!reduceMotion && plBar) plBar.style.width = '78%';
+    setPreloader(80, title, sub, true, true);
     await Promise.all([
-      decodePromise,
-      reduceMotion ? Promise.resolve() : new Promise(r => setTimeout(r, 340))
+      preloadBackdrop(url, 900),
+      reduceMotion ? Promise.resolve() : new Promise(r => setTimeout(r, 260))
     ]);
-    if (seq === preloaderSeq) {
-      if (!reduceMotion && plBar) plBar.style.width = '100%';
-      await new Promise(r => setTimeout(r, reduceMotion ? 0 : 90));
-      if (seq === preloaderSeq) hidePreloader();
-    }
+    clearTimeout(glassFailsafe);
+    if (seq === preloaderSeq) await liftCurtain(seq);
   };
-  setPreloader(48, 'ZDS · UIZ Bento', 'Loading 203 interactive cards…', root.dataset.material === 'glass');
-  setTimeout(hidePreloader, 1800);
+  setPreloader(32, 'ZDS · UIZ BENTO', `Loading all ${TOTAL_CARDS} interactive cards…`, root.dataset.material === 'glass', false);
+  const bootFailsafe = setTimeout(() => liftCurtain(0), 4200);
 
   /* ---------- Consent Mode v2 Banner ---------- */
   const consentBanner = $('#uiz-consent'), consentAccept = $('#consent-accept'), consentEssential = $('#consent-essential');
@@ -4426,6 +4494,16 @@ document.addEventListener('DOMContentLoaded', () => {
   loop.insertBefore(before, primary);
   loop.appendChild(after);
   const copies = [before, primary, after];
+
+  /* Viewport-scoped Liquid Glass blur: activate backdrop-filter only within 500px of viewport (prevents 609-card GPU stall) */
+  if ('IntersectionObserver' in window) {
+    const glassIo = new IntersectionObserver(entries => {
+      for (const e of entries) e.target.classList.toggle('in-view', e.isIntersecting);
+    }, { rootMargin: '500px 0px' });
+    $$('.card', loop).forEach(c => glassIo.observe(c));
+  } else {
+    $$('.card', loop).forEach(c => c.classList.add('in-view'));
+  }
 
   /* Assign unique anchor names & IDs to every dropdown across all 3 copies */
   $$('.dd-wrap', loop).forEach((wrap, i) => {
@@ -6801,22 +6879,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* Complete initial preloader cleanly after active backdrop decode + smooth progress finish */
+  /* Cinematic Curtain Lift: wait until all cards, eager media, fonts & Glass backdrop are loaded */
   (async () => {
     const initSeq = preloaderSeq;
-    if (root.dataset.material === 'glass') {
-      setPreloader(76, 'ZDS · UIZ Bento', 'Preparing 203 Liquid Glass cards…', true);
-      await preloadBackdrop(GB_URLS[studioState.glassBg] || GB_URLS.p1, 650);
-    }
+    const isGlass = root.dataset.material === 'glass';
+    setPreloader(58, 'ZDS · UIZ BENTO', `Hydrating ${TOTAL_CARDS} Bento cards & layout…`, isGlass, false);
+    const winLoad = document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise(r => { window.addEventListener('load', r, { once: true }); setTimeout(r, 2600); });
+    const fontsReady = document.fonts?.ready
+      ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1400))])
+      : Promise.resolve();
+    const bgReady = isGlass
+      ? preloadBackdrop(GB_URLS[studioState.glassBg] || GB_URLS.p1, 2200)
+      : Promise.resolve();
+    await Promise.all([winLoad, fontsReady]);
+    if (initSeq !== preloaderSeq) return;
+    setPreloader(84, 'ZDS · UIZ BENTO', isGlass ? 'Decoding Liquid Glass optics & card media…' : 'Decoding card media & animations…', isGlass, false);
+    await Promise.all([waitEagerCardImages(2000), bgReady]);
     await yieldToMain();
-    const minMs = reduceMotion ? 0 : 480;
+    const minMs = reduceMotion ? 0 : 720;
     const waitLeft = Math.max(0, minMs - (performance.now() - bootStartedAt));
     if (waitLeft > 0) await new Promise(r => setTimeout(r, waitLeft));
-    if (initSeq === preloaderSeq) {
-      if (!reduceMotion && plBar) plBar.style.width = '100%';
-      await new Promise(r => setTimeout(r, reduceMotion ? 0 : 100));
-      if (initSeq === preloaderSeq) hidePreloader();
-    }
+    clearTimeout(bootFailsafe);
+    if (initSeq === preloaderSeq) await liftCurtain(initSeq);
   })();
 });
 </script>

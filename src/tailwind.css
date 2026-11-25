@@ -164,13 +164,13 @@
   .ink .pill { background:var(--ink-tile); color:#fff; }
   .ink .tile { background:var(--ink-tile); }
   .ink .hl { color:var(--hl); }
-  .card-copy-btn { position:absolute; top:.75rem; right:.75rem; z-index:8; display:inline-flex; align-items:center; justify-content:center; gap:.3rem; width:auto; height:2rem; min-width:2rem; padding:0 .5rem; border-radius:999px; font-size:.75rem; font-weight:600; line-height:1; background:color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter:blur(12px) saturate(1.4); -webkit-backdrop-filter:blur(12px) saturate(1.4); border:1px solid var(--sep); box-shadow:0 4px 14px rgba(0,0,0,.08); color:var(--label); cursor:pointer; opacity:0; pointer-events:none; transform:translate3d(8px,-4px,0) scale(.85); filter:blur(4px); transition:opacity .28s cubic-bezier(.16,1,.3,1), transform .34s cubic-bezier(.16,1,.3,1), filter .28s cubic-bezier(.16,1,.3,1), background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .22s ease; }
+  .card-copy-btn { position:absolute; top:.75rem; right:.75rem; z-index:8; display:inline-flex; align-items:center; justify-content:center; gap:.3rem; width:auto; height:2rem; min-width:2rem; padding:0 .5rem; border-radius:999px; font-size:.75rem; font-weight:600; line-height:1; background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid var(--sep); box-shadow:0 4px 14px rgba(0,0,0,.08); color:var(--label); cursor:pointer; opacity:0; pointer-events:none; transform:translate3d(6px,-3px,0) scale(.9); transition:opacity .22s cubic-bezier(.16,1,.3,1), transform .26s cubic-bezier(.16,1,.3,1), background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .22s ease; }
   .card.ink .card-copy-btn { background:rgba(24,24,27,.78); border-color:rgba(255,255,255,.18); box-shadow:0 4px 16px rgba(0,0,0,.28); color:#fff; }
-  .card:hover .card-copy-btn, .card:focus-within .card-copy-btn, .card-copy-btn.is-copied { opacity:1; pointer-events:auto; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+  .card:hover .card-copy-btn, .card:focus-within .card-copy-btn, .card-copy-btn.is-copied { opacity:1; pointer-events:auto; transform:translate3d(0,0,0) scale(1); backdrop-filter:blur(12px) saturate(1.4); -webkit-backdrop-filter:blur(12px) saturate(1.4); }
   .card-copy-btn:hover { border-color:var(--accent); box-shadow:0 6px 20px color-mix(in srgb, var(--accent) 26%, transparent); transform:translate3d(0,0,0) scale(1.06); }
   .card-copy-btn:active { transform:translate3d(0,0,0) scale(.94); }
   .card-copy-btn.is-copied { padding:0 .65rem; background:var(--accent); color:var(--on-accent); border-color:transparent; box-shadow:0 6px 20px color-mix(in srgb, var(--accent) 36%, transparent); }
-  @media (hover: none) { .card-copy-btn { opacity:.85; pointer-events:auto; transform:none; filter:none; } }
+  @media (hover: none) { .card-copy-btn { opacity:.85; pointer-events:auto; transform:none; } }
   .sec { color:var(--secondary); }
   .tile { background:var(--tile); border-radius:var(--r-inner); padding:var(--inner-pad); }
   .pill { display:inline-flex; align-items:center; gap:.25rem; border-radius:999px; background:var(--fill); padding:.125rem .625rem; font-size:.8125rem; line-height:1.375rem; font-weight:600; white-space:nowrap; }
@@ -1048,8 +1048,6 @@
     --ch:var(--chart) !important;
     color:var(--label) !important;
     background:linear-gradient(calc(135deg + var(--glass-angle)), rgba(255,255,255, calc(.28 + var(--glass-light) * .36)), rgba(255,255,255, calc(.14 + var(--glass-light) * .16))) !important;
-    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-refract));
-    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-refract));
     border:1px solid rgba(255,255,255, calc(.36 + var(--glass-light) * .42)) !important;
     box-shadow:
       inset 0 1px calc(var(--glass-depth) * .35px) rgba(255,255,255, calc(.45 + var(--glass-light) * .55)),
@@ -1057,6 +1055,11 @@
       inset 1px 0 calc(var(--glass-depth) * .45px) rgba(125,211,252, calc(var(--glass-disp) * .35)),
       inset -1px 0 calc(var(--glass-depth) * .45px) rgba(244,114,182, calc(var(--glass-disp) * .28)),
       0 calc(8px + var(--glass-depth) * .45px) calc(22px + var(--glass-depth) * .8px + var(--glass-splay)) calc(-10px + var(--glass-splay) * .35) rgba(15,23,42,.26) !important;
+  }
+  /* Only blur cards near the viewport (~16 layers instead of 609) for instant Glass switching & 60fps scroll with zero clip masks */
+  html[data-material="glass"] .card.in-view {
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-refract));
+    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-refract));
   }
   html[data-material="glass"][data-scheme="dark"] .card,
   html[data-material="glass"][data-scheme="dark"] .card.ink,
