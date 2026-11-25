@@ -155,7 +155,7 @@
 
   /* ---------- Cards (:where keeps specificity at 0 so Tailwind utilities like flex-row always win) ---------- */
   :where(.card) { display:flex; flex-direction:column; gap:var(--card-gap); }
-  .card { position:relative; min-width:0; padding:var(--card-pad); border-radius:var(--r-card); background:var(--surface); overflow:hidden; contain:layout style; transition:box-shadow .24s ease-out, border-color .24s ease-out; }
+  .card { position:relative; min-width:0; padding:var(--card-pad); border-radius:var(--r-card); background:var(--surface); overflow:hidden; contain:layout style paint; transition:box-shadow .24s ease-out, border-color .24s ease-out; }
   @media (prefers-reduced-motion: no-preference) { html:not(.motion) .card { transition:transform .24s ease-out, box-shadow .24s ease-out, border-color .24s ease-out; } }
   .card.ink { background:var(--ink); color:#fff; }
   html[data-scheme="dark"] .card.ink { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.14); }
@@ -1518,6 +1518,39 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sc-gta-sweep, .sc-gta-glint, .sc-bank-badge, .sc-curve-line, .sc-wanted-stars, .sc-key-btn, .sc-store-bar { animation:none !important; }
+  }
+
+  /* ================= PERFORMANCE: Off-screen section containment & Consent Mode v2 Banner ================= */
+  /* Strictly below-the-fold sections use content-visibility:auto paired with accurate rem contain-intrinsic-size (never applied to above-the-fold .bento) */
+  .widgets { content-visibility:auto; contain-intrinsic-size:auto none auto 493rem; }
+  .seo-bento { content-visibility:auto; contain-intrinsic-size:auto none auto 192rem; }
+  .showcase-bento { content-visibility:auto; contain-intrinsic-size:auto none auto 621rem; }
+  .gta-bento { content-visibility:auto; contain-intrinsic-size:auto none auto 45.5rem; }
+
+  .uiz-consent {
+    position:fixed; left:50%; bottom:calc(max(1rem, env(safe-area-inset-bottom)) + 4.5rem); z-index:94;
+    transform:translateX(-50%); width:min(36rem, calc(100vw - 1.5rem));
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1rem;
+    padding:.875rem 1rem; border-radius:clamp(18px, var(--r-card), 26px);
+    border:1px solid var(--sep); background:color-mix(in srgb, var(--dd-bg) 94%, transparent);
+    -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%);
+    color:var(--label); box-shadow:0 18px 44px -16px rgba(0,0,0,.48);
+  }
+  .uiz-consent[hidden] { display:none !important; }
+  @supports (corner-shape: squircle) { html:not([data-corner-shape="round"]) .uiz-consent { corner-shape:squircle; } }
+  html[data-material="glass"] .uiz-consent {
+    background:rgba(255,255,255,.58); border-color:rgba(255,255,255,.62);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 20px 50px -16px rgba(0,0,0,.35);
+  }
+  html[data-material="glass"][data-scheme="dark"] .uiz-consent {
+    background:rgba(20,24,34,.72); border-color:rgba(255,255,255,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 22px 54px -16px rgba(0,0,0,.62);
+  }
+  @media (prefers-color-scheme: dark) {
+    html[data-material="glass"]:not([data-scheme="light"]) .uiz-consent {
+      background:rgba(20,24,34,.72); border-color:rgba(255,255,255,.28);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 22px 54px -16px rgba(0,0,0,.62);
+    }
   }
 
 @tailwind utilities;
