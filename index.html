@@ -95,8 +95,8 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-<link rel="preload" as="style" href="./styles.css?v=28" />
-<link rel="stylesheet" href="./styles.css?v=28" />
+<link rel="preload" as="style" href="./styles.css?v=29" />
+<link rel="stylesheet" href="./styles.css?v=29" />
 <style id="uiz-critical-loader">
   html.is-preloading,html.is-preloading body{overflow:hidden!important}
   #uiz-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(120% 90% at 50% 100%,#141824 0%,#090b10 56%,#050608 100%);color:#fff;transform:translate3d(0,0,0);box-shadow:0 36px 96px rgba(0,0,0,.82);will-change:transform;visibility:visible;pointer-events:auto;transition:transform .82s cubic-bezier(.76,0,.24,1),visibility 0s linear .84s}
@@ -499,16 +499,26 @@
         </article>
 
         <!-- 10 · Welcome -->
-        <article class="card gap-0 p-0" data-card="welcome" data-w="4" aria-label="Welcome">
-          <div class="ink flex flex-1 flex-col items-center justify-center card-pad text-center" style="background:var(--ink);color:#fff">
-            <span class="avatar !h-14 !w-14 mb-2" style="box-shadow:0 0 0 3px rgba(255,255,255,.22)"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80" alt="Alex Morgan" fetchpriority="high" decoding="async" width="56" height="56" /></span>
-            <p class="text-footnote" style="color:var(--ink-2)">Welcome back,</p>
-            <h2 class="mt-0.5 text-title1">Alex Morgan</h2>
-            <p class="hl mt-0.5 text-callout font-semibold" style="color:var(--hl)">Creative Head</p>
+        <article class="card gap-0 p-0" data-card="welcome" data-w="4" aria-label="Workspace executive profile for Alex Morgan">
+          <div class="ink flex flex-1 flex-col justify-between gap-3 card-pad" style="background:var(--ink);color:#fff">
+            <div class="flex items-center justify-between gap-2 pr-9">
+              <span class="pill !min-h-0 !py-0.5 !px-2 text-[11px] font-semibold" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.16)"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full" style="background:var(--hl)" aria-hidden="true"></i>Online · Studio</span>
+              <span class="font-mono text-[11px] tnum" style="color:var(--ink-2)" data-bind="clk">6:45 PM</span>
+            </div>
+            <div class="flex flex-col items-center text-center py-1">
+              <span class="avatar w-wel-av !h-16 !w-16 mb-2.5" style="box-shadow:0 0 0 3px rgba(255,255,255,.22)"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80" alt="Alex Morgan" fetchpriority="high" decoding="async" width="64" height="64" /></span>
+              <p class="text-[11px] uppercase tracking-[.14em]" style="color:var(--ink-2)">Welcome back</p>
+              <h2 class="mt-0.5 text-title1 leading-tight">Alex Morgan</h2>
+              <p class="hl mt-0.5 text-subhead font-semibold" style="color:var(--hl)">Creative Head · ZDS Design Systems</p>
+              <p class="mt-1 text-footnote" style="color:var(--ink-2)">14 active Bento sprints · 98% Core Web Vitals SLA</p>
+            </div>
           </div>
-          <div class="flex items-center justify-between gap-3 card-pad">
-            <div><p class="sec text-footnote">Worked Days</p><p class="text-title2 tnum">365 Days</p></div>
-            <button class="btn btn-secondary btn-icon" type="button" data-action="download-summary" aria-label="Download work summary"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></button>
+          <div class="flex items-center justify-between gap-3 border-t border-sep card-pad">
+            <div class="flex items-center gap-4">
+              <div><p class="sec text-[11px] uppercase tracking-wide">Worked Days</p><p class="text-headline font-bold tnum">365 Days</p></div>
+              <div class="border-l border-sep pl-4"><p class="sec text-[11px] uppercase tracking-wide">Streak</p><p class="text-headline font-bold tnum" style="color:var(--accent-text)">42d Live</p></div>
+            </div>
+            <button class="btn btn-secondary !min-h-[2.25rem] px-3 text-footnote font-semibold" type="button" data-action="download-summary" aria-label="Download work summary"><svg class="ic sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
           </div>
         </article>
 
@@ -538,8 +548,20 @@
         </article>
 
         <!-- 13 · Search date -->
-        <article class="card justify-center" data-card="search" data-w="4" aria-label="Search by date">
-          <label class="flex items-center gap-3"><svg class="ic sec" aria-hidden="true"><use href="#i-calendar"/></svg><span class="sr-only">Search by date</span><input class="field" type="date" data-input="date" /></label>
+        <article class="card justify-between gap-2.5" data-card="search" data-w="4" aria-label="Schedule and SEO publish date picker">
+          <div class="flex items-center justify-between gap-2 pr-9">
+            <h2 class="sec text-[11px] font-semibold uppercase tracking-[.12em]">Publish &amp; Audit Date</h2>
+            <span class="pill accent !min-h-0 !py-0.5 !px-2 font-mono text-[10px] font-semibold tnum" data-bind="wk-qtr">Q4 · W48</span>
+          </div>
+          <label class="flex items-center gap-2.5">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-tile border border-sep" aria-hidden="true"><svg class="ic sm" style="color:var(--accent-text)"><use href="#i-calendar"/></svg></span>
+            <span class="sr-only">Search attendance or publish schedule by date</span>
+            <input class="field flex-1 font-mono text-subhead tnum" type="date" data-input="date" />
+          </label>
+          <div class="sec flex items-center justify-between text-[11px] font-mono">
+            <span><span data-bind="dday">Wednesday</span> · <span data-bind="dlong">November 25</span></span>
+            <span style="color:var(--accent-text)">Live sync</span>
+          </div>
         </article>
 
         <!-- 14 · History -->
@@ -1145,8 +1167,19 @@
         </article>
 
         <!-- W36 Quote -->
-        <article class="card items-center justify-center text-center" data-c="quote" data-s="6x3" aria-label="Quote">
-          <blockquote class="text-title1">If you can <u class="underline decoration-2 underline-offset-4">dream</u> it,<br />you can <u class="underline decoration-2 underline-offset-4">do</u> it.</blockquote>
+        <article class="card justify-between gap-3" data-c="quote" data-s="6x3" aria-label="Daily editorial manifesto quote">
+          <div class="flex items-center justify-between gap-2 pr-9">
+            <span class="sec text-[11px] font-semibold uppercase tracking-[.12em]">Daily Manifesto · ZDS Editorial</span>
+            <span class="sec font-mono text-[11px] tnum" data-bind="dlong">November 25</span>
+          </div>
+          <figure class="my-auto text-center px-2">
+            <blockquote class="text-title1 leading-snug" data-bind="q-body">If you can <span class="w-q-hl">dream</span> it, you can <span class="w-q-hl">do</span> it.</blockquote>
+            <figcaption class="sec mt-2 text-footnote font-medium" data-bind="q-author">— Walt Disney · Creative Focus</figcaption>
+          </figure>
+          <div class="flex items-center justify-between gap-2 border-t border-sep pt-2.5 text-footnote">
+            <span class="sec font-mono text-[11px]" data-bind="q-idx">01 / 05 · Design &amp; Craft</span>
+            <button class="btn btn-secondary !min-h-[1.875rem] px-3 text-[11px] font-semibold" type="button" data-sc-act="quote-next">Next Quote</button>
+          </div>
         </article>
 
         <!-- W37 Month calendar -->
@@ -1436,16 +1469,9 @@
         </article>
 
         <!-- W58 Mountain temp -->
-        <article class="card ink relative justify-between gap-0 overflow-hidden p-0" style="background:linear-gradient(165deg,var(--ink-start),var(--ink-end) 82%)" data-c="mountain" data-s="3x4" aria-label="Live Alpine weather at Zermatt Peak, minus 20 degrees Celsius">
-          <div class="relative z-[1] flex items-start justify-between gap-2 card-pad pb-0 pr-12">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <p class="text-footnote font-semibold uppercase tracking-[.12em] leading-tight" style="color:rgba(255,255,255,.72)">Zermatt Peak</p>
-                <span class="font-mono text-[10px] font-semibold tnum" style="color:var(--hl)">CET <span data-bind="wt-zur">11:35</span></span>
-              </div>
-              <p class="mt-0.5 text-subhead font-semibold text-white leading-tight">3,883 m · Snowfall</p>
-            </div>
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/10 backdrop-blur-sm" aria-hidden="true">
+        <article class="card ink relative justify-between gap-0 overflow-hidden p-0" style="background:linear-gradient(165deg,var(--ink-start),var(--ink-end) 82%)" data-c="mountain" data-s="3x4" aria-label="Live Alpine weather at Zermatt Peak">
+          <div class="relative z-[1] flex items-center gap-2.5 card-pad pb-2 pr-12">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 backdrop-blur-sm" aria-hidden="true">
               <svg viewBox="0 0 24 24" class="h-5 w-5 overflow-visible">
                 <path class="anim-cloud" d="M17.5 14.5H7a4 4 0 0 1-.4-8 5.2 5.2 0 0 1 10 1.4A3.5 3.5 0 0 1 17.5 14.5Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 <circle class="anim-flake f1" cx="8" cy="16.5" r="1.1" fill="var(--hl)" />
@@ -1453,42 +1479,49 @@
                 <circle class="anim-flake f3" cx="16" cy="16.5" r="1.1" fill="var(--hl)" />
               </svg>
             </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <h2 class="text-footnote font-semibold uppercase tracking-[.12em] leading-tight" style="color:rgba(255,255,255,.78)">Zermatt Peak</h2>
+                <span class="font-mono text-[10px] font-semibold tnum" style="color:var(--hl)">CET <span data-bind="wt-zur">14:48</span></span>
+              </div>
+              <p class="mt-0.5 text-subhead font-semibold text-white leading-tight" data-bind="zermatt-cond">3,883 m · Snowfall</p>
+            </div>
           </div>
           <div class="alpine-scene relative flex flex-1 items-end overflow-hidden" aria-hidden="true">
-            <svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMax slice" class="h-full w-full">
+            <svg viewBox="0 0 240 124" preserveAspectRatio="xMidYMax slice" class="h-full w-full">
               <defs>
-                <radialGradient id="alpine-glow" cx="56%" cy="28%" r="54%">
+                <radialGradient id="alpine-glow" cx="54%" cy="34%" r="54%">
                   <stop offset="0%" stop-color="var(--hl)" stop-opacity=".28" />
                   <stop offset="100%" stop-color="var(--hl)" stop-opacity="0" />
                 </radialGradient>
               </defs>
-              <rect width="240" height="110" fill="url(#alpine-glow)" />
-              <circle class="anim-flake f1" cx="38" cy="24" r="2.2" fill="#ffffff" />
-              <circle class="anim-flake f4" cx="84" cy="16" r="1.8" fill="var(--hl)" />
-              <circle class="anim-flake f2" cx="154" cy="20" r="2.1" fill="#ffffff" />
-              <circle class="anim-flake f5" cx="196" cy="30" r="1.7" fill="var(--hl)" />
-              <circle class="anim-flake f3" cx="218" cy="18" r="2" fill="#ffffff" />
-              <path d="M-8 110 L42 52 Q46 47 50 52 L76 80 L108 42 Q112 37 116 42 L158 84 L190 50 Q194 45 198 50 L248 110 Z" fill="rgba(255,255,255,.12)" />
-              <path d="M-8 110 L24 72 Q28 67 32 72 L62 96 L122 18 Q126 13 130 18 L184 82 L206 60 Q210 56 214 60 L248 110 Z" fill="rgba(255,255,255,.22)" />
-              <path d="M122 18 Q126 13 130 18 L143 34 L133 29 L126 37 L119 30 L110 34 Z" fill="rgba(255,255,255,.92)" />
-              <path d="M-8 112 L-8 98 C56 88 128 102 248 90 L248 112 Z" fill="rgba(255,255,255,.14)" />
+              <rect width="240" height="124" fill="url(#alpine-glow)" />
+              <circle class="anim-flake f1" cx="38" cy="24" r="2.1" fill="#ffffff" />
+              <circle class="anim-flake f4" cx="84" cy="18" r="1.7" fill="var(--hl)" />
+              <circle class="anim-flake f2" cx="154" cy="22" r="2" fill="#ffffff" />
+              <circle class="anim-flake f5" cx="196" cy="34" r="1.7" fill="var(--hl)" />
+              <circle class="anim-flake f3" cx="218" cy="20" r="1.9" fill="#ffffff" />
+              <path d="M-8 124 L42 66 Q46 61 50 66 L76 94 L108 56 Q112 51 116 56 L158 98 L190 64 Q194 59 198 64 L248 124 Z" fill="rgba(255,255,255,.12)" />
+              <path d="M-8 124 L24 86 Q28 81 32 86 L62 110 L122 36 Q126 31 130 36 L184 96 L206 74 Q210 70 214 74 L248 124 Z" fill="rgba(255,255,255,.22)" />
+              <path d="M122 36 Q126 31 130 36 L142 52 L133 47 L126 55 L119 48 L110 52 Z" fill="rgba(255,255,255,.92)" />
+              <path d="M-8 126 L-8 112 C56 102 128 116 248 104 L248 126 Z" fill="rgba(255,255,255,.14)" />
             </svg>
           </div>
           <div class="relative z-[1] grid gap-2.5 border-t border-white/15 bg-black/28 backdrop-blur-sm card-pad">
             <div class="flex items-end justify-between gap-2">
               <div>
-                <p class="text-bignum tnum font-bold leading-none text-white">−20°C</p>
-                <p class="mt-1 text-footnote leading-tight" style="color:rgba(255,255,255,.76)">Feels −27°C · Powder</p>
+                <p class="text-bignum tnum font-bold leading-none text-white" data-bind="zermatt-temp">−20°C</p>
+                <p class="mt-1 text-footnote leading-tight" style="color:rgba(255,255,255,.76)">Feels <span class="tnum" data-bind="zermatt-feels">−27°C</span> · Powder</p>
               </div>
               <div class="text-right text-footnote tnum leading-snug">
-                <p style="color:rgba(255,255,255,.76)">Wind <b class="font-semibold" style="color:var(--hl)">34 km/h</b></p>
-                <p style="color:rgba(255,255,255,.76)">Snow <b class="font-semibold" style="color:var(--hl)">18 cm</b></p>
+                <p style="color:rgba(255,255,255,.76)">Wind <b class="font-semibold" style="color:var(--hl)" data-bind="zermatt-wind">34 km/h</b></p>
+                <p style="color:rgba(255,255,255,.76)">Snow <b class="font-semibold" style="color:var(--hl)" data-bind="zermatt-snow">18 cm</b></p>
               </div>
             </div>
             <div class="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px]" style="color:rgba(255,255,255,.74)">
               <span>Lifts 14/16 Open</span>
               <span>Vis 4.2 km</span>
-              <span style="color:var(--hl)">Live</span>
+              <span class="inline-flex items-center gap-1" style="color:var(--hl)"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></i>Live</span>
             </div>
           </div>
         </article>
@@ -2014,15 +2047,10 @@
         <!-- SC-05..09 Schedule, Business Plan, Projects, Reminders & Overview Gauge (Redesigned) -->
         <div class="sc-6 sc-stack">
           <article class="card hero relative overflow-hidden justify-between gap-4 min-h-[16.5rem]" data-sc="schedule" aria-label="Stay on Schedule">
-            <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 440 240" preserveAspectRatio="none" aria-hidden="true">
-              <circle class="sc-sched-ring" style="--rg-d:0s" cx="350" cy="128" r="56" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
-              <circle class="sc-sched-ring" style="--rg-d:.4s" cx="350" cy="128" r="98" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1" stroke-dasharray="4 4"/>
-              <circle class="sc-sched-ring" style="--rg-d:.8s" cx="350" cy="128" r="142" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="1"/>
-            </svg>
-            <div class="relative z-10 flex flex-col justify-between gap-3 sm:max-w-[60%]">
+            <div class="relative z-10 flex flex-col justify-between gap-3 sm:max-w-[58%]">
               <div class="flex flex-wrap items-center gap-2 pr-9">
                 <span class="pill !min-h-0 !py-0.5 !px-2.5 text-[11px] font-semibold" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.18)"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full" style="background:var(--ink-hl)" aria-hidden="true"></i>SEO &amp; Sprint Sync</span>
-                <span class="font-mono text-[11px]" style="color:var(--ink-2)">3 due today</span>
+                <span class="font-mono text-[11px] tnum" style="color:var(--ink-2)">3 due · <span data-bind="clk">6:45 PM</span></span>
               </div>
               <div>
                 <h2 class="text-title2">Stay on Schedule</h2>
@@ -2030,16 +2058,21 @@
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button class="btn !min-h-[2.25rem] bg-white px-4 text-footnote font-semibold" style="color:var(--ink)" type="button" data-sc-act="open-cmd" title="Search tasks and deadlines in Command Palette"><svg class="ic sm" style="width:.875rem;height:.875rem" aria-hidden="true"><use href="#i-search"/></svg>Search Now</button>
-                <span class="pill !min-h-[2.25rem] !px-3 text-footnote font-medium" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.14)">Next: 2:30 PM Audit</span>
+                <span class="pill !min-h-[2.25rem] !px-3 font-mono text-footnote font-medium tnum" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.14)">Audit in <span data-bind="sched-cd">24m 18s</span></span>
               </div>
             </div>
-            <div class="pointer-events-none absolute right-0 top-0 bottom-0 hidden w-[42%] sm:block" aria-hidden="true">
-              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:52%;top:14%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:0s"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:16%;top:32%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:.35s"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:72%;top:42%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:.7s"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:24%;top:64%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:1.05s"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:60%;top:72%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:1.4s"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="pill absolute bottom-3 right-3 !min-h-0 !py-1 !px-2.5 text-[11px] font-mono" style="background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.16)">5 online</span>
+            <div class="pointer-events-none absolute right-2 top-0 bottom-0 hidden w-[42%] items-center justify-center sm:flex" aria-hidden="true">
+              <div class="relative aspect-square h-[14.5rem] w-[14.5rem] shrink-0">
+                <span class="sc-sched-ring absolute inset-0 rounded-full border border-white/15" style="--rg-d:.8s"></span>
+                <span class="sc-sched-ring absolute inset-6 rounded-full border border-dashed border-white/20" style="--rg-d:.4s"></span>
+                <span class="sc-sched-ring absolute inset-12 rounded-full border border-white/25" style="--rg-d:0s"></span>
+                <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:50%;top:6%;transform:translateX(-50%);box-shadow:0 0 0 2px rgba(255,255,255,.35);--av-d:0s"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+                <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:4%;top:36%;box-shadow:0 0 0 2px rgba(255,255,255,.35);--av-d:.35s"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+                <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="right:4%;top:36%;box-shadow:0 0 0 2px rgba(255,255,255,.35);--av-d:.7s"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+                <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:16%;bottom:10%;box-shadow:0 0 0 2px rgba(255,255,255,.35);--av-d:1.05s"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+                <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="right:16%;bottom:10%;box-shadow:0 0 0 2px rgba(255,255,255,.35);--av-d:1.4s"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+              </div>
+              <span class="pill absolute bottom-3 right-1 !min-h-0 !py-1 !px-2.5 text-[11px] font-mono" style="background:rgba(0,0,0,.42);color:#fff;border:1px solid rgba(255,255,255,.16)">5 online</span>
             </div>
           </article>
 
@@ -2090,24 +2123,41 @@
             <button class="btn btn-primary w-full" type="button" data-action="sheet" data-sheet="Arc Company Meeting" title="Join Arc Company video meeting"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Start Meeting</button>
           </article>
 
-          <article class="card justify-between gap-3" data-sc="proj-gauge" aria-label="Project Overview">
-            <div>
-              <h2 class="text-title2">Project Overview</h2>
-              <ul class="sec mt-2 flex flex-wrap gap-4 text-footnote">
-                <li class="flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full" style="background:var(--c4)" aria-hidden="true"></i>Completed · 32</li>
-                <li class="flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full" style="background:var(--accent)" aria-hidden="true"></i>In Progress · 48</li>
-                <li class="flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full border border-sep" style="background:var(--fill)" aria-hidden="true"></i>Incomplete · 40</li>
-              </ul>
+          <article class="card justify-between gap-4" data-sc="proj-gauge" aria-label="Project Overview and Sprint Velocity">
+            <div class="flex flex-wrap items-start justify-between gap-2 pr-9">
+              <div>
+                <h2 class="text-title2">Project Overview</h2>
+                <p class="sec text-footnote">Q4 Product &amp; SEO Delivery · Release v2.5</p>
+              </div>
+              <span class="pill accent !min-h-0 !py-0.5 !px-2.5 font-mono text-[11px] font-semibold tnum">67% Velocity</span>
             </div>
-            <div class="relative mx-auto my-auto w-full max-w-[21rem] py-2">
-              <svg viewBox="0 0 220 124" class="w-full" aria-hidden="true">
-                <path d="M 25 110 A 85 85 0 0 1 60 41" fill="none" stroke="var(--c4)" stroke-width="30" stroke-linecap="butt"/>
-                <path d="M 60 41 A 85 85 0 0 1 154 37" fill="none" stroke="var(--accent)" stroke-width="30" stroke-linecap="butt"/>
-                <path d="M 154 37 A 85 85 0 0 1 195 110" fill="none" stroke="var(--fill)" stroke-width="30" stroke-linecap="butt"/>
+            <div class="relative mx-auto w-full max-w-[17rem] py-1">
+              <svg viewBox="0 0 220 124" class="sc-pg-arc w-full" aria-hidden="true">
+                <path d="M 25 110 A 85 85 0 0 1 60 41" fill="none" stroke="var(--c4)" stroke-width="26" stroke-linecap="butt"/>
+                <path d="M 60 41 A 85 85 0 0 1 154 37" fill="none" stroke="var(--accent)" stroke-width="26" stroke-linecap="butt"/>
+                <path d="M 154 37 A 85 85 0 0 1 195 110" fill="none" stroke="var(--fill)" stroke-width="26" stroke-linecap="butt"/>
               </svg>
-              <div class="pointer-events-none absolute inset-x-0 bottom-3 text-center">
-                <p class="sec text-footnote">Total Count</p>
-                <p class="text-title1 tnum font-bold">120</p>
+              <div class="pointer-events-none absolute inset-x-0 bottom-2 text-center">
+                <p class="sec text-[11px] font-semibold uppercase tracking-wide">Total Deliverables</p>
+                <p class="text-title1 tnum font-bold leading-tight">120</p>
+                <p class="sec font-mono text-[10px] tnum">80 active or shipped</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-footnote">
+              <div class="soft grid gap-1 !p-2.5">
+                <span class="sec flex items-center gap-1.5 text-[11px]"><i class="h-2 w-2 rounded-full shrink-0" style="background:var(--c4)" aria-hidden="true"></i>Completed</span>
+                <b class="text-headline font-bold tnum">32 <span class="sec text-[10px] font-mono font-normal">27%</span></b>
+                <div class="meter" style="height:.25rem" aria-hidden="true"><i style="width:27%;background:var(--c4)"></i></div>
+              </div>
+              <div class="soft grid gap-1 !p-2.5">
+                <span class="sec flex items-center gap-1.5 text-[11px]"><i class="h-2 w-2 rounded-full shrink-0" style="background:var(--accent)" aria-hidden="true"></i>In Progress</span>
+                <b class="text-headline font-bold tnum">48 <span class="sec text-[10px] font-mono font-normal">40%</span></b>
+                <div class="meter" style="height:.25rem" aria-hidden="true"><i style="width:40%"></i></div>
+              </div>
+              <div class="soft grid gap-1 !p-2.5">
+                <span class="sec flex items-center gap-1.5 text-[11px]"><i class="h-2 w-2 rounded-full border border-sep shrink-0" style="background:var(--fill)" aria-hidden="true"></i>Backlog</span>
+                <b class="text-headline font-bold tnum">40 <span class="sec text-[10px] font-mono font-normal">33%</span></b>
+                <div class="meter" style="height:.25rem" aria-hidden="true"><i style="width:33%;background:var(--secondary)"></i></div>
               </div>
             </div>
           </article>
@@ -3046,20 +3096,31 @@
         </article>
 
         <!-- SC-49 Security & Threat Radar (Hover Sweep Loop) -->
-        <article class="card sc-4 justify-between gap-3" data-sc="radar-scan" aria-label="Security Threat Radar">
-          <div class="flex items-center justify-between gap-2">
-            <div><h2 class="text-title2">Threat Radar</h2><p class="sec text-footnote" data-sc-bind="radar-sub">1,248 endpoints · 0 threats</p></div>
-            <span class="pill accent font-semibold text-footnote" data-sc-bind="radar-badge">Deep</span>
+        <article class="card sc-4 justify-between gap-3" data-sc="radar-scan" aria-label="Real-Time Security Threat Radar">
+          <div class="flex items-start justify-between gap-2 pr-9">
+            <div class="min-w-0">
+              <h2 class="text-title2">Threat Radar</h2>
+              <p class="sec text-footnote" data-sc-bind="radar-sub">1,248 endpoints · 0 threats</p>
+            </div>
+            <span class="pill accent shrink-0 font-semibold text-footnote" data-sc-bind="radar-badge">Deep</span>
           </div>
-          <div class="flex items-center justify-center py-1">
-            <div class="relative grid h-28 w-28 place-items-center rounded-full border border-sep bg-tile" aria-hidden="true">
-              <div class="h-18 w-18 rounded-full border border-sep" style="width:4.5rem;height:4.5rem"></div>
-              <div class="h-9 w-9 rounded-full border border-sep"></div>
+          <div class="soft grid grid-cols-[auto_1fr] items-center gap-3.5 !p-3">
+            <div class="relative h-24 w-24 shrink-0 rounded-full border border-sep bg-surface" aria-hidden="true">
+              <span class="pointer-events-none absolute inset-3 rounded-full border border-dashed border-sep"></span>
+              <span class="pointer-events-none absolute inset-7 rounded-full border border-sep"></span>
+              <span class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-sep opacity-50"></span>
+              <span class="pointer-events-none absolute inset-y-0 left-1/2 border-l border-sep opacity-50"></span>
               <div class="sc-radar-sweep"></div>
               <span class="sc-radar-blip" style="top:22%;left:62%;--blip-d:.1s"></span>
-              <span class="sc-radar-blip" style="top:64%;left:28%;--blip-d:.7s"></span>
-              <svg class="ic relative z-10" style="color:var(--accent-text)"><use href="#i-shield"/></svg>
+              <span class="sc-radar-blip" style="top:64%;left:26%;--blip-d:.7s"></span>
+              <span class="pointer-events-none absolute left-1/2 top-1/2 grid h-7 w-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-surface border border-sep"><svg class="ic sm" style="width:.9rem;height:.9rem;color:var(--accent-text)"><use href="#i-shield"/></svg></span>
             </div>
+            <dl class="grid gap-1.5 text-footnote font-mono tnum">
+              <div class="flex items-center justify-between gap-2"><dt class="sec text-[11px]">WAF Blocked</dt><dd class="font-bold" data-bind="waf-cnt">418</dd></div>
+              <div class="flex items-center justify-between gap-2"><dt class="sec text-[11px]">TLS / HSTS</dt><dd class="font-semibold" style="color:var(--accent-text)">1.3 · Strict</dd></div>
+              <div class="flex items-center justify-between gap-2"><dt class="sec text-[11px]">Bot Crawl</dt><dd class="font-semibold">Verified</dd></div>
+              <div class="flex items-center justify-between gap-2 border-t border-sep pt-1"><dt class="sec text-[10px]">Last sweep</dt><dd class="text-[10px]" style="color:var(--accent-text)" data-bind="radar-ago">2s ago</dd></div>
+            </dl>
           </div>
           <div class="flex gap-1 rounded-full bg-fill p-1" role="group" aria-label="Scan mode">
             <button class="btn tog !min-h-[2rem] flex-1 px-2 text-footnote" type="button" aria-pressed="false" data-sc-act="radar-mode" data-rm="quick">Quick</button>
@@ -3356,36 +3417,43 @@
               <button class="btn tog !min-h-[2rem] px-2.5 text-footnote" type="button" aria-pressed="false" data-sc-act="cdn-reg" data-reg="Asia-Pacific">APAC</button>
             </div>
           </div>
-          <div class="soft grid gap-3 !p-3">
-            <svg class="h-24 w-full" viewBox="0 0 640 104" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <line x1="20" y1="26" x2="620" y2="26" stroke="var(--sep)" stroke-dasharray="3 5" stroke-width="1"/>
-              <line x1="20" y1="54" x2="620" y2="54" stroke="var(--sep)" stroke-dasharray="3 5" stroke-width="1"/>
-              <line x1="20" y1="82" x2="620" y2="82" stroke="var(--sep)" stroke-dasharray="3 5" stroke-width="1"/>
-              <path d="M 56 64 Q 140 16 210 42 Q 280 12 346 34 Q 422 14 486 44 Q 542 26 588 60" fill="none" stroke="var(--accent)" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
-              <path class="sc-arc-flow" d="M 56 64 Q 140 16 210 42" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="sc-arc-flow" d="M 210 42 Q 280 12 346 34" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="sc-arc-flow" d="M 346 34 Q 422 14 486 44" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="sc-arc-flow" d="M 486 44 Q 542 26 588 60" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-              <circle class="sc-cdn-halo" style="--p-d:0s" cx="56" cy="64" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-              <circle cx="56" cy="64" r="5" fill="var(--accent)"/>
-              <text x="56" y="88" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">SFO · 8ms</text>
-              <circle class="sc-cdn-halo" style="--p-d:.35s" cx="210" cy="42" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-              <circle cx="210" cy="42" r="4.5" fill="var(--accent)"/>
-              <text x="210" y="68" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">IAD · 11ms</text>
-              <circle class="sc-cdn-halo" style="--p-d:.7s" cx="346" cy="34" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-              <circle cx="346" cy="34" r="5" fill="var(--accent)"/>
-              <text x="346" y="60" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">LHR · 14ms</text>
-              <circle class="sc-cdn-halo" style="--p-d:1.05s" cx="486" cy="44" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-              <circle cx="486" cy="44" r="4.5" fill="var(--accent)"/>
-              <text x="486" y="70" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">FRA · 15ms</text>
-              <circle class="sc-cdn-halo" style="--p-d:1.4s" cx="588" cy="60" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-              <circle cx="588" cy="60" r="5" fill="var(--accent)"/>
-              <text x="588" y="88" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">SIN · 12ms</text>
-            </svg>
+          <div class="soft grid gap-3 !p-3.5">
+            <div class="relative h-24 w-full overflow-hidden rounded-xl" aria-hidden="true">
+              <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <line x1="0" y1="22" x2="1000" y2="22" stroke="var(--sep)" stroke-dasharray="4 6" stroke-width="1" vector-effect="non-scaling-stroke"/>
+                <line x1="0" y1="54" x2="1000" y2="54" stroke="var(--sep)" stroke-dasharray="4 6" stroke-width="1" vector-effect="non-scaling-stroke"/>
+                <line x1="0" y1="84" x2="1000" y2="84" stroke="var(--sep)" stroke-dasharray="4 6" stroke-width="1" vector-effect="non-scaling-stroke"/>
+                <path d="M 60 58 Q 170 10 280 38 Q 390 8 500 28 Q 610 10 720 40 Q 830 16 940 54" fill="none" stroke="var(--accent)" stroke-opacity=".22" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                <path class="sc-arc-flow" d="M 60 58 Q 170 10 280 38" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                <path class="sc-arc-flow" d="M 280 38 Q 390 8 500 28" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                <path class="sc-arc-flow" d="M 500 28 Q 610 10 720 40" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                <path class="sc-arc-flow" d="M 720 40 Q 830 16 940 54" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1" style="left:6%;top:58%">
+                <span class="relative h-2.5 w-2.5 rounded-full" style="background:var(--accent)"><i class="sc-cdn-node-ping" style="--p-d:0s"></i></span>
+                <span class="sec whitespace-nowrap font-mono text-[10px] font-bold">SFO · 8ms</span>
+              </div>
+              <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1" style="left:28%;top:38%">
+                <span class="relative h-2.5 w-2.5 rounded-full" style="background:var(--accent)"><i class="sc-cdn-node-ping" style="--p-d:.35s"></i></span>
+                <span class="sec whitespace-nowrap font-mono text-[10px] font-bold">IAD · 11ms</span>
+              </div>
+              <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1" style="left:50%;top:28%">
+                <span class="relative h-2.5 w-2.5 rounded-full" style="background:var(--accent)"><i class="sc-cdn-node-ping" style="--p-d:.7s"></i></span>
+                <span class="sec whitespace-nowrap font-mono text-[10px] font-bold">LHR · 14ms</span>
+              </div>
+              <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1" style="left:72%;top:40%">
+                <span class="relative h-2.5 w-2.5 rounded-full" style="background:var(--accent)"><i class="sc-cdn-node-ping" style="--p-d:1.05s"></i></span>
+                <span class="sec whitespace-nowrap font-mono text-[10px] font-bold">FRA · 15ms</span>
+              </div>
+              <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1" style="left:94%;top:54%">
+                <span class="relative h-2.5 w-2.5 rounded-full" style="background:var(--accent)"><i class="sc-cdn-node-ping" style="--p-d:1.4s"></i></span>
+                <span class="sec whitespace-nowrap font-mono text-[10px] font-bold">SIN · 12ms</span>
+              </div>
+            </div>
             <div class="grid grid-cols-2 gap-2 border-t border-sep pt-2.5 sm:grid-cols-4 text-footnote">
               <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">Edge PoPs</span><b class="font-mono tnum">312 Active</b></div>
               <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">Cache Hit</span><b class="font-mono tnum" style="color:var(--accent-text)">99.4%</b></div>
-              <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">Global TTFB</span><b class="font-mono tnum">12 ms</b></div>
+              <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">Global TTFB</span><b class="font-mono tnum" data-bind="cdn-ttfb">12 ms</b></div>
               <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">SEO Crawl</span><b class="font-mono tnum">200 OK</b></div>
             </div>
           </div>
@@ -5313,8 +5381,40 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
   let liveMeetSec = 32 * 60;
   let liveEtaSec = 14 * 60;
+  let liveSchedSec = 24 * 60 + 18;
+  let liveRadarSec = 1;
+  let liveWaf = 418;
   let liveSteps = 1542;
   let liveTickCount = 0;
+  const QUOTES = [
+    ['If you can <span class="w-q-hl">dream</span> it, you can <span class="w-q-hl">do</span> it.', '— Walt Disney · Creative Focus', '01 / 05 · Design & Craft'],
+    ['Simplicity is the ultimate <span class="w-q-hl">sophistication</span>.', '— Leonardo da Vinci · Systems Thinking', '02 / 05 · Product Craft'],
+    ['Make it <span class="w-q-hl">fast</span>, make it <span class="w-q-hl">clear</span>, make it last.', '— ZDS · UIZ Design Manifesto', '03 / 05 · Core Web Vitals'],
+    ['Details are not the details. They <span class="w-q-hl">make</span> the design.', '— Charles Eames · Architecture', '04 / 05 · Concentric UI'],
+    ['Good SEO is simply <span class="w-q-hl">clarity</span> structured for humans first.', '— ZDS Editorial · Growth Engineering', '05 / 05 · Semantic Web']
+  ];
+  let quoteIdx = 0;
+  const renderQuote = () => {
+    const [body, author, meta] = QUOTES[quoteIdx % QUOTES.length];
+    $$('[data-bind="q-body"]', loop).forEach(el => { el.innerHTML = body; });
+    bt('q-author', author);
+    bt('q-idx', meta);
+  };
+  // Live Zermatt Alpine weather via Open-Meteo (non-blocking with graceful offline fallback)
+  (function fetchZermattLive() {
+    if (typeof fetch !== 'function') return;
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=46.0207&longitude=7.7491&current=temperature_2m,apparent_temperature,wind_speed_10m,snowfall&timezone=Europe%2FZurich')
+      .then(r => r.ok ? r.json() : null)
+      .then(j => {
+        const cur = j && j.current;
+        if (!cur || typeof cur.temperature_2m !== 'number') return;
+        const fmtT = v => `${v < 0 ? '−' : ''}${Math.round(Math.abs(v))}°C`;
+        bt('zermatt-temp', fmtT(cur.temperature_2m));
+        if (typeof cur.apparent_temperature === 'number') bt('zermatt-feels', fmtT(cur.apparent_temperature));
+        if (typeof cur.wind_speed_10m === 'number') bt('zermatt-wind', `${Math.round(cur.wind_speed_10m)} km/h`);
+        if (typeof cur.snowfall === 'number' && cur.snowfall > 0) bt('zermatt-snow', `${cur.snowfall.toFixed(1)} cm`);
+      }).catch(() => {});
+  })();
 
   function tickW() {
     if (document.hidden) return;
@@ -5328,6 +5428,11 @@ document.addEventListener('DOMContentLoaded', () => {
     bt('clk', t12); bt('hhmm', `${d.getHours() % 12 || 12}:${p2(m)}`); bt('hh', p2(d.getHours())); bt('mm', p2(m));
     bt('hhmmss', `${p2(d.getHours())}:${p2(m)}:${p2(s)}`);
     bt('tz-short', LOCAL_TZ_LBL);
+    // Live Quarter & ISO week
+    const qtr = Math.floor(d.getMonth() / 3) + 1;
+    const startYr = new Date(d.getFullYear(), 0, 1);
+    const wkNum = Math.ceil(((d - startYr) / 86400000 + startYr.getDay() + 1) / 7);
+    bt('wk-qtr', `Q${qtr} · W${p2(wkNum)}`);
     if (TZ_FMT.nyc) bt('wt-nyc', TZ_FMT.nyc.format(d));
     if (TZ_FMT.ldn) bt('wt-ldn', TZ_FMT.ldn.format(d));
     if (TZ_FMT.tyo) bt('wt-tyo', TZ_FMT.tyo.format(d));
@@ -5339,11 +5444,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const ah = Math.floor(diffMin / 60), am = diffMin % 60;
     bt('alarm-hm', `${ah}:${p2(am)}`);
     bt('alarm-msg', `Next alarm in ${ah} h ${am} min`);
-    // Real-time meeting & delivery ETA countdowns
+    // Real-time meeting, schedule audit, threat radar & delivery ETA countdowns
     liveMeetSec = liveMeetSec > 1 ? liveMeetSec - 1 : 32 * 60;
     const mm = Math.floor(liveMeetSec / 60), ms = liveMeetSec % 60;
     bt('meet-cd', `Starts in ${mm}m ${p2(ms)}s`);
     bt('meet-cd-short', `${p2(mm)}:${p2(ms)}`);
+    liveSchedSec = liveSchedSec > 1 ? liveSchedSec - 1 : 24 * 60 + 18;
+    bt('sched-cd', `${Math.floor(liveSchedSec / 60)}m ${p2(liveSchedSec % 60)}s`);
+    liveRadarSec = liveRadarSec >= 15 ? 1 : liveRadarSec + 1;
+    bt('radar-ago', `${liveRadarSec}s ago`);
+    if (liveRadarSec === 1) {
+      liveWaf++;
+      bt('waf-cnt', String(liveWaf));
+    }
     if (SC.ordStep === 3) {
       bt('ord-eta', 'Delivered');
     } else {
@@ -5359,6 +5472,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const delta = ((liveTickCount / 2) % 3) - 1;
       sct('fps-val', String(baseFps[0] + delta * 2));
       sct('fps-low', String(baseFps[1] + delta));
+      const baseTtfb = SC.cdnReg === 'Europe' ? 16 : SC.cdnReg === 'Asia-Pacific' ? 11 : 12;
+      bt('cdn-ttfb', `${baseTtfb + delta} ms`);
     }
     bt('dnum', String(d.getDate())); bt('dmon', d.toLocaleDateString('en-US', { month: 'long' })); bt('dday', d.toLocaleDateString('en-US', { weekday: 'long' }));
     bt('dlong', d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })); bt('dmonyear', d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
@@ -6135,6 +6250,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderScHoverLoops();
     }
     else if (a === 'radar-mode') { SC.radarMode = el.dataset.rm || 'deep'; renderScHoverLoops(); }
+    else if (a === 'quote-next') { quoteIdx = (quoteIdx + 1) % QUOTES.length; renderQuote(); }
     else if (a === 'orb-pick') { SC.orbApp = el.dataset.app || 'GitHub'; renderScHoverLoops(); }
     else if (a === 'edge-pick') { SC.edgePicked = el.dataset.edge || 'SIN · 11ms'; renderScHoverLoops(); }
     else if (a === 'edge-ping') {
