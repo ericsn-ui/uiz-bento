@@ -763,13 +763,13 @@
 
   /* Hover Interactive Animation Loops (SC-47..SC-52) */
   @keyframes sc-wave-loop {
-    0%, 100% { transform:scaleY(.28); opacity:.65; }
+    0%, 100% { transform:scaleY(.22); opacity:.62; }
     50% { transform:scaleY(1); opacity:1; }
   }
-  .sc-eq-bar { flex:1; height:100%; border-radius:999px; background:var(--accent); transform-origin:bottom; transform:scaleY(var(--eq-h, .45)); opacity:.72; transition:transform .25s ease, opacity .25s ease; }
+  .sc-eq-bar { flex:0 1 .375rem; width:.375rem; min-width:.25rem; max-width:.45rem; height:100%; border-radius:999px; background:linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--label))); transform-origin:bottom; transform:scaleY(var(--eq-h, .45)); opacity:.8; transition:transform .25s ease, opacity .25s ease; }
   [data-sc="voice-wave"]:hover .sc-eq-bar,
   [data-sc="voice-wave"]:focus-within .sc-eq-bar,
-  [data-sc="voice-wave"][data-active="1"] .sc-eq-bar { animation:sc-wave-loop .88s ease-in-out var(--eq-d, 0s) infinite; }
+  [data-sc="voice-wave"][data-active="1"] .sc-eq-bar { animation:sc-wave-loop .84s ease-in-out var(--eq-d, 0s) infinite; }
 
   @keyframes sc-beam-loop {
     0% { transform:translateX(-100%); opacity:0; }
@@ -848,11 +848,13 @@
 
   @keyframes sc-mesh-drift {
     0%, 100% { transform:translate3d(0,0,0) scale(1); }
-    50% { transform:translate3d(14%,-10%,0) scale(1.16); }
+    33% { transform:translate3d(14%,-10%,0) scale(1.16); }
+    66% { transform:translate3d(-10%,8%,0) scale(.96); }
   }
-  .sc-mesh-orb { position:absolute; border-radius:50%; filter:blur(18px); opacity:.78; transition:transform .4s ease; }
+  .sc-mesh-orb { position:absolute; border-radius:50%; filter:blur(28px); opacity:.86; transition:transform .4s ease, background-color .35s ease; will-change:transform; }
+  .sc-mesh-grid { position:absolute; inset:0; background-image:radial-gradient(color-mix(in srgb, var(--label) 16%, transparent) 1px, transparent 1px); background-size:14px 14px; opacity:.35; pointer-events:none; }
   [data-sc="gradient-mesh"]:hover .sc-mesh-orb,
-  [data-sc="gradient-mesh"]:focus-within .sc-mesh-orb { animation:sc-mesh-drift 4.2s ease-in-out var(--m-d, 0s) infinite; }
+  [data-sc="gradient-mesh"]:focus-within .sc-mesh-orb { animation:sc-mesh-drift 4.8s ease-in-out var(--m-d, 0s) infinite; }
 
   @keyframes sc-dot-wave {
     0%, 60%, 100% { transform:translateY(0); opacity:.45; }
@@ -910,9 +912,16 @@
   @keyframes sc-arc-dash {
     to { stroke-dashoffset:-36; }
   }
-  .sc-arc-flow { stroke-dasharray:6 6; }
+  @keyframes sc-cdn-ping {
+    0% { transform:scale(1); opacity:.75; }
+    70%, 100% { transform:scale(2.3); opacity:0; }
+  }
+  .sc-arc-flow { stroke-dasharray:5 5; }
+  .sc-cdn-halo { transform-box:fill-box; transform-origin:center; opacity:.35; }
   [data-sc="traffic-globe"]:hover .sc-arc-flow,
-  [data-sc="traffic-globe"]:focus-within .sc-arc-flow { animation:sc-arc-dash 1.2s linear infinite; }
+  [data-sc="traffic-globe"]:focus-within .sc-arc-flow { animation:sc-arc-dash 1.15s linear infinite; }
+  [data-sc="traffic-globe"]:hover .sc-cdn-halo,
+  [data-sc="traffic-globe"]:focus-within .sc-cdn-halo { animation:sc-cdn-ping 1.8s cubic-bezier(.16,1,.3,1) var(--p-d, 0s) infinite; }
 
   @keyframes sc-bar-sheen {
     0%, 100% { filter:brightness(1); }
@@ -1272,12 +1281,13 @@
   [data-sc="thermostat-dial"]:focus-within .sc-dial-ring { animation:sc-dial-spin 4s linear infinite; opacity:1; }
 
   @keyframes sc-cube-float {
-    0%, 100% { transform:perspective(360px) rotateX(12deg) rotateY(-14deg) translateY(0); }
-    50% { transform:perspective(360px) rotateX(-8deg) rotateY(16deg) translateY(-5px); }
+    0%, 100% { transform:perspective(420px) rotateX(16deg) rotateY(-18deg) translateY(0); }
+    50% { transform:perspective(420px) rotateX(-10deg) rotateY(20deg) translateY(-6px); }
   }
-  .sc-3d-stage { transition:transform .35s cubic-bezier(.16,1,.3,1); transform:perspective(360px) rotateX(8deg) rotateY(-8deg); }
+  .sc-3d-grid { background-image:linear-gradient(color-mix(in srgb, var(--label) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--label) 8%, transparent) 1px, transparent 1px); background-size:18px 18px; }
+  .sc-3d-stage { transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; transform:perspective(420px) rotateX(14deg) rotateY(-14deg); transform-style:preserve-3d; }
   [data-sc="3d-viewport"]:hover .sc-3d-stage,
-  [data-sc="3d-viewport"]:focus-within .sc-3d-stage { animation:sc-cube-float 3.4s ease-in-out infinite; }
+  [data-sc="3d-viewport"]:focus-within .sc-3d-stage { animation:sc-cube-float 3.4s ease-in-out infinite; box-shadow:0 18px 34px -8px color-mix(in srgb, var(--accent) 32%, rgba(0,0,0,.35)) !important; }
 
   @keyframes sc-route-glide {
     0% { left:6%; }
@@ -1289,17 +1299,27 @@
 
   @keyframes sc-cursor-a {
     0%, 100% { transform:translate(0, 0); }
-    50% { transform:translate(58px, 16px); }
+    45% { transform:translate(64px, 14px); }
+    75% { transform:translate(36px, -6px); }
   }
   @keyframes sc-cursor-b {
     0%, 100% { transform:translate(0, 0); }
-    50% { transform:translate(-48px, -14px); }
+    45% { transform:translate(-56px, -16px); }
+    75% { transform:translate(-26px, 6px); }
   }
-  .sc-cursor-tag { position:absolute; display:inline-flex; align-items:center; gap:.25rem; padding:.15rem .45rem; border-radius:999px; font-size:.6875rem; font-weight:700; color:#fff; box-shadow:0 6px 14px rgba(0,0,0,.22); }
+  @keyframes sc-sel-glow {
+    0%, 100% { border-color:color-mix(in srgb, var(--accent) 45%, transparent); box-shadow:0 0 0 0 transparent; }
+    50% { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  }
+  .sc-cursor-tag { position:absolute; display:inline-flex; align-items:center; gap:.25rem; padding:.18rem .5rem; border-radius:999px; font-size:.6875rem; font-weight:700; color:#fff; box-shadow:0 6px 14px rgba(0,0,0,.24); }
+  .sc-canvas-dots { background-image:radial-gradient(color-mix(in srgb, var(--label) 14%, transparent) 1px, transparent 1px); background-size:12px 12px; }
+  .sc-canvas-sel { border:1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); transition:border-color .25s ease, box-shadow .25s ease; }
   [data-sc="live-cursors"]:hover .sc-cur-a,
-  [data-sc="live-cursors"]:focus-within .sc-cur-a { animation:sc-cursor-a 2.8s ease-in-out infinite; }
+  [data-sc="live-cursors"]:focus-within .sc-cur-a { animation:sc-cursor-a 3.2s ease-in-out infinite; }
   [data-sc="live-cursors"]:hover .sc-cur-b,
-  [data-sc="live-cursors"]:focus-within .sc-cur-b { animation:sc-cursor-b 3.1s ease-in-out infinite; }
+  [data-sc="live-cursors"]:focus-within .sc-cur-b { animation:sc-cursor-b 3.5s ease-in-out infinite; }
+  [data-sc="live-cursors"]:hover .sc-canvas-sel,
+  [data-sc="live-cursors"]:focus-within .sc-canvas-sel { animation:sc-sel-glow 2.2s ease-in-out infinite; }
 
   @keyframes sc-scan-line {
     0%, 100% { top:10%; }
@@ -1324,12 +1344,52 @@
 
   /* Hover Interactive Animation Loops (SC-73..SC-80: 8 OS / Desktop Utility Categories) */
   @keyframes sc-core-pulse {
-    0%, 100% { transform:scaleY(.38); opacity:.68; }
+    0%, 100% { transform:scaleY(.32); opacity:.68; }
     50% { transform:scaleY(1); opacity:1; }
   }
-  .sc-core-bar { flex:1; height:100%; border-radius:999px; background:var(--accent); transform-origin:bottom; transform:scaleY(var(--c-h, .6)); }
+  .sc-core-bar { flex:0 1 .48rem; width:.45rem; min-width:.3rem; max-width:.56rem; height:100%; border-radius:999px; background:linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--label))); transform-origin:bottom; transform:scaleY(var(--c-h, .6)); transition:transform .25s ease, opacity .25s ease; }
   [data-sc="cpu-cores"]:hover .sc-core-bar,
-  [data-sc="cpu-cores"]:focus-within .sc-core-bar { animation:sc-core-pulse 1.1s ease-in-out var(--c-d, 0s) infinite; }
+  [data-sc="cpu-cores"]:focus-within .sc-core-bar { animation:sc-core-pulse 1.05s ease-in-out var(--c-d, 0s) infinite; }
+
+  /* Advanced Hover Micro-Interactions for Album, Clock, Schedule & Stress Cards */
+  @keyframes sc-sched-float {
+    0%, 100% { transform:translateY(0); }
+    50% { transform:translateY(-4px); }
+  }
+  @keyframes sc-sched-pulse {
+    0%, 100% { opacity:.22; }
+    50% { opacity:.5; }
+  }
+  @keyframes sc-hrr-pulse {
+    0%, 100% { transform:scaleY(.88); opacity:.82; }
+    50% { transform:scaleY(1.06); opacity:1; }
+  }
+  @keyframes w-alb-eq {
+    0%, 100% { transform:scaleY(.32); }
+    50% { transform:scaleY(1); }
+  }
+  [data-c="album"] .media-cover { transition:transform .55s cubic-bezier(.16,1,.3,1); }
+  [data-c="album"]:hover .media-cover { transform:scale(1.07); }
+  .w-alb-bar { width:2.5px; height:100%; border-radius:999px; background:var(--hl); transform-origin:bottom; transform:scaleY(var(--bh,.5)); }
+  [data-c="album"]:hover .w-alb-bar,
+  [data-c="album"]:focus-within .w-alb-bar { animation:w-alb-eq .8s ease-in-out var(--bd,0s) infinite; }
+  [data-c="clock4"] .clockface { transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
+  [data-c="clock4"]:hover .clockface { transform:scale(1.03); box-shadow:0 10px 26px -10px rgba(0,0,0,.3), 0 0 0 2px color-mix(in srgb, var(--accent) 48%, var(--sep)) !important; }
+  [data-sc="schedule"]:hover .sc-sched-av,
+  [data-sc="schedule"]:focus-within .sc-sched-av { animation:sc-sched-float 2.4s ease-in-out var(--av-d,0s) infinite; }
+  [data-sc="schedule"]:hover .sc-sched-ring,
+  [data-sc="schedule"]:focus-within .sc-sched-ring { animation:sc-sched-pulse 2.2s ease-in-out var(--rg-d,0s) infinite; }
+  [data-sc="stress"] .sc-stress-line { transition:filter .25s ease; }
+  [data-sc="stress"]:hover .sc-stress-line { filter:drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent)); }
+  [data-sc="stress"] .sc-hrr-bar { transform-origin:bottom; transition:transform .25s ease; }
+  [data-sc="stress"]:hover .sc-hrr-bar,
+  [data-sc="stress"]:focus-within .sc-hrr-bar { animation:sc-hrr-pulse 1.5s ease-in-out var(--hb-d,0s) infinite; }
+  [data-sc="thermostat-dial"] .sc-dial-glow { position:absolute; inset:-6px; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%); opacity:0; transition:opacity .3s ease; pointer-events:none; }
+  [data-sc="thermostat-dial"]:hover .sc-dial-glow,
+  [data-sc="thermostat-dial"]:focus-within .sc-dial-glow { opacity:1; }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-cdn-halo, .sc-canvas-sel, .w-alb-bar, .sc-sched-av, .sc-sched-ring, .sc-hrr-bar { animation:none !important; }
+  }
 
   @keyframes sc-spot-sheen {
     0% { transform:translateX(-120%); }
@@ -1391,12 +1451,23 @@
 
   /* Hover Interactive Animation Loops (SC-81..SC-88: OS Settings & Gaming UI) */
   @keyframes sc-fps-wave {
-    0%, 100% { transform:scaleY(.55); opacity:.75; }
+    0%, 100% { transform:scaleY(.48); opacity:.72; }
     50% { transform:scaleY(1); opacity:1; }
   }
-  .sc-fps-bar { flex:1; height:100%; border-radius:999px; background:var(--accent); transform-origin:bottom; transform:scaleY(var(--f-h, .7)); }
+  .sc-fps-bar { flex:0 1 .42rem; width:.4rem; min-width:.25rem; max-width:.5rem; height:100%; border-radius:999px; background:linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 52%, var(--label))); transform-origin:bottom; transform:scaleY(var(--f-h, .7)); transition:transform .25s ease, opacity .25s ease; }
   [data-sc="gaming-fps"]:hover .sc-fps-bar,
-  [data-sc="gaming-fps"]:focus-within .sc-fps-bar { animation:sc-fps-wave .9s ease-in-out var(--f-d, 0s) infinite; }
+  [data-sc="gaming-fps"]:focus-within .sc-fps-bar { animation:sc-fps-wave .86s ease-in-out var(--f-d, 0s) infinite; }
+
+  /* Batch 2 Card Hover Micro-Interactions */
+  [data-c="alarmdial"] .clockface { transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
+  [data-c="alarmdial"]:hover .clockface { transform:scale(1.04); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 65%, transparent), 0 10px 24px -10px color-mix(in srgb, var(--accent) 45%, transparent); }
+  [data-c="clock1"] .clockface { transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
+  [data-c="clock1"]:hover .clockface { transform:scale(1.04); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 52%, var(--sep)), 0 12px 28px -12px rgba(0,0,0,.45); }
+  [data-c="meeting"] .w-meet-cta { transition:transform .2s ease, background-color .2s ease; }
+  [data-c="meeting"]:hover .w-meet-cta { transform:translateY(-1px); }
+  [data-card="premium"] .w-prem-cta { transition:transform .2s ease, box-shadow .25s ease; }
+  [data-card="premium"]:hover .w-prem-cta { transform:translateY(-1px); box-shadow:0 10px 24px -8px color-mix(in srgb, var(--hl) 55%, transparent); }
+  [data-c="mountain"]:hover .anim-flake { animation-duration:2.2s; }
 
   @keyframes sc-spk-wave {
     0%, 100% { opacity:.35; transform:scale(.92); }

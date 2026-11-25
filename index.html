@@ -95,9 +95,9 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-<link rel="preload" as="style" href="./styles.css?v=27" />
+<link rel="preload" as="style" href="./styles.css?v=28" />
 <link rel="preload" as="image" href="https://images.pexels.com/photos/21764845/pexels-photo-21764845.jpeg?auto=compress&cs=tinysrgb&w=1920" fetchpriority="high" />
-<link rel="stylesheet" href="./styles.css?v=27" />
+<link rel="stylesheet" href="./styles.css?v=28" />
 <style id="uiz-critical-loader">
   html.is-preloading,html.is-preloading body{overflow:hidden!important}
   #uiz-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(120% 90% at 50% 100%,#141824 0%,#090b10 56%,#050608 100%);color:#fff;transform:translate3d(0,0,0);box-shadow:0 36px 96px rgba(0,0,0,.82);will-change:transform;visibility:visible;pointer-events:auto;transition:transform .82s cubic-bezier(.76,0,.24,1),visibility 0s linear .84s}
@@ -586,12 +586,24 @@
         </article>
 
         <!-- 18 · Premium -->
-        <article class="card ink gap-3" data-card="premium" data-w="4" aria-label="Premium version">
-          <div class="flex items-center justify-between gap-3"><h2 class="text-title2">Premium Version</h2><span class="pill hl tnum" style="color:var(--hl)">$29.99</span></div>
-          <ul class="flex flex-1 flex-col justify-center gap-3 text-callout">
-            <li class="flex gap-3"><svg class="ic solid hl mt-0.5" style="width:1rem;height:1rem;color:var(--hl)" aria-hidden="true"><use href="#i-spark"/></svg>Updated features for investing</li>
-            <li class="flex gap-3"><svg class="ic solid hl mt-0.5" style="width:1rem;height:1rem;color:var(--hl)" aria-hidden="true"><use href="#i-spark"/></svg>Explore new statistics about your income and expenses</li>
+        <article class="card ink justify-between gap-3" data-card="premium" data-w="4" aria-label="Premium version">
+          <div class="flex items-start justify-between gap-3 pr-9">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[.14em]" style="color:var(--hl)">Pro · SEO &amp; Finance</p>
+              <h2 class="mt-0.5 text-title2">Premium Version</h2>
+            </div>
+            <span class="pill hl shrink-0 font-mono tnum" style="color:var(--hl)">$29.99<span class="text-[11px] opacity-75">/mo</span></span>
+          </div>
+          <ul class="grid gap-2.5 text-subhead">
+            <li class="flex items-start gap-2.5"><svg class="ic solid hl mt-0.5 shrink-0" style="width:.95rem;height:.95rem;color:var(--hl)" aria-hidden="true"><use href="#i-spark"/></svg><span>Real-time Core Web Vitals &amp; SEO index alerts</span></li>
+            <li class="flex items-start gap-2.5"><svg class="ic solid hl mt-0.5 shrink-0" style="width:.95rem;height:.95rem;color:var(--hl)" aria-hidden="true"><use href="#i-spark"/></svg><span>Updated features for multi-asset investing</span></li>
+            <li class="flex items-start gap-2.5"><svg class="ic solid hl mt-0.5 shrink-0" style="width:.95rem;height:.95rem;color:var(--hl)" aria-hidden="true"><use href="#i-spark"/></svg><span>Deep cashflow &amp; expense forecast analytics</span></li>
+            <li class="flex items-start gap-2.5"><svg class="ic solid hl mt-0.5 shrink-0" style="width:.95rem;height:.95rem;color:var(--hl)" aria-hidden="true"><use href="#i-spark"/></svg><span>Priority API webhooks &amp; instant CSV export</span></li>
           </ul>
+          <div class="flex items-center justify-between gap-2 border-t border-white/15 pt-3">
+            <span class="text-footnote" style="color:var(--ink-2)">Save 20% annually</span>
+            <button class="btn w-prem-cta !min-h-[2.125rem] px-3.5 text-footnote font-semibold" style="background:var(--hl);color:var(--ink)" type="button" data-action="sheet" data-sheet="Premium Version">Upgrade Pro</button>
+          </div>
         </article>
 
         <!-- 19 · Income intensity -->
@@ -727,10 +739,22 @@
         </article>
 
         <!-- W01 Connect banner -->
-        <article class="card flex-row items-center gap-4" data-c="connect" data-s="6x2" aria-label="Community invitation">
-          <span class="thumbart grid h-14 w-14 shrink-0 place-items-center text-white" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span>
-          <div class="min-w-0 flex-1"><h2 class="text-headline">Connect with us!</h2><p class="sec text-subhead">Join this community and grow together.</p></div>
-          <button class="btn btn-secondary btn-icon" type="button" data-act="dismiss" aria-label="Dismiss invitation"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <article class="card flex-row flex-wrap items-center justify-between gap-3 pr-12" data-c="connect" data-s="6x2" aria-label="Community invitation">
+          <div class="flex min-w-0 flex-1 items-center gap-3.5">
+            <span class="thumbart grid h-12 w-12 shrink-0 place-items-center text-white" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-headline">Connect with us!</h2>
+                <span class="pill accent !min-h-0 !py-0.5 !px-2 text-[11px] font-semibold"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></i>148 online</span>
+              </div>
+              <p class="sec mt-0.5 truncate text-footnote">Join 12.4k builders sharing ZDS · UIZ Bento patterns &amp; SEO playbooks.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button class="btn btn-secondary !min-h-[2rem] px-2.5 text-footnote font-semibold" type="button" data-action="sheet" data-sheet="Community Discord">Discord</button>
+            <button class="btn btn-secondary !min-h-[2rem] px-2.5 text-footnote font-semibold" type="button" data-action="sheet" data-sheet="GitHub Community">GitHub</button>
+            <button class="btn btn-secondary btn-icon !h-8 !w-8 !min-h-0" type="button" data-act="dismiss" aria-label="Dismiss invitation"><svg class="ic sm" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
           <div class="card-dismissed-bar flex flex-col items-center justify-center gap-2 text-center"><p class="sec text-footnote font-medium">Card dismissed</p><button class="btn btn-secondary" type="button" data-act="undismiss" title="Restore card"><svg class="ic sm" aria-hidden="true"><use href="#i-refresh"/></svg>Undo</button></div>
         </article>
 
@@ -952,9 +976,22 @@
         </article>
 
         <!-- W22 Alarm dial -->
-        <article class="card items-center justify-center gap-1 text-center" data-c="alarmdial" data-s="3x3" aria-label="Next alarm">
-          <div class="clockface grid w-32 place-items-center border-2" style="border-color:var(--label)"><div><svg class="ic mx-auto sec" aria-hidden="true"><use href="#i-bell"/></svg><p class="text-title2 tnum">3:25</p><p class="sec text-footnote tnum">7:00 AM</p></div></div>
-          <p class="sec text-footnote">Next alarm in 3 h 25 min</p>
+        <article class="card items-center justify-between gap-2.5 text-center" data-c="alarmdial" data-s="3x3" aria-label="Next alarm live countdown">
+          <div class="flex w-full items-center justify-between gap-2 pr-9">
+            <span class="sec text-footnote font-semibold uppercase tracking-[.1em]">Alarm</span>
+            <span class="pill accent !min-h-0 !py-0.5 !px-2 text-[11px] font-semibold">M–F</span>
+          </div>
+          <div class="clockface grid w-28 place-items-center border-2" style="border-color:var(--accent)">
+            <div class="grid place-items-center">
+              <svg class="ic sm" style="color:var(--accent-text)" aria-hidden="true"><use href="#i-bell"/></svg>
+              <p class="mt-0.5 text-title2 font-bold tnum leading-tight" data-bind="alarm-hm">3:25</p>
+              <p class="sec text-[11px] font-mono tnum">7:00 AM</p>
+            </div>
+          </div>
+          <div class="w-full">
+            <p class="text-footnote font-semibold tnum" data-bind="alarm-msg">Next alarm in 3 h 25 min</p>
+            <p class="sec mt-0.5 text-[11px]">Horizon Chime · Live</p>
+          </div>
         </article>
 
         <!-- W23 Date -->
@@ -963,18 +1000,55 @@
         </article>
 
         <!-- W24 Calendar + progress ring -->
-        <article class="card gap-3" data-c="bigcal" data-s="6x6" aria-label="Calendar and daily goal">
-          <div class="flex items-center gap-4">
-            <div class="relative grid h-28 w-28 shrink-0 place-items-center"><svg class="absolute inset-0 -rotate-90" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring2" cx="50" cy="50" r="44" stroke="var(--fill)"/><circle class="ring2" cx="50" cy="50" r="44" stroke="var(--chart)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="32"/></svg><div class="text-center"><svg class="ic sm sec" aria-hidden="true"><use href="#i-sun"/></svg><p class="text-footnote font-semibold tnum" data-bind="clk">8:05 AM</p></div></div>
-            <div class="min-w-0 flex-1"><h2 class="text-title2" data-bind="dlong">November 13</h2><p class="sec text-subhead" data-bind="dday">Friday</p>
-              <p class="mt-2 text-subhead tnum">1,500 <span class="sec text-footnote">steps/day</span></p><div class="meter mt-1" role="meter" aria-label="Daily steps" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="1500"><i style="width:50%"></i></div></div></div>
-          <div class="soft flex-1"><div class="sec calgrid mb-1 text-footnote font-semibold" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="calgrid" data-bind-cal="cal" role="group" aria-label="Pick a date"></div></div>
+        <article class="card justify-between gap-3" data-c="bigcal" data-s="6x6" aria-label="Calendar and live daily goal">
+          <div class="flex items-center gap-4 pr-9">
+            <div class="relative grid h-24 w-24 shrink-0 place-items-center"><svg class="absolute inset-0 -rotate-90" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring2" cx="50" cy="50" r="44" stroke="var(--fill)"/><circle class="ring2" cx="50" cy="50" r="44" stroke="var(--chart)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="32"/></svg><div class="text-center"><svg class="ic sm mx-auto" style="color:var(--accent-text)" aria-hidden="true"><use href="#i-sun"/></svg><p class="mt-0.5 text-[11px] font-bold tnum" data-bind="clk">8:05 AM</p></div></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="text-title2" data-bind="dlong">November 25</h2>
+                <span class="sec text-footnote font-semibold" data-bind="dday">Wednesday</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between gap-2 text-footnote">
+                <p class="font-semibold tnum"><span data-bind="steps-live">1,542</span> <span class="sec font-normal">/ 2,500 steps</span></p>
+                <span class="font-mono text-[11px] font-semibold" style="color:var(--accent-text)">62%</span>
+              </div>
+              <div class="meter mt-1.5" role="meter" aria-label="Daily steps" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="1542"><i style="width:62%"></i></div>
+              <div class="sec mt-2 flex flex-wrap items-center gap-3 font-mono text-[11px] tnum">
+                <span>1.2 km</span><span>84 kcal</span><span>12d streak</span>
+              </div>
+            </div>
+          </div>
+          <div class="soft flex flex-1 flex-col justify-between gap-2 !p-3">
+            <div>
+              <div class="sec calgrid mb-1.5 text-footnote font-semibold" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+              <div class="calgrid" data-bind-cal="cal" role="group" aria-label="Pick a date"></div>
+            </div>
+            <div class="sec flex items-center justify-between border-t border-sep pt-2 text-[11px] font-mono">
+              <span class="inline-flex items-center gap-1.5"><i class="inline-block h-2 w-2 rounded-full" style="background:var(--accent)" aria-hidden="true"></i>Active day synced</span>
+              <span>Goal: 2,500 / day</span>
+            </div>
+          </div>
         </article>
 
         <!-- W27 Meeting -->
-        <article class="card justify-between" data-c="meeting" data-s="3x3" aria-label="Next meeting">
-          <svg class="ic sec" aria-hidden="true"><use href="#i-bag2"/></svg>
-          <div><h2 class="text-title2">Design Team Meeting</h2><p class="sec mt-1 text-footnote font-semibold uppercase tracking-wide">Starts in 32 min</p></div>
+        <article class="card justify-between gap-3" data-c="meeting" data-s="3x3" aria-label="Next meeting live countdown">
+          <div class="flex items-center justify-between gap-2 pr-9">
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-tile border border-sep" aria-hidden="true"><svg class="ic sm" style="color:var(--accent-text)" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <span class="pill accent !min-h-0 !py-0.5 !px-2 font-mono text-[11px] font-semibold tnum"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></i><span data-bind="meet-cd-short">32:00</span></span>
+          </div>
+          <div>
+            <h2 class="text-title2 leading-tight">Design Team Meeting</h2>
+            <p class="sec mt-1 text-footnote">10:00 – 10:45 AM · Studio B</p>
+            <p class="sec mt-0.5 text-[11px] font-mono uppercase tracking-wide tnum" data-bind="meet-cd">Starts in 32m 00s</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 border-t border-sep pt-2.5">
+            <div class="flex -space-x-2" aria-hidden="true">
+              <span class="avatar !h-6 !w-6 ring-2 ring-surface"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80&q=80" alt="" loading="lazy" decoding="async" width="24" height="24" /></span>
+              <span class="avatar !h-6 !w-6 ring-2 ring-surface"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&h=80&q=80" alt="" loading="lazy" decoding="async" width="24" height="24" /></span>
+              <span class="grid h-6 w-6 place-items-center rounded-full bg-fill text-[10px] font-bold ring-2 ring-surface">+4</span>
+            </div>
+            <button class="btn btn-secondary w-meet-cta !min-h-[1.875rem] px-2.5 text-[11px] font-semibold" type="button" data-action="sheet" data-sheet="Design Team Meeting">Join Meet</button>
+          </div>
         </article>
 
         <!-- W28 Music mini -->
@@ -1040,8 +1114,23 @@
         </article>
 
         <!-- W34 Analog clock -->
-        <article class="card items-center justify-center" data-c="clock1" data-s="3x3" aria-label="Analog clock">
-          <div class="clockface w-36" data-clock role="img" aria-label="Analog clock"><div class="tick" aria-hidden="true"><i style="transform:rotate(0)"></i><i style="transform:rotate(90deg)"></i><i style="transform:rotate(180deg)"></i><i style="transform:rotate(270deg)"></i></div><i class="hand h" style="--w:5px;--l:26%" aria-hidden="true"></i><i class="hand m" style="--w:3px;--l:38%" aria-hidden="true"></i></div>
+        <article class="card items-center justify-between gap-2.5" data-c="clock1" data-s="3x3" aria-label="Real-time analog and world clock">
+          <div class="flex w-full items-center justify-between gap-2 pr-9">
+            <span class="sec text-[11px] font-semibold uppercase tracking-[.1em]" data-bind="tz-short">Local</span>
+            <span class="font-mono text-footnote font-bold tnum" style="color:var(--accent-text)" data-bind="hhmmss">12:18:00</span>
+          </div>
+          <div class="clockface w-28" data-clock role="img" aria-label="Analog clock">
+            <div class="tick" aria-hidden="true"><i style="transform:rotate(0)"></i><i style="transform:rotate(90deg)"></i><i style="transform:rotate(180deg)"></i><i style="transform:rotate(270deg)"></i></div>
+            <i class="hand h" style="--w:4.5px;--l:26%" aria-hidden="true"></i>
+            <i class="hand m" style="--w:3px;--l:37%" aria-hidden="true"></i>
+            <i class="hand s" style="--w:1.5px;--l:42%;--hc:var(--accent)" aria-hidden="true"></i>
+            <span class="pointer-events-none absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full" style="background:var(--accent)" aria-hidden="true"></span>
+          </div>
+          <div class="soft grid w-full grid-cols-3 gap-1 !py-1.5 !px-2 text-center font-mono text-[10px] tnum">
+            <div><span class="sec block">NYC</span><b data-bind="wt-nyc">05:35</b></div>
+            <div><span class="sec block">LDN</span><b data-bind="wt-ldn">10:35</b></div>
+            <div><span class="sec block">TYO</span><b data-bind="wt-tyo">19:35</b></div>
+          </div>
         </article>
 
         <!-- W35 Photo likes -->
@@ -1056,19 +1145,30 @@
         </article>
 
         <!-- W37 Month calendar -->
-        <article class="card gap-3" data-c="cal2" data-s="6x6" aria-label="Month calendar">
-          <div class="flex items-start justify-between"><div><p class="text-title1 tnum" data-bind="dnum">13</p><p class="sec text-callout" data-bind="dmonyear">November 2026</p></div>
-            <span class="grid h-12 w-12 place-items-center rounded-xl" style="background:var(--accent);color:var(--on-accent)" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span></div>
-          <div class="sec calgrid text-footnote font-semibold" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
-          <div class="calgrid -mt-2 content-start" data-bind-cal="cal2" data-sun role="group" aria-label="Pick a date"></div>
-          <div class="soft mt-auto flex flex-col gap-2">
+        <article class="card justify-between gap-3" data-c="cal2" data-s="6x6" aria-label="Month calendar and live agenda">
+          <div class="flex items-start justify-between gap-2 pr-9">
+            <div>
+              <div class="flex items-baseline gap-2.5">
+                <p class="text-title1 font-bold tnum leading-none" data-bind="dnum">25</p>
+                <span class="pill accent !min-h-0 !py-0.5 !px-2 font-mono text-[11px] tnum" data-bind="clk">6:35 PM</span>
+              </div>
+              <p class="sec mt-1 text-subhead" data-bind="dmonyear">November 2026</p>
+            </div>
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style="background:var(--accent);color:var(--on-accent)" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          </div>
+          <div class="grid gap-1">
+            <div class="sec calgrid text-footnote font-semibold" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+            <div class="calgrid content-start" data-bind-cal="cal2" data-sun role="group" aria-label="Pick a date"></div>
+          </div>
+          <div class="soft flex flex-col gap-2 !p-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="sec text-footnote font-semibold uppercase tracking-wide">Agenda · <span data-bind="cal2-day">Nov 21</span></h3>
-              <button class="linkbtn inline text-footnote" type="button" data-action="sheet" data-sheet="New calendar event">+ Add event</button>
+              <h3 class="sec text-footnote font-semibold uppercase tracking-wide">Agenda · <span data-bind="cal2-day">Nov 25</span></h3>
+              <button class="linkbtn inline text-footnote font-semibold" type="button" data-action="sheet" data-sheet="New calendar event">+ Add event</button>
             </div>
             <ul class="grid gap-1.5 text-subhead">
-              <li class="flex items-center gap-2.5"><span class="h-7 w-1 shrink-0 rounded-full" style="background:var(--accent)" aria-hidden="true"></span><span class="min-w-0 flex-1 truncate font-semibold">Design Critique</span><span class="sec text-footnote tnum">10:00 AM · Studio B</span></li>
-              <li class="flex items-center gap-2.5"><span class="h-7 w-1 shrink-0 rounded-full" style="background:var(--chart)" aria-hidden="true"></span><span class="min-w-0 flex-1 truncate font-semibold">Q4 Product Sync</span><span class="sec text-footnote tnum">2:30 PM · Meet</span></li>
+              <li class="flex items-center gap-2.5"><span class="h-6 w-1 shrink-0 rounded-full" style="background:var(--accent)" aria-hidden="true"></span><span class="min-w-0 flex-1 truncate font-semibold">Design Critique</span><span class="sec font-mono text-footnote tnum">10:00 AM · Studio B</span></li>
+              <li class="flex items-center gap-2.5"><span class="h-6 w-1 shrink-0 rounded-full" style="background:var(--chart)" aria-hidden="true"></span><span class="min-w-0 flex-1 truncate font-semibold">Q4 Product Sync</span><span class="sec font-mono text-footnote tnum">2:30 PM · Meet</span></li>
+              <li class="flex items-center gap-2.5"><span class="h-6 w-1 shrink-0 rounded-full bg-label opacity-45" aria-hidden="true"></span><span class="min-w-0 flex-1 truncate font-semibold">SEO Core Vitals Audit</span><span class="sec font-mono text-footnote tnum">4:00 PM · Edge</span></li>
             </ul>
           </div>
         </article>
@@ -1170,14 +1270,32 @@
         </article>
 
         <!-- W47 Album -->
-        <article class="card t-black tone justify-between gap-0 p-0" data-c="album" data-s="3x4" aria-label="Now playing">
-          <div class="relative flex flex-1 items-center justify-center overflow-hidden card-pad" style="background:var(--ink-end)" aria-hidden="true">
+        <article class="card t-black tone justify-between gap-0 p-0" data-c="album" data-s="3x4" aria-label="Now playing Golden Hour by Ava Lune">
+          <div class="relative flex flex-1 flex-col justify-between overflow-hidden card-pad" style="background:var(--ink-end)">
             <img class="media-cover pointer-events-none absolute inset-0" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy" decoding="async" width="600" height="400" />
-            <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.72))"></div>
-            <p class="relative text-center text-display font-black" style="color:var(--hl);letter-spacing:-.04em">GOLD.</p>
+            <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(180deg,rgba(0,0,0,.48) 0%,rgba(0,0,0,.22) 45%,rgba(0,0,0,.82) 100%)"></div>
+            <div class="relative z-10 flex items-center justify-between gap-2 pr-9">
+              <span class="pill !min-h-0 !py-0.5 !px-2 text-[11px] font-semibold" style="background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.16)">Lossless · Atmos</span>
+              <span class="flex h-3.5 items-end gap-0.5" aria-hidden="true"><i class="w-alb-bar" style="--bh:.45;--bd:0s"></i><i class="w-alb-bar" style="--bh:.9;--bd:.15s"></i><i class="w-alb-bar" style="--bh:.6;--bd:.3s"></i><i class="w-alb-bar" style="--bh:.85;--bd:.45s"></i></span>
+            </div>
+            <div class="relative z-10 my-auto py-3 text-center">
+              <p class="text-[10px] font-semibold uppercase tracking-[.22em]" style="color:rgba(255,255,255,.72)">2026 Remaster · Track 04</p>
+              <p class="mt-0.5 text-display font-black leading-none" style="color:var(--hl);letter-spacing:-.04em">GOLD.</p>
+            </div>
           </div>
-          <div class="card-pad text-center"><svg class="ic mx-auto sec" aria-hidden="true"><use href="#i-music"/></svg><h2 class="mt-1 text-subhead font-semibold uppercase">Golden Hour</h2><p class="sec text-footnote">Ava Lune</p>
-            <div class="meter mt-3" role="progressbar" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><i style="width:52%"></i></div></div>
+          <div class="card-pad grid gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="truncate text-subhead font-bold uppercase tracking-wide">Golden Hour</h2>
+                <p class="sec truncate text-footnote">Ava Lune · Synth Pop</p>
+              </div>
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full" style="background:var(--accent);color:var(--on-accent)" aria-hidden="true"><svg class="ic sm" style="width:.9rem;height:.9rem"><use href="#i-play"/></svg></span>
+            </div>
+            <div>
+              <div class="meter" role="progressbar" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><i style="width:52%"></i></div>
+              <div class="sec mt-1.5 flex items-center justify-between font-mono text-[11px] tnum"><span>1:48</span><span>3:42</span></div>
+            </div>
+          </div>
         </article>
 
         <!-- W48 Flight -->
@@ -1240,10 +1358,28 @@
         </article>
 
         <!-- W51 Big clock -->
-        <article class="card items-center justify-center" data-c="clock4" data-s="3x4" aria-label="Clock">
-          <div class="clockface w-full max-w-[18rem]" style="background:#fff;color:#111;box-shadow:0 0 0 1px var(--sep)" data-clock role="img" aria-label="Analog clock"><i class="hand h" style="--w:7px;--l:26%;--hc:#111" aria-hidden="true"></i><i class="hand m" style="--w:7px;--l:36%;--hc:#111" aria-hidden="true"></i><i class="hand s" style="--w:2px;--l:42%;--hc:var(--accent-text)" aria-hidden="true"></i>
-            <span class="absolute left-1/2 top-4 -translate-x-1/2 text-callout" style="color:#111" aria-hidden="true">12</span><span class="absolute right-4 top-1/2 -translate-y-1/2 text-callout" style="color:#111" aria-hidden="true">3</span><span class="absolute bottom-4 left-1/2 -translate-x-1/2 text-callout" style="color:#111" aria-hidden="true">6</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-callout" style="color:#111" aria-hidden="true">9</span>
-            <span class="absolute inset-x-0 bottom-[24%] text-center text-callout tnum" style="color:#111"><b>Local</b> <span data-bind="hhmm">12:18</span></span></div>
+        <article class="card items-center justify-between gap-3" data-c="clock4" data-s="3x4" aria-label="Local analog and digital clock">
+          <div class="flex w-full items-center justify-between gap-2 pr-9">
+            <span class="sec text-footnote font-semibold uppercase tracking-[.12em]">World Time</span>
+            <span class="inline-flex items-center gap-1.5 text-footnote font-semibold" style="color:var(--accent-text)"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></i>Live</span>
+          </div>
+          <div class="clockface w-full max-w-[11.25rem]" style="background:#fff;color:#111;box-shadow:0 0 0 1px var(--sep)" data-clock role="img" aria-label="Analog clock">
+            <i class="hand h" style="--w:6px;--l:27%;--hc:#111" aria-hidden="true"></i>
+            <i class="hand m" style="--w:5px;--l:37%;--hc:#111" aria-hidden="true"></i>
+            <i class="hand s" style="--w:2px;--l:42%;--hc:var(--accent-text)" aria-hidden="true"></i>
+            <span class="pointer-events-none absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full" style="background:#111;box-shadow:0 0 0 2px #fff" aria-hidden="true"></span>
+            <span class="absolute left-1/2 top-2.5 -translate-x-1/2 text-footnote font-bold" style="color:#111" aria-hidden="true">12</span>
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-footnote font-bold" style="color:#111" aria-hidden="true">3</span>
+            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 text-footnote font-bold" style="color:#111" aria-hidden="true">6</span>
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-footnote font-bold" style="color:#111" aria-hidden="true">9</span>
+          </div>
+          <div class="soft flex w-full items-center justify-between gap-2 !py-2 !px-3">
+            <div class="flex items-baseline gap-1.5">
+              <span class="sec text-footnote font-semibold">Local</span>
+              <span class="text-subhead font-bold tnum" data-bind="hhmm">12:18</span>
+            </div>
+            <span class="sec font-mono text-[11px]">Synced</span>
+          </div>
         </article>
 
         <!-- W52 Join -->
@@ -1295,14 +1431,17 @@
         </article>
 
         <!-- W58 Mountain temp -->
-        <article class="card ink relative justify-between gap-0 overflow-hidden p-0" style="background:linear-gradient(165deg,var(--ink-start),var(--ink-end) 82%)" data-c="mountain" data-s="3x4" aria-label="Alpine weather at Zermatt Peak, minus 20 degrees Celsius">
-          <div class="relative z-[1] flex items-start justify-between gap-2 card-pad pb-0">
+        <article class="card ink relative justify-between gap-0 overflow-hidden p-0" style="background:linear-gradient(165deg,var(--ink-start),var(--ink-end) 82%)" data-c="mountain" data-s="3x4" aria-label="Live Alpine weather at Zermatt Peak, minus 20 degrees Celsius">
+          <div class="relative z-[1] flex items-start justify-between gap-2 card-pad pb-0 pr-12">
             <div class="min-w-0">
-              <p class="text-footnote font-semibold uppercase tracking-[.12em] leading-tight" style="color:rgba(255,255,255,.72)">Zermatt Peak</p>
+              <div class="flex items-center gap-1.5">
+                <p class="text-footnote font-semibold uppercase tracking-[.12em] leading-tight" style="color:rgba(255,255,255,.72)">Zermatt Peak</p>
+                <span class="font-mono text-[10px] font-semibold tnum" style="color:var(--hl)">CET <span data-bind="wt-zur">11:35</span></span>
+              </div>
               <p class="mt-0.5 text-subhead font-semibold text-white leading-tight">3,883 m · Snowfall</p>
             </div>
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 backdrop-blur-sm" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="h-6 w-6 overflow-visible">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/10 backdrop-blur-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-5 w-5 overflow-visible">
                 <path class="anim-cloud" d="M17.5 14.5H7a4 4 0 0 1-.4-8 5.2 5.2 0 0 1 10 1.4A3.5 3.5 0 0 1 17.5 14.5Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 <circle class="anim-flake f1" cx="8" cy="16.5" r="1.1" fill="var(--hl)" />
                 <circle class="anim-flake f2" cx="12" cy="17.5" r="1.2" fill="#ffffff" />
@@ -1314,7 +1453,7 @@
             <svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMax slice" class="h-full w-full">
               <defs>
                 <radialGradient id="alpine-glow" cx="56%" cy="28%" r="54%">
-                  <stop offset="0%" stop-color="var(--hl)" stop-opacity=".24" />
+                  <stop offset="0%" stop-color="var(--hl)" stop-opacity=".28" />
                   <stop offset="100%" stop-color="var(--hl)" stop-opacity="0" />
                 </radialGradient>
               </defs>
@@ -1330,14 +1469,21 @@
               <path d="M-8 112 L-8 98 C56 88 128 102 248 90 L248 112 Z" fill="rgba(255,255,255,.14)" />
             </svg>
           </div>
-          <div class="relative z-[1] flex items-end justify-between gap-2 border-t border-white/15 bg-black/25 backdrop-blur-sm card-pad">
-            <div>
-              <p class="text-bignum tnum font-bold leading-none text-white">−20°C</p>
-              <p class="mt-1 text-footnote leading-tight" style="color:rgba(255,255,255,.76)">Feels −27°C</p>
+          <div class="relative z-[1] grid gap-2.5 border-t border-white/15 bg-black/28 backdrop-blur-sm card-pad">
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <p class="text-bignum tnum font-bold leading-none text-white">−20°C</p>
+                <p class="mt-1 text-footnote leading-tight" style="color:rgba(255,255,255,.76)">Feels −27°C · Powder</p>
+              </div>
+              <div class="text-right text-footnote tnum leading-snug">
+                <p style="color:rgba(255,255,255,.76)">Wind <b class="font-semibold" style="color:var(--hl)">34 km/h</b></p>
+                <p style="color:rgba(255,255,255,.76)">Snow <b class="font-semibold" style="color:var(--hl)">18 cm</b></p>
+              </div>
             </div>
-            <div class="text-right text-footnote tnum leading-snug">
-              <p style="color:rgba(255,255,255,.76)">Wind <b class="font-semibold" style="color:var(--hl)">34 km/h</b></p>
-              <p style="color:rgba(255,255,255,.76)">Snow <b class="font-semibold" style="color:var(--hl)">18 cm</b></p>
+            <div class="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px]" style="color:rgba(255,255,255,.74)">
+              <span>Lifts 14/16 Open</span>
+              <span>Vis 4.2 km</span>
+              <span style="color:var(--hl)">Live</span>
             </div>
           </div>
         </article>
@@ -1862,23 +2008,33 @@
 
         <!-- SC-05..09 Schedule, Business Plan, Projects, Reminders & Overview Gauge (Redesigned) -->
         <div class="sc-6 sc-stack">
-          <article class="card hero relative overflow-hidden justify-between min-h-[15rem]" data-sc="schedule" aria-label="Stay on Schedule">
-            <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true">
-              <circle cx="285" cy="185" r="78" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
-              <circle cx="285" cy="185" r="128" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
-              <circle cx="285" cy="185" r="178" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          <article class="card hero relative overflow-hidden justify-between gap-4 min-h-[16.5rem]" data-sc="schedule" aria-label="Stay on Schedule">
+            <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 440 240" preserveAspectRatio="none" aria-hidden="true">
+              <circle class="sc-sched-ring" style="--rg-d:0s" cx="350" cy="128" r="56" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+              <circle class="sc-sched-ring" style="--rg-d:.4s" cx="350" cy="128" r="98" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1" stroke-dasharray="4 4"/>
+              <circle class="sc-sched-ring" style="--rg-d:.8s" cx="350" cy="128" r="142" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="1"/>
             </svg>
-            <div class="relative z-10 max-w-[16rem]">
-              <h2 class="text-title2">Stay on Schedule</h2>
-              <p class="mt-1.5 text-subhead" style="color:var(--ink-2)">Never miss a task or meeting with smart reminders tailored to your project deadlines.</p>
-              <button class="btn mt-4 !min-h-[2.375rem] bg-white px-4 text-footnote font-semibold" style="color:var(--ink)" type="button" data-sc-act="open-cmd" title="Search tasks and deadlines in Command Palette"><svg class="ic sm" style="width:.875rem;height:.875rem" aria-hidden="true"><use href="#i-search"/></svg>Search Now</button>
+            <div class="relative z-10 flex flex-col justify-between gap-3 sm:max-w-[60%]">
+              <div class="flex flex-wrap items-center gap-2 pr-9">
+                <span class="pill !min-h-0 !py-0.5 !px-2.5 text-[11px] font-semibold" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.18)"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full" style="background:var(--ink-hl)" aria-hidden="true"></i>SEO &amp; Sprint Sync</span>
+                <span class="font-mono text-[11px]" style="color:var(--ink-2)">3 due today</span>
+              </div>
+              <div>
+                <h2 class="text-title2">Stay on Schedule</h2>
+                <p class="mt-1.5 text-subhead leading-snug" style="color:var(--ink-2)">Never miss a crawl audit, publish window, or team review with smart reminders synced to every milestone.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button class="btn !min-h-[2.25rem] bg-white px-4 text-footnote font-semibold" style="color:var(--ink)" type="button" data-sc-act="open-cmd" title="Search tasks and deadlines in Command Palette"><svg class="ic sm" style="width:.875rem;height:.875rem" aria-hidden="true"><use href="#i-search"/></svg>Search Now</button>
+                <span class="pill !min-h-[2.25rem] !px-3 text-footnote font-medium" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.14)">Next: 2:30 PM Audit</span>
+              </div>
             </div>
-            <div class="pointer-events-none absolute right-0 top-0 bottom-0 hidden w-[48%] sm:block" aria-hidden="true">
-              <span class="avatar !h-10 !w-10 absolute" style="left:58%;top:12%"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="avatar !h-10 !w-10 absolute" style="left:28%;top:34%"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="avatar !h-10 !w-10 absolute" style="left:76%;top:38%"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="avatar !h-10 !w-10 absolute" style="left:16%;top:66%"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
-              <span class="avatar !h-10 !w-10 absolute" style="left:60%;top:68%"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+            <div class="pointer-events-none absolute right-0 top-0 bottom-0 hidden w-[42%] sm:block" aria-hidden="true">
+              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:52%;top:14%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:0s"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:16%;top:32%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:.35s"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:72%;top:42%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:.7s"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:24%;top:64%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:1.05s"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+              <span class="avatar sc-sched-av !h-10 !w-10 absolute" style="left:60%;top:72%;box-shadow:0 0 0 2px rgba(255,255,255,.32);--av-d:1.4s"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80" alt="Team member" loading="lazy" decoding="async" width="40" height="40" /></span>
+              <span class="pill absolute bottom-3 right-3 !min-h-0 !py-1 !px-2.5 text-[11px] font-mono" style="background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.16)">5 online</span>
             </div>
           </article>
 
@@ -2122,40 +2278,52 @@
 
         <!-- SC-23 Stress / Recovery Balance + HRR / HRV (Image 5 TL) -->
         <article class="card sc-7 justify-between gap-4" data-sc="stress" aria-label="Stress and Recovery Balance">
-          <div class="flex items-baseline justify-between gap-2">
-            <h2 class="text-headline">Stress / Recovery Balance</h2>
-            <span class="sec text-subhead tnum">+0.23</span>
-          </div>
-          <div>
-            <svg viewBox="0 0 320 62" class="h-16 w-full overflow-visible" aria-hidden="true">
-              <polyline points="8,44 64,20 112,38 148,26 202,16 254,30 312,26" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
-              <circle cx="8" cy="44" r="3.5" fill="var(--accent)"/><circle cx="64" cy="20" r="3.5" fill="var(--accent)"/><circle cx="112" cy="38" r="3.5" fill="var(--accent)"/><circle cx="148" cy="26" r="3.5" fill="var(--accent)"/><circle cx="202" cy="16" r="3.5" fill="var(--accent)"/><circle cx="254" cy="30" r="3.5" fill="var(--accent)"/><circle cx="312" cy="26" r="3.5" fill="var(--accent)"/>
-            </svg>
-            <div class="sec mt-1 flex justify-between text-footnote"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
-          </div>
-          <div class="grid grid-cols-1 gap-4 border-t border-sep pt-3 sm:grid-cols-2">
+          <div class="flex flex-wrap items-start justify-between gap-2 pr-9">
             <div>
-              <div class="flex items-baseline justify-between"><span class="sec text-footnote font-semibold">HRR</span><span class="tnum text-footnote font-semibold">+8%</span></div>
-              <div class="mt-2 flex h-16 items-end justify-between gap-2 text-center text-footnote">
-                <div class="flex-1"><div class="mx-auto w-3 rounded-full" style="height:2.4rem;background:var(--accent)"></div><span class="sec">Sat</span></div>
-                <div class="flex-1"><div class="mx-auto w-3 rounded-full" style="height:1.1rem;background:var(--accent)"></div><span class="sec">Sun</span></div>
-                <div class="flex-1"><div class="mx-auto w-3 rounded-full" style="height:2.75rem;background:var(--accent)"></div><span class="sec">Mon</span></div>
-                <div class="flex-1"><div class="mx-auto w-3 rounded-full" style="height:1.85rem;background:var(--accent)"></div><span class="sec">Tue</span></div>
-                <div class="flex-1"><div class="mx-auto w-3 rounded-full" style="height:2.35rem;background:var(--accent)"></div><span class="sec">Wed</span></div>
-                <div class="flex-1"><div class="mx-auto w-3 rounded-full" style="height:2.1rem;background:var(--accent)"></div><span class="sec">Thu</span></div>
+              <h2 class="text-title2">Stress / Recovery Balance</h2>
+              <p class="sec text-footnote">Autonomic Readiness · 8-Month Biometric Trend</p>
+            </div>
+            <span class="pill accent font-mono text-footnote font-semibold tnum">+0.23 Optimal</span>
+          </div>
+          <div class="soft grid gap-2 !p-3">
+            <svg viewBox="0 0 420 74" preserveAspectRatio="none" class="h-20 w-full overflow-visible" aria-hidden="true">
+              <line x1="0" y1="18" x2="420" y2="18" stroke="var(--sep)" stroke-dasharray="3 4" stroke-width="1"/>
+              <line x1="0" y1="42" x2="420" y2="42" stroke="var(--sep)" stroke-dasharray="3 4" stroke-width="1"/>
+              <line x1="0" y1="66" x2="420" y2="66" stroke="var(--sep)" stroke-width="1"/>
+              <polygon points="10,54 78,26 146,44 214,22 282,16 350,32 410,20 410,66 10,66" fill="var(--accent)" fill-opacity=".14"/>
+              <polyline class="sc-stress-line" points="10,54 78,26 146,44 214,22 282,16 350,32 410,20" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="54" r="3.5" fill="var(--accent)"/><circle cx="78" cy="26" r="3.5" fill="var(--accent)"/><circle cx="146" cy="44" r="3.5" fill="var(--accent)"/><circle cx="214" cy="22" r="3.5" fill="var(--accent)"/><circle cx="282" cy="16" r="4" fill="var(--accent)"/><circle cx="350" cy="32" r="3.5" fill="var(--accent)"/><circle cx="410" cy="20" r="4" fill="var(--accent)"/>
+            </svg>
+            <div class="sec flex justify-between font-mono text-[11px] tnum"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="soft grid gap-2.5 !p-3">
+              <div class="flex items-center justify-between gap-2">
+                <div><span class="text-footnote font-semibold">HRR Daily</span><p class="sec text-[11px]">Avg 34 bpm drop</p></div>
+                <span class="pill accent !min-h-0 !py-0.5 !px-2 font-mono text-[11px] font-semibold tnum">+8%</span>
+              </div>
+              <div class="flex h-16 items-end justify-between gap-2 text-center text-[11px]">
+                <div class="flex flex-1 flex-col items-center gap-1"><div class="flex h-12 w-3 items-end rounded-full bg-fill p-[1px]"><span class="sc-hrr-bar w-full rounded-full" style="height:78%;background:var(--accent);--hb-d:0s"></span></div><span class="sec">Sat</span></div>
+                <div class="flex flex-1 flex-col items-center gap-1"><div class="flex h-12 w-3 items-end rounded-full bg-fill p-[1px]"><span class="sc-hrr-bar w-full rounded-full" style="height:42%;background:var(--accent);--hb-d:.12s"></span></div><span class="sec">Sun</span></div>
+                <div class="flex flex-1 flex-col items-center gap-1"><div class="flex h-12 w-3 items-end rounded-full bg-fill p-[1px]"><span class="sc-hrr-bar w-full rounded-full" style="height:92%;background:var(--accent);--hb-d:.24s"></span></div><span class="sec">Mon</span></div>
+                <div class="flex flex-1 flex-col items-center gap-1"><div class="flex h-12 w-3 items-end rounded-full bg-fill p-[1px]"><span class="sc-hrr-bar w-full rounded-full" style="height:64%;background:var(--accent);--hb-d:.36s"></span></div><span class="sec">Tue</span></div>
+                <div class="flex flex-1 flex-col items-center gap-1"><div class="flex h-12 w-3 items-end rounded-full bg-fill p-[1px]"><span class="sc-hrr-bar w-full rounded-full" style="height:82%;background:var(--accent);--hb-d:.48s"></span></div><span class="sec">Wed</span></div>
+                <div class="flex flex-1 flex-col items-center gap-1"><div class="flex h-12 w-3 items-end rounded-full bg-fill p-[1px]"><span class="sc-hrr-bar w-full rounded-full" style="height:72%;background:var(--accent);--hb-d:.6s"></span></div><span class="sec">Thu</span></div>
               </div>
             </div>
-            <div>
-              <div class="flex items-baseline justify-between"><span class="sec text-footnote font-semibold">HRV</span><span class="tnum text-footnote font-semibold">+12%</span></div>
-              <div class="relative mx-auto mt-1 w-36 text-center">
+            <div class="soft flex flex-col justify-between gap-2 !p-3">
+              <div class="flex items-center justify-between gap-2">
+                <div><span class="text-footnote font-semibold">HRV Readiness</span><p class="sec text-[11px]">Balanced zone</p></div>
+                <span class="pill accent !min-h-0 !py-0.5 !px-2 font-mono text-[11px] font-semibold tnum">+12%</span>
+              </div>
+              <div class="relative mx-auto w-36 text-center">
                 <svg viewBox="0 0 140 76" class="w-full" aria-hidden="true">
                   <path d="M 16 68 A 54 54 0 0 1 124 68" fill="none" stroke="var(--fill)" stroke-width="10" stroke-dasharray="3 4"/>
                   <path d="M 16 68 A 54 54 0 0 1 112 36" fill="none" stroke="var(--accent)" stroke-width="10" stroke-dasharray="3 4"/>
                 </svg>
-                <div class="-mt-11">
-                  <p class="text-headline tnum leading-none">79</p>
-                  <p class="sec text-footnote">mg/dL</p>
-                  <p class="sec text-footnote">67% capacity</p>
+                <div class="-mt-10">
+                  <p class="text-headline font-bold tnum leading-none">79 <span class="sec text-[11px] font-normal">ms</span></p>
+                  <p class="sec mt-1 text-[10px] font-medium">67% capacity</p>
                 </div>
               </div>
             </div>
@@ -2805,23 +2973,38 @@
 
         <!-- SC-47 Live Voice / Audio Equalizer (Hover Wave Loop) -->
         <article class="card sc-4 justify-between gap-3" data-sc="voice-wave" data-active="0" aria-label="Live Voice Equalizer">
-          <div class="flex items-center justify-between gap-2">
-            <div><h2 class="text-title2">Voice Equalizer</h2><p class="sec text-footnote">Hover for live wave loop</p></div>
-            <span class="pill accent font-mono text-footnote tnum" data-sc-bind="vw-db">-12.4 dB</span>
+          <div class="flex items-start justify-between gap-2 pr-9">
+            <div class="min-w-0">
+              <h2 class="text-title2">Voice Equalizer</h2>
+              <p class="sec text-footnote">48 kHz · 24-bit · Noise Gate On</p>
+            </div>
+            <span class="pill accent shrink-0 font-mono text-footnote tnum" data-sc-bind="vw-db">-12.4 dB</span>
           </div>
-          <div class="soft flex h-20 items-end gap-1.5 !p-3" aria-hidden="true">
-            <span class="sc-eq-bar" style="--eq-h:.38;--eq-d:.00s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.72;--eq-d:.08s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.54;--eq-d:.16s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.92;--eq-d:.24s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.64;--eq-d:.32s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.84;--eq-d:.40s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.48;--eq-d:.48s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.96;--eq-d:.56s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.68;--eq-d:.64s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.42;--eq-d:.72s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.78;--eq-d:.80s"></span>
-            <span class="sc-eq-bar" style="--eq-h:.52;--eq-d:.88s"></span>
+          <div class="soft grid gap-2 !p-3">
+            <div class="relative flex h-20 items-end justify-between gap-1 px-0.5" aria-hidden="true">
+              <span class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-sep"></span>
+              <span class="sc-eq-bar" style="--eq-h:.32;--eq-d:.00s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.62;--eq-d:.05s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.48;--eq-d:.10s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.86;--eq-d:.15s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.56;--eq-d:.20s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.78;--eq-d:.25s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.94;--eq-d:.30s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.68;--eq-d:.35s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.44;--eq-d:.40s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.88;--eq-d:.45s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.74;--eq-d:.50s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.52;--eq-d:.55s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.96;--eq-d:.60s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.64;--eq-d:.65s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.40;--eq-d:.70s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.72;--eq-d:.75s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.50;--eq-d:.80s"></span>
+              <span class="sc-eq-bar" style="--eq-h:.36;--eq-d:.85s"></span>
+            </div>
+            <div class="sec flex items-center justify-between font-mono text-[10px] tnum">
+              <span>60Hz</span><span>250Hz</span><span>1kHz</span><span>4kHz</span><span>16kHz</span>
+            </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex gap-1 rounded-full bg-fill p-1" role="group" aria-label="Audio preset">
@@ -3018,14 +3201,23 @@
 
         <!-- SC-56 Dynamic Mesh Gradient Studio (sc-6) -->
         <article class="card sc-6 justify-between gap-3" data-sc="gradient-mesh" aria-label="Dynamic Mesh Gradient Studio">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2 pr-9">
             <div><h2 class="text-title2">Mesh Gradient</h2><p class="sec text-footnote" data-sc-bind="mesh-sub">Aurora · Hover to drift orbs</p></div>
             <button class="btn btn-secondary !min-h-[2rem] px-3 text-footnote" type="button" data-sc-act="mesh-copy"><svg class="ic sm" aria-hidden="true"><use href="#i-copy"/></svg><span data-sc-bind="mesh-copy-lbl">Copy CSS</span></button>
           </div>
-          <div class="relative h-24 overflow-hidden rounded-2xl border border-sep bg-tile" aria-hidden="true">
-            <span class="sc-mesh-orb h-24 w-24" data-sc-bind="mesh-orb1" style="top:-18%;left:8%;background:var(--accent);--m-d:0s"></span>
-            <span class="sc-mesh-orb h-20 w-20" data-sc-bind="mesh-orb2" style="bottom:-22%;right:14%;background:#38bdf8;--m-d:.9s"></span>
-            <span class="sc-mesh-orb h-16 w-16" data-sc-bind="mesh-orb3" style="top:18%;left:45%;background:#a855f7;--m-d:1.7s"></span>
+          <div class="relative h-28 overflow-hidden rounded-2xl border border-sep" style="background:radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent) 18%, var(--tile)), var(--tile))">
+            <span class="sc-mesh-orb h-44 w-44" data-sc-bind="mesh-orb1" style="top:-38%;left:-4%;background:var(--accent);--m-d:0s" aria-hidden="true"></span>
+            <span class="sc-mesh-orb h-44 w-44" data-sc-bind="mesh-orb2" style="bottom:-42%;right:4%;background:#38bdf8;--m-d:.9s" aria-hidden="true"></span>
+            <span class="sc-mesh-orb h-40 w-40" data-sc-bind="mesh-orb3" style="top:-18%;left:34%;background:#a855f7;--m-d:1.7s" aria-hidden="true"></span>
+            <span class="sc-mesh-grid" aria-hidden="true"></span>
+            <div class="relative z-10 flex h-full items-end justify-between gap-2 p-2.5">
+              <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                <span class="rounded-full px-2 py-0.5 font-semibold" style="background:rgba(0,0,0,.46);color:#fff;border:1px solid rgba(255,255,255,.16)" data-sc-bind="mesh-c1">Accent</span>
+                <span class="rounded-full px-2 py-0.5 font-semibold" style="background:rgba(0,0,0,.46);color:#fff;border:1px solid rgba(255,255,255,.16)" data-sc-bind="mesh-c2">#38bdf8</span>
+                <span class="rounded-full px-2 py-0.5 font-semibold" style="background:rgba(0,0,0,.46);color:#fff;border:1px solid rgba(255,255,255,.16)" data-sc-bind="mesh-c3">#a855f7</span>
+              </div>
+              <span class="rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold" style="background:rgba(0,0,0,.46);color:#fff;border:1px solid rgba(255,255,255,.16)">60fps GPU</span>
+            </div>
           </div>
           <div class="flex gap-1 rounded-full bg-fill p-1" role="group" aria-label="Gradient preset">
             <button class="btn tog !min-h-[2rem] flex-1 px-2 text-footnote" type="button" aria-pressed="true" data-sc-act="mesh-preset" data-mp="Aurora">Aurora</button>
@@ -3151,7 +3343,7 @@
 
         <!-- SC-64 Global CDN Edge Map (sc-8) -->
         <article class="card sc-8 justify-between gap-3" data-sc="traffic-globe" aria-label="Global CDN Edge Map">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2 pr-9">
             <div><h2 class="text-title2">Global CDN Routes</h2><p class="sec text-footnote" data-sc-bind="cdn-sub">Americas · 14.2k req/s · 12ms p95</p></div>
             <div class="flex gap-1 rounded-full bg-fill p-1" role="group" aria-label="CDN region">
               <button class="btn tog !min-h-[2rem] px-2.5 text-footnote" type="button" aria-pressed="true" data-sc-act="cdn-reg" data-reg="Americas">Americas</button>
@@ -3159,17 +3351,38 @@
               <button class="btn tog !min-h-[2rem] px-2.5 text-footnote" type="button" aria-pressed="false" data-sc-act="cdn-reg" data-reg="Asia-Pacific">APAC</button>
             </div>
           </div>
-          <div class="soft !p-3">
-            <svg class="h-20 w-full" viewBox="0 0 360 72" aria-hidden="true">
-              <circle cx="48" cy="36" r="5" fill="var(--accent)"/>
-              <circle cx="180" cy="22" r="5" fill="var(--accent)"/>
-              <circle cx="312" cy="40" r="5" fill="var(--accent)"/>
-              <path class="sc-arc-flow" d="M 48 36 Q 114 4 180 22" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
-              <path class="sc-arc-flow" d="M 180 22 Q 246 8 312 40" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
-              <text x="34" y="58" fill="var(--secondary)" font-size="11" font-weight="600">SFO</text>
-              <text x="168" y="58" fill="var(--secondary)" font-size="11" font-weight="600">FRA</text>
-              <text x="300" y="58" fill="var(--secondary)" font-size="11" font-weight="600">SIN</text>
+          <div class="soft grid gap-3 !p-3">
+            <svg class="h-24 w-full" viewBox="0 0 640 104" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <line x1="20" y1="26" x2="620" y2="26" stroke="var(--sep)" stroke-dasharray="3 5" stroke-width="1"/>
+              <line x1="20" y1="54" x2="620" y2="54" stroke="var(--sep)" stroke-dasharray="3 5" stroke-width="1"/>
+              <line x1="20" y1="82" x2="620" y2="82" stroke="var(--sep)" stroke-dasharray="3 5" stroke-width="1"/>
+              <path d="M 56 64 Q 140 16 210 42 Q 280 12 346 34 Q 422 14 486 44 Q 542 26 588 60" fill="none" stroke="var(--accent)" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+              <path class="sc-arc-flow" d="M 56 64 Q 140 16 210 42" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="sc-arc-flow" d="M 210 42 Q 280 12 346 34" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="sc-arc-flow" d="M 346 34 Q 422 14 486 44" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="sc-arc-flow" d="M 486 44 Q 542 26 588 60" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+              <circle class="sc-cdn-halo" style="--p-d:0s" cx="56" cy="64" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <circle cx="56" cy="64" r="5" fill="var(--accent)"/>
+              <text x="56" y="88" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">SFO · 8ms</text>
+              <circle class="sc-cdn-halo" style="--p-d:.35s" cx="210" cy="42" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <circle cx="210" cy="42" r="4.5" fill="var(--accent)"/>
+              <text x="210" y="68" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">IAD · 11ms</text>
+              <circle class="sc-cdn-halo" style="--p-d:.7s" cx="346" cy="34" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <circle cx="346" cy="34" r="5" fill="var(--accent)"/>
+              <text x="346" y="60" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">LHR · 14ms</text>
+              <circle class="sc-cdn-halo" style="--p-d:1.05s" cx="486" cy="44" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <circle cx="486" cy="44" r="4.5" fill="var(--accent)"/>
+              <text x="486" y="70" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">FRA · 15ms</text>
+              <circle class="sc-cdn-halo" style="--p-d:1.4s" cx="588" cy="60" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <circle cx="588" cy="60" r="5" fill="var(--accent)"/>
+              <text x="588" y="88" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">SIN · 12ms</text>
             </svg>
+            <div class="grid grid-cols-2 gap-2 border-t border-sep pt-2.5 sm:grid-cols-4 text-footnote">
+              <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">Edge PoPs</span><b class="font-mono tnum">312 Active</b></div>
+              <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">Cache Hit</span><b class="font-mono tnum" style="color:var(--accent-text)">99.4%</b></div>
+              <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">Global TTFB</span><b class="font-mono tnum">12 ms</b></div>
+              <div class="flex items-center justify-between sm:block"><span class="sec text-[11px] block">SEO Crawl</span><b class="font-mono tnum">200 OK</b></div>
+            </div>
           </div>
         </article>
 
@@ -3204,23 +3417,31 @@
 
         <!-- SC-67 Smart Home & IoT: Climate Dial (sc-3) -->
         <article class="card sc-3 items-center justify-between gap-3 text-center" data-sc="thermostat-dial" aria-label="Smart Home Climate Dial">
-          <div class="w-full flex items-center justify-between gap-2">
-            <h2 class="text-headline">Climate</h2>
-            <button class="pill accent text-footnote" type="button" data-sc-act="th-mode" data-sc-bind="th-mode">Eco</button>
+          <div class="flex w-full items-start justify-between gap-2 pr-9 text-left">
+            <div><h2 class="text-headline leading-tight">Climate</h2><p class="sec text-[11px]">Studio Zone</p></div>
+            <button class="pill accent !min-h-0 !py-0.5 !px-2.5 text-footnote" type="button" data-sc-act="th-mode" data-sc-bind="th-mode">Eco</button>
           </div>
-          <div class="relative grid h-24 w-24 place-items-center rounded-full bg-tile">
+          <div class="relative grid h-28 w-28 place-items-center rounded-full bg-tile">
+            <span class="sc-dial-glow" aria-hidden="true"></span>
             <span class="sc-dial-ring" aria-hidden="true"></span>
-            <span class="text-title1 font-bold tnum relative z-10" data-sc-bind="th-temp">22°C</span>
+            <div class="relative z-10 grid place-items-center">
+              <span class="text-title1 font-bold tnum leading-none" data-sc-bind="th-temp">22°C</span>
+              <span class="sec mt-1 text-[10px] font-semibold uppercase tracking-wider">Target · Auto</span>
+            </div>
+          </div>
+          <div class="grid w-full grid-cols-2 gap-1.5 text-[11px]">
+            <div class="soft !py-1.5 !px-2 flex items-center justify-between"><span class="sec">RH</span><b class="font-mono tnum">46%</b></div>
+            <div class="soft !py-1.5 !px-2 flex items-center justify-between"><span class="sec">AQI</span><b class="font-mono tnum" style="color:var(--accent-text)">18</b></div>
           </div>
           <div class="flex w-full items-center justify-between gap-2">
-            <button class="btn btn-secondary !min-h-[2rem] flex-1 text-subhead" type="button" data-sc-act="th-step" data-dir="-1" aria-label="Decrease temperature">-</button>
-            <button class="btn btn-secondary !min-h-[2rem] flex-1 text-subhead" type="button" data-sc-act="th-step" data-dir="1" aria-label="Increase temperature">+</button>
+            <button class="btn btn-secondary !min-h-[2.125rem] flex-1 text-subhead font-bold" type="button" data-sc-act="th-step" data-dir="-1" aria-label="Decrease temperature">−</button>
+            <button class="btn btn-secondary !min-h-[2.125rem] flex-1 text-subhead font-bold" type="button" data-sc-act="th-step" data-dir="1" aria-label="Increase temperature">+</button>
           </div>
         </article>
 
         <!-- SC-68 Spatial / 3D & Design Canvas: 3D Layer Inspector (sc-9) -->
         <article class="card sc-9 justify-between gap-3" data-sc="3d-viewport" aria-label="3D Spatial Layer Inspector">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2 pr-9">
             <div><h2 class="text-title2">3D Spatial Scene</h2><p class="sec text-footnote" data-sc-bind="sp-sub">Iso Camera · 3 layers active · Hover to orbit</p></div>
             <div class="flex gap-1 rounded-full bg-fill p-1" role="group" aria-label="Camera angle">
               <button class="btn tog !min-h-[2rem] px-2.5 text-footnote" type="button" aria-pressed="true" data-sc-act="sp-cam" data-cam="Iso">Iso</button>
@@ -3228,25 +3449,43 @@
               <button class="btn tog !min-h-[2rem] px-2.5 text-footnote" type="button" aria-pressed="false" data-sc-act="sp-cam" data-cam="Top">Top</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-            <div class="soft flex h-28 items-center justify-center overflow-hidden" aria-hidden="true">
-              <div class="sc-3d-stage relative grid h-16 w-24 place-items-center rounded-2xl border border-sep" style="background:color-mix(in srgb, var(--accent) 20%, transparent);box-shadow:0 12px 24px rgba(0,0,0,.18)">
-                <svg class="ic" style="color:var(--accent-text)"><use href="#i-cube"/></svg>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+            <div class="soft sc-3d-grid relative flex min-h-[8.75rem] flex-col justify-between overflow-hidden !p-3" aria-hidden="true">
+              <div class="flex items-center justify-between font-mono text-[10px]">
+                <span class="rounded-full bg-surface px-2 py-0.5 font-semibold" style="color:var(--accent-text)">WebGPU · 60fps</span>
+                <span class="sec tnum">X:14° Y:−14° Z:0°</span>
+              </div>
+              <div class="my-auto flex items-center justify-center py-2">
+                <div class="sc-3d-stage relative grid h-16 w-28 place-items-center rounded-2xl border border-sep" style="background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,transparent),color-mix(in srgb,var(--surface) 72%,transparent));box-shadow:0 14px 28px rgba(0,0,0,.22)">
+                  <span class="pointer-events-none absolute -inset-2 rounded-2xl border border-dashed" style="border-color:color-mix(in srgb,var(--accent) 42%,transparent)"></span>
+                  <svg class="ic relative z-10" style="color:var(--accent-text)"><use href="#i-cube"/></svg>
+                </div>
+              </div>
+              <div class="sec flex items-center justify-between font-mono text-[10px] tnum">
+                <span>12.4k tris · 3 draws</span>
+                <span>PBR Glass</span>
               </div>
             </div>
-            <div class="grid gap-1.5 text-footnote">
-              <button class="soft !py-1.5 !px-3 flex items-center justify-between" type="button" aria-pressed="true" data-sc-act="sp-layer" data-ly="mesh"><span class="font-semibold">Glass Mesh</span><span class="pill accent" data-sc-bind="sp-ly-mesh">On</span></button>
-              <button class="soft !py-1.5 !px-3 flex items-center justify-between" type="button" aria-pressed="true" data-sc-act="sp-layer" data-ly="rim"><span class="font-semibold">Specular Rim</span><span class="pill accent" data-sc-bind="sp-ly-rim">On</span></button>
-              <button class="soft !py-1.5 !px-3 flex items-center justify-between" type="button" aria-pressed="true" data-sc-act="sp-layer" data-ly="fog"><span class="font-semibold">Ambient Fog</span><span class="pill accent" data-sc-bind="sp-ly-fog">On</span></button>
+            <div class="grid gap-2 text-footnote">
+              <button class="soft !py-2 !px-3 flex items-center justify-between" type="button" aria-pressed="true" data-sc-act="sp-layer" data-ly="mesh"><div class="text-left"><span class="block font-semibold">Glass Mesh</span><span class="sec font-mono text-[10px]">IOR 1.48 · Refraction</span></div><span class="pill accent" data-sc-bind="sp-ly-mesh">On</span></button>
+              <button class="soft !py-2 !px-3 flex items-center justify-between" type="button" aria-pressed="true" data-sc-act="sp-layer" data-ly="rim"><div class="text-left"><span class="block font-semibold">Specular Rim</span><span class="sec font-mono text-[10px]">Fresnel 0.82 · HDR</span></div><span class="pill accent" data-sc-bind="sp-ly-rim">On</span></button>
+              <button class="soft !py-2 !px-3 flex items-center justify-between" type="button" aria-pressed="true" data-sc-act="sp-layer" data-ly="fog"><div class="text-left"><span class="block font-semibold">Ambient Fog</span><span class="sec font-mono text-[10px]">Exp2 0.04 · Depth</span></div><span class="pill accent" data-sc-bind="sp-ly-fog">On</span></button>
             </div>
           </div>
         </article>
 
         <!-- SC-69 E-Commerce & Checkout: Live Delivery Tracker (sc-7) -->
         <article class="card sc-7 justify-between gap-3" data-sc="order-tracker" aria-label="E-Commerce Live Delivery Tracker">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2 pr-9">
             <div><h2 class="text-title2">Order #8492</h2><p class="sec text-footnote" data-sc-bind="ord-sub">Out for delivery · ETA 14 mins</p></div>
             <button class="btn btn-primary !min-h-[2rem] px-3 text-footnote" type="button" data-sc-act="ord-next">Advance Stop</button>
+          </div>
+          <div class="soft flex flex-wrap items-center justify-between gap-2 !py-2.5 !px-3 text-footnote">
+            <div class="flex items-center gap-2.5">
+              <span class="avatar !h-8 !w-8 shrink-0"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&h=80&q=80" alt="Courier Alex M." loading="lazy" decoding="async" width="32" height="32" /></span>
+              <div><b class="block leading-tight">Alex M. · Electric Van</b><span class="sec text-[11px]">ZDS Pro Kit · 2 items · 1.4 km away</span></div>
+            </div>
+            <span class="pill accent !min-h-0 !py-0.5 !px-2 font-mono text-[11px] font-semibold tnum"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></i>ETA <span data-bind="ord-eta">14m 00s</span></span>
           </div>
           <div class="soft grid gap-3 !p-3">
             <div class="relative h-2 rounded-full bg-fill" aria-hidden="true">
@@ -3264,13 +3503,38 @@
 
         <!-- SC-70 Collaborative Docs / Canvas: Live Multiplayer Cursors (sc-5) -->
         <article class="card sc-5 justify-between gap-3" data-sc="live-cursors" aria-label="Live Multiplayer Cursors">
-          <div class="flex items-center justify-between gap-2">
-            <div><h2 class="text-title2">Live Canvas</h2><p class="sec text-footnote" data-sc-bind="cur-sub">3 collaborators editing</p></div>
+          <div class="flex items-start justify-between gap-2 pr-9">
+            <div><h2 class="text-title2">Live Canvas</h2><p class="sec text-footnote" data-sc-bind="cur-sub">3 collaborators editing · Synced</p></div>
             <button class="btn tog !min-h-[2rem] px-3 text-footnote" type="button" aria-pressed="true" data-sc-act="cur-follow" data-sc-bind="cur-btn">Following</button>
           </div>
-          <div class="soft relative h-24 overflow-hidden" aria-hidden="true">
-            <span class="sc-cursor-tag sc-cur-a" style="top:16%;left:14%;background:#0284c7">Maya</span>
-            <span class="sc-cursor-tag sc-cur-b" style="bottom:18%;right:16%;background:#db2777">Ken</span>
+          <div class="soft sc-canvas-dots relative h-28 overflow-hidden !p-3" aria-hidden="true">
+            <div class="grid h-full grid-cols-12 gap-2 opacity-85">
+              <div class="sc-canvas-sel col-span-7 flex flex-col justify-between rounded-xl bg-surface p-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="h-2 w-16 rounded-full bg-label opacity-45"></span>
+                  <span class="rounded-full px-1.5 py-0.5 font-mono text-[9px] font-semibold" style="background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent-text)">Schema.org</span>
+                </div>
+                <div class="grid gap-1">
+                  <span class="h-1.5 w-full rounded-full bg-fill"></span>
+                  <span class="h-1.5 w-3/4 rounded-full bg-fill"></span>
+                </div>
+              </div>
+              <div class="col-span-5 flex flex-col justify-between rounded-xl border border-sep bg-surface p-2">
+                <span class="font-mono text-[9px] sec">SEO Bento</span>
+                <div class="flex h-8 items-end gap-1">
+                  <span class="flex-1 rounded-full bg-fill" style="height:45%"></span>
+                  <span class="flex-1 rounded-full bg-fill" style="height:72%"></span>
+                  <span class="flex-1 rounded-full" style="height:95%;background:var(--accent)"></span>
+                  <span class="flex-1 rounded-full bg-fill" style="height:64%"></span>
+                </div>
+              </div>
+            </div>
+            <span class="sc-cursor-tag sc-cur-a" style="top:16%;left:14%;background:#0284c7"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M1 1l4 10 1.6-4.1L11 5.3 1 1z"/></svg>Maya</span>
+            <span class="sc-cursor-tag sc-cur-b" style="bottom:14%;right:14%;background:#db2777"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M1 1l4 10 1.6-4.1L11 5.3 1 1z"/></svg>Ken</span>
+          </div>
+          <div class="sec flex items-center justify-between font-mono text-[11px]">
+            <span>Branch: seo-bento-v2</span>
+            <span>Sync 18ms · Auto-saved</span>
           </div>
         </article>
 
@@ -3308,7 +3572,7 @@
 
         <!-- SC-73 macOS/Win/Linux Activity Monitor & CPU Cores (sc-8 Large #1) -->
         <article class="card sc-8 justify-between gap-3" data-sc="cpu-cores" aria-label="OS Activity Monitor CPU Cores">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2 pr-9">
             <div><h2 class="text-title2">System Activity Monitor</h2><p class="sec font-mono text-footnote tnum" data-sc-bind="cpu-sub">macOS M4 Pro · 34% CPU · 48°C · 18.4 GB RAM</p></div>
             <div class="flex gap-1 rounded-full bg-fill p-1" role="group" aria-label="OS kernel profile">
               <button class="btn tog !min-h-[2rem] px-2.5 text-footnote" type="button" aria-pressed="true" data-sc-act="cpu-os" data-os="mac">macOS</button>
@@ -3316,21 +3580,44 @@
               <button class="btn tog !min-h-[2rem] px-2.5 text-footnote" type="button" aria-pressed="false" data-sc-act="cpu-os" data-os="linux">Linux</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-            <div class="soft sm:col-span-2 flex h-20 items-end gap-1.5 !p-3" aria-hidden="true">
-              <span class="sc-core-bar" style="--c-h:.52;--c-d:.00s"></span>
-              <span class="sc-core-bar" style="--c-h:.78;--c-d:.10s"></span>
-              <span class="sc-core-bar" style="--c-h:.44;--c-d:.20s"></span>
-              <span class="sc-core-bar" style="--c-h:.92;--c-d:.30s"></span>
-              <span class="sc-core-bar" style="--c-h:.66;--c-d:.40s"></span>
-              <span class="sc-core-bar" style="--c-h:.84;--c-d:.50s"></span>
-              <span class="sc-core-bar" style="--c-h:.38;--c-d:.60s"></span>
-              <span class="sc-core-bar" style="--c-h:.72;--c-d:.70s"></span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+            <div class="soft sm:col-span-2 grid gap-2 !p-3">
+              <div class="flex items-center justify-between text-[11px] font-mono">
+                <span class="sec">12 Logical Cores · P/E Split</span>
+                <span style="color:var(--accent-text)">Peak 92%</span>
+              </div>
+              <div class="relative flex h-16 items-end justify-between gap-1.5 px-1" aria-hidden="true">
+                <span class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-sep"></span>
+                <span class="sc-core-bar" style="--c-h:.52;--c-d:.00s"></span>
+                <span class="sc-core-bar" style="--c-h:.78;--c-d:.08s"></span>
+                <span class="sc-core-bar" style="--c-h:.44;--c-d:.16s"></span>
+                <span class="sc-core-bar" style="--c-h:.92;--c-d:.24s"></span>
+                <span class="sc-core-bar" style="--c-h:.66;--c-d:.32s"></span>
+                <span class="sc-core-bar" style="--c-h:.84;--c-d:.40s"></span>
+                <span class="sc-core-bar" style="--c-h:.38;--c-d:.48s"></span>
+                <span class="sc-core-bar" style="--c-h:.72;--c-d:.56s"></span>
+                <span class="sc-core-bar" style="--c-h:.60;--c-d:.64s"></span>
+                <span class="sc-core-bar" style="--c-h:.88;--c-d:.72s"></span>
+                <span class="sc-core-bar" style="--c-h:.48;--c-d:.80s"></span>
+                <span class="sc-core-bar" style="--c-h:.70;--c-d:.88s"></span>
+              </div>
+              <div class="sec flex items-center justify-between font-mono text-[10px] tnum">
+                <span>P1–P4</span><span>P5–P8</span><span>E1–E4</span>
+              </div>
             </div>
-            <div class="soft grid gap-1 text-footnote">
-              <span class="sec">Memory Pressure</span>
-              <b class="text-title2 tnum" data-sc-bind="cpu-mem">38%</b>
-              <span class="sec font-mono" data-sc-bind="cpu-proc">142 tasks · Nominal</span>
+            <div class="soft flex flex-col justify-between gap-2 !p-3 text-footnote">
+              <div class="flex items-center justify-between">
+                <span class="sec font-semibold">Memory Pressure</span>
+                <span class="inline-block h-2 w-2 rounded-full" style="background:var(--accent)" aria-hidden="true"></span>
+              </div>
+              <div>
+                <b class="text-title1 font-bold tnum leading-none" data-sc-bind="cpu-mem">38%</b>
+                <div class="meter mt-2" aria-hidden="true"><i data-sc-bind="cpu-mem-bar" style="width:38%"></i></div>
+              </div>
+              <div class="grid gap-0.5 font-mono text-[11px] sec">
+                <span data-sc-bind="cpu-proc">142 tasks · Nominal</span>
+                <span>Swap 0 MB · GPU 21%</span>
+              </div>
             </div>
           </div>
         </article>
@@ -3451,32 +3738,56 @@
 
         <!-- SC-81 Gaming UI: Live FPS, Frame-Time & GPU Telemetry HUD (sc-12 Large x2 #1) -->
         <article class="card sc-12 justify-between gap-4" data-sc="gaming-fps" aria-label="Gaming FPS and GPU Telemetry HUD">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 class="text-title2">Gaming Telemetry HUD</h2><p class="sec font-mono text-footnote tnum" data-sc-bind="fps-sub">240Hz Competitive · 4.2 ms frame time · 61°C GPU</p></div>
+          <div class="flex flex-wrap items-start justify-between gap-2 pr-9">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-title2">Gaming Telemetry HUD</h2>
+                <span class="pill accent !min-h-0 !py-0.5 !px-2 font-mono text-[10px] font-semibold"><i class="anim-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></i>LIVE</span>
+              </div>
+              <p class="sec mt-0.5 font-mono text-footnote tnum" data-sc-bind="fps-sub">240Hz Competitive · 4.2 ms frame time · 61°C GPU</p>
+            </div>
             <div class="flex gap-1 rounded-full bg-fill p-1" role="group" aria-label="Graphics preset">
               <button class="btn tog !min-h-[2rem] px-3 text-footnote" type="button" aria-pressed="true" data-sc-act="fps-mode" data-fm="240hz">240Hz Comp</button>
               <button class="btn tog !min-h-[2rem] px-3 text-footnote" type="button" aria-pressed="false" data-sc-act="fps-mode" data-fm="dlss">DLSS Quality</button>
               <button class="btn tog !min-h-[2rem] px-3 text-footnote" type="button" aria-pressed="false" data-sc-act="fps-mode" data-fm="ultra">1440p Ultra</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
             <div class="md:col-span-4 grid grid-cols-2 gap-2">
-              <div class="soft !p-3"><span class="sec text-footnote">Avg FPS</span><b class="block text-title1 tnum" data-sc-bind="fps-val">238</b></div>
-              <div class="soft !p-3"><span class="sec text-footnote">1% Low</span><b class="block text-title1 tnum" data-sc-bind="fps-low">196</b></div>
+              <div class="soft flex flex-col justify-between !p-3"><span class="sec text-[11px] font-semibold">Avg FPS</span><b class="text-title1 font-bold tnum leading-tight" data-sc-bind="fps-val">238</b><span class="sec font-mono text-[10px]">Target 240</span></div>
+              <div class="soft flex flex-col justify-between !p-3"><span class="sec text-[11px] font-semibold">1% Low</span><b class="text-title1 font-bold tnum leading-tight" data-sc-bind="fps-low">196</b><span class="sec font-mono text-[10px]" style="color:var(--accent-text)">Stable</span></div>
             </div>
-            <div class="soft md:col-span-8 flex h-20 items-end gap-1.5 !p-3" aria-hidden="true">
-              <span class="sc-fps-bar" style="--f-h:.72;--f-d:.00s"></span>
-              <span class="sc-fps-bar" style="--f-h:.88;--f-d:.06s"></span>
-              <span class="sc-fps-bar" style="--f-h:.64;--f-d:.12s"></span>
-              <span class="sc-fps-bar" style="--f-h:.94;--f-d:.18s"></span>
-              <span class="sc-fps-bar" style="--f-h:.82;--f-d:.24s"></span>
-              <span class="sc-fps-bar" style="--f-h:.76;--f-d:.30s"></span>
-              <span class="sc-fps-bar" style="--f-h:.96;--f-d:.36s"></span>
-              <span class="sc-fps-bar" style="--f-h:.85;--f-d:.42s"></span>
-              <span class="sc-fps-bar" style="--f-h:.68;--f-d:.48s"></span>
-              <span class="sc-fps-bar" style="--f-h:.90;--f-d:.54s"></span>
-              <span class="sc-fps-bar" style="--f-h:.79;--f-d:.60s"></span>
-              <span class="sc-fps-bar" style="--f-h:.92;--f-d:.66s"></span>
+            <div class="soft md:col-span-8 grid gap-2 !p-3">
+              <div class="flex items-center justify-between font-mono text-[11px]">
+                <span class="sec">Real-Time Frame-Time Pacing</span>
+                <span class="tnum" style="color:var(--accent-text)">VRAM 9.4 / 16 GB · Reflex On</span>
+              </div>
+              <div class="relative flex h-16 items-end justify-between gap-1 px-0.5" aria-hidden="true">
+                <span class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-sep"></span>
+                <span class="sc-fps-bar" style="--f-h:.72;--f-d:.00s"></span>
+                <span class="sc-fps-bar" style="--f-h:.88;--f-d:.05s"></span>
+                <span class="sc-fps-bar" style="--f-h:.64;--f-d:.10s"></span>
+                <span class="sc-fps-bar" style="--f-h:.94;--f-d:.15s"></span>
+                <span class="sc-fps-bar" style="--f-h:.82;--f-d:.20s"></span>
+                <span class="sc-fps-bar" style="--f-h:.76;--f-d:.25s"></span>
+                <span class="sc-fps-bar" style="--f-h:.96;--f-d:.30s"></span>
+                <span class="sc-fps-bar" style="--f-h:.85;--f-d:.35s"></span>
+                <span class="sc-fps-bar" style="--f-h:.68;--f-d:.40s"></span>
+                <span class="sc-fps-bar" style="--f-h:.90;--f-d:.45s"></span>
+                <span class="sc-fps-bar" style="--f-h:.79;--f-d:.50s"></span>
+                <span class="sc-fps-bar" style="--f-h:.92;--f-d:.55s"></span>
+                <span class="sc-fps-bar" style="--f-h:.84;--f-d:.60s"></span>
+                <span class="sc-fps-bar" style="--f-h:.74;--f-d:.65s"></span>
+                <span class="sc-fps-bar" style="--f-h:.95;--f-d:.70s"></span>
+                <span class="sc-fps-bar" style="--f-h:.80;--f-d:.75s"></span>
+                <span class="sc-fps-bar" style="--f-h:.70;--f-d:.80s"></span>
+                <span class="sc-fps-bar" style="--f-h:.89;--f-d:.85s"></span>
+                <span class="sc-fps-bar" style="--f-h:.82;--f-d:.90s"></span>
+                <span class="sc-fps-bar" style="--f-h:.91;--f-d:.95s"></span>
+              </div>
+              <div class="sec flex items-center justify-between font-mono text-[10px] tnum">
+                <span>−20s</span><span>−10s</span><span>Now · 120Hz Sync</span>
+              </div>
             </div>
           </div>
         </article>
@@ -4329,7 +4640,9 @@ document.addEventListener('DOMContentLoaded', () => {
   injectCardCopyButtons(primary);
 
   const HOVER_LOOP_CSS = {
-    'voice-wave': '@keyframes sc-wave-loop{0%,100%{transform:scaleY(.28);opacity:.65}50%{transform:scaleY(1);opacity:1}}.sc-eq-bar{flex:1;height:100%;border-radius:999px;background:var(--accent);transform-origin:bottom;transform:scaleY(var(--eq-h,.45));opacity:.72}[data-sc="voice-wave"]:hover .sc-eq-bar,[data-sc="voice-wave"]:focus-within .sc-eq-bar{animation:sc-wave-loop .88s ease-in-out var(--eq-d,0s) infinite}',
+    'schedule': '@keyframes sc-sched-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes sc-sched-pulse{0%,100%{opacity:.22}50%{opacity:.5}}[data-sc="schedule"]:hover .sc-sched-av{animation:sc-sched-float 2.4s ease-in-out var(--av-d,0s) infinite}[data-sc="schedule"]:hover .sc-sched-ring{animation:sc-sched-pulse 2.2s ease-in-out var(--rg-d,0s) infinite}',
+    'stress': '@keyframes sc-hrr-pulse{0%,100%{transform:scaleY(.88);opacity:.82}50%{transform:scaleY(1.06);opacity:1}}[data-sc="stress"]:hover .sc-stress-line{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 70%,transparent))}[data-sc="stress"]:hover .sc-hrr-bar{transform-origin:bottom;animation:sc-hrr-pulse 1.5s ease-in-out var(--hb-d,0s) infinite}',
+    'voice-wave': '@keyframes sc-wave-loop{0%,100%{transform:scaleY(.22);opacity:.62}50%{transform:scaleY(1);opacity:1}}.sc-eq-bar{flex:0 1 .375rem;width:.375rem;max-width:.45rem;height:100%;border-radius:999px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--label)));transform-origin:bottom;transform:scaleY(var(--eq-h,.45));opacity:.8}[data-sc="voice-wave"]:hover .sc-eq-bar,[data-sc="voice-wave"]:focus-within .sc-eq-bar{animation:sc-wave-loop .84s ease-in-out var(--eq-d,0s) infinite}',
     'deploy-pipe': '@keyframes sc-beam-loop{0%{transform:translateX(-100%);opacity:0}15%,85%{opacity:1}100%{transform:translateX(260%);opacity:0}}.sc-pipe-beam{position:absolute;inset-block:0;left:0;width:38%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0}[data-sc="deploy-pipe"]:hover .sc-pipe-beam{animation:sc-beam-loop 1.6s cubic-bezier(.4,0,.2,1) infinite}',
     'radar-scan': '@keyframes sc-radar-spin{to{transform:rotate(360deg)}}@keyframes sc-blip-pulse{0%,100%{transform:scale(.85);opacity:.45}50%{transform:scale(1.35);opacity:1}}.sc-radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--accent) 36%,transparent) 0deg,transparent 72deg,transparent 360deg);opacity:.35}[data-sc="radar-scan"]:hover .sc-radar-sweep{opacity:.9;animation:sc-radar-spin 2.2s linear infinite}[data-sc="radar-scan"]:hover .sc-radar-blip{animation:sc-blip-pulse 1.5s ease-in-out var(--blip-d,0s) infinite}',
     'magnetic-orbit': '@keyframes sc-orbit-cw{to{transform:rotate(360deg)}}@keyframes sc-orbit-ccw{to{transform:rotate(-360deg)}}[data-sc="magnetic-orbit"]:hover .sc-orbit-track{animation:sc-orbit-cw 11s linear infinite}[data-sc="magnetic-orbit"]:hover .sc-orbit-node{animation:sc-orbit-ccw 11s linear infinite}',
@@ -4338,7 +4651,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'sync-ring': '@keyframes sc-spin-slow{to{transform:rotate(360deg)}}[data-sc="sync-ring"]:hover .sc-sync-arc{transform-origin:center;animation:sc-spin-slow 3.2s linear infinite}',
     'live-logs': '@keyframes sc-logs-scroll{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}[data-sc="live-logs"]:hover .sc-logs-track{animation:sc-logs-scroll 7s linear infinite}',
     'biometric-lock': '@keyframes sc-ripple-out{0%{transform:scale(.72);opacity:.75}100%{transform:scale(1.45);opacity:0}}[data-sc="biometric-lock"]:hover .sc-bio-ring{animation:sc-ripple-out 1.8s cubic-bezier(.16,1,.3,1) var(--r-d,0s) infinite}',
-    'gradient-mesh': '@keyframes sc-mesh-drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14%,-10%,0) scale(1.16)}}[data-sc="gradient-mesh"]:hover .sc-mesh-orb{animation:sc-mesh-drift 4.2s ease-in-out var(--m-d,0s) infinite}',
+    'gradient-mesh': '@keyframes sc-mesh-drift{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(14%,-10%,0) scale(1.16)}66%{transform:translate3d(-10%,8%,0) scale(.96)}}.sc-mesh-orb{position:absolute;border-radius:50%;filter:blur(28px);opacity:.86}[data-sc="gradient-mesh"]:hover .sc-mesh-orb{animation:sc-mesh-drift 4.8s ease-in-out var(--m-d,0s) infinite}',
     'typing-ai': '@keyframes sc-dot-wave{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}[data-sc="typing-ai"]:hover .sc-ai-dot{animation:sc-dot-wave 1.1s ease-in-out var(--d-d,0s) infinite}',
     'waveform-timeline': '@keyframes sc-playhead-loop{0%{left:6%}100%{left:94%}}[data-sc="waveform-timeline"]:hover .sc-playhead{animation:sc-playhead-loop 3.4s linear infinite}',
     'notification-stack': '@keyframes sc-bell-swing{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}[data-sc="notification-stack"]:hover .sc-bell-ic{transform-origin:50% 15%;animation:sc-bell-swing 1.4s ease-in-out infinite}',
@@ -4346,16 +4659,16 @@ document.addEventListener('DOMContentLoaded', () => {
     'split-compare': '@keyframes sc-split-sweep{0%,100%{left:28%}50%{left:74%}}[data-sc="split-compare"]:hover .sc-split-handle{animation:sc-split-sweep 3s ease-in-out infinite}',
     'voice-agent': '@keyframes sc-orb-breathe{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.12);opacity:1}}[data-sc="voice-agent"]:hover .sc-voice-halo{animation:sc-orb-breathe 2s ease-in-out infinite}',
     'kanban-pulse': '@keyframes sc-kanban-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}[data-sc="kanban-pulse"]:hover .sc-kanban-item{animation:sc-kanban-float 1.8s ease-in-out var(--kb-d,0s) infinite}',
-    'traffic-globe': '@keyframes sc-arc-dash{to{stroke-dashoffset:-36}}.sc-arc-flow{stroke-dasharray:6 6}[data-sc="traffic-globe"]:hover .sc-arc-flow{animation:sc-arc-dash 1.2s linear infinite}',
+    'traffic-globe': '@keyframes sc-arc-dash{to{stroke-dashoffset:-36}}@keyframes sc-cdn-ping{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(2.3);opacity:0}}.sc-arc-flow{stroke-dasharray:5 5}.sc-cdn-halo{transform-box:fill-box;transform-origin:center}[data-sc="traffic-globe"]:hover .sc-arc-flow{animation:sc-arc-dash 1.15s linear infinite}[data-sc="traffic-globe"]:hover .sc-cdn-halo{animation:sc-cdn-ping 1.8s cubic-bezier(.16,1,.3,1) var(--p-d,0s) infinite}',
     'build-bundle': '@keyframes sc-bar-sheen{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}[data-sc="build-bundle"]:hover .sc-bundle-seg{animation:sc-bar-sheen 1.8s ease-in-out var(--b-d,0s) infinite}',
     'webhook-retry': '@keyframes sc-retry-sweep{0%{transform:translateX(-100%)}100%{transform:translateX(220%)}}[data-sc="webhook-retry"]:hover .sc-retry-beam{opacity:1;animation:sc-retry-sweep 1.8s ease-in-out infinite}',
     'thermostat-dial': '@keyframes sc-dial-spin{to{transform:rotate(360deg)}}[data-sc="thermostat-dial"]:hover .sc-dial-ring{animation:sc-dial-spin 4s linear infinite;opacity:1}',
-    '3d-viewport': '@keyframes sc-cube-float{0%,100%{transform:perspective(360px) rotateX(12deg) rotateY(-14deg) translateY(0)}50%{transform:perspective(360px) rotateX(-8deg) rotateY(16deg) translateY(-5px)}}[data-sc="3d-viewport"]:hover .sc-3d-stage{animation:sc-cube-float 3.4s ease-in-out infinite}',
+    '3d-viewport': '@keyframes sc-cube-float{0%,100%{transform:perspective(420px) rotateX(16deg) rotateY(-18deg) translateY(0)}50%{transform:perspective(420px) rotateX(-10deg) rotateY(20deg) translateY(-6px)}}[data-sc="3d-viewport"]:hover .sc-3d-stage{animation:sc-cube-float 3.4s ease-in-out infinite}',
     'order-tracker': '@keyframes sc-route-glide{0%{left:6%}100%{left:90%}}[data-sc="order-tracker"]:hover .sc-route-dot{animation:sc-route-glide 2.6s ease-in-out infinite alternate}',
-    'live-cursors': '@keyframes sc-cursor-a{0%,100%{transform:translate(0,0)}50%{transform:translate(58px,16px)}}@keyframes sc-cursor-b{0%,100%{transform:translate(0,0)}50%{transform:translate(-48px,-14px)}}[data-sc="live-cursors"]:hover .sc-cur-a{animation:sc-cursor-a 2.8s ease-in-out infinite}[data-sc="live-cursors"]:hover .sc-cur-b{animation:sc-cursor-b 3.1s ease-in-out infinite}',
+    'live-cursors': '@keyframes sc-cursor-a{0%,100%{transform:translate(0,0)}45%{transform:translate(64px,14px)}75%{transform:translate(36px,-6px)}}@keyframes sc-cursor-b{0%,100%{transform:translate(0,0)}45%{transform:translate(-56px,-16px)}75%{transform:translate(-26px,6px)}}@keyframes sc-sel-glow{0%,100%{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}50%{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}}[data-sc="live-cursors"]:hover .sc-cur-a{animation:sc-cursor-a 3.2s ease-in-out infinite}[data-sc="live-cursors"]:hover .sc-cur-b{animation:sc-cursor-b 3.5s ease-in-out infinite}[data-sc="live-cursors"]:hover .sc-canvas-sel{animation:sc-sel-glow 2.2s ease-in-out infinite}',
     'boarding-pass': '@keyframes sc-scan-line{0%,100%{top:10%}50%{top:86%}}[data-sc="boarding-pass"]:hover .sc-laser{opacity:1;animation:sc-scan-line 1.6s ease-in-out infinite}',
     'sql-profiler': '@keyframes sc-sql-flow{0%{transform:translateX(-100%);opacity:0}20%,80%{opacity:1}100%{transform:translateX(260%);opacity:0}}[data-sc="sql-profiler"]:hover .sc-sql-pulse{animation:sc-sql-flow 1.5s cubic-bezier(.4,0,.2,1) infinite}',
-    'cpu-cores': '@keyframes sc-core-pulse{0%,100%{transform:scaleY(.38);opacity:.68}50%{transform:scaleY(1);opacity:1}}[data-sc="cpu-cores"]:hover .sc-core-bar{animation:sc-core-pulse 1.1s ease-in-out var(--c-d,0s) infinite}',
+    'cpu-cores': '@keyframes sc-core-pulse{0%,100%{transform:scaleY(.32);opacity:.68}50%{transform:scaleY(1);opacity:1}}.sc-core-bar{flex:0 1 .48rem;width:.45rem;max-width:.56rem;height:100%;border-radius:999px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--label)));transform-origin:bottom}[data-sc="cpu-cores"]:hover .sc-core-bar{animation:sc-core-pulse 1.05s ease-in-out var(--c-d,0s) infinite}',
     'os-spotlight': '@keyframes sc-spot-sheen{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}[data-sc="os-spotlight"]:hover .sc-spot-sweep{animation:sc-spot-sheen 1.8s ease-in-out infinite}',
     'os-display': '@keyframes sc-sun-glow{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}[data-sc="os-display"]:hover .sc-disp-orb{animation:sc-sun-glow 2s ease-in-out infinite}',
     'window-tiler': '@keyframes sc-pane-breathe{0%,100%{border-color:var(--sep);transform:scale(1)}50%{border-color:var(--accent);transform:scale(1.015)}}[data-sc="window-tiler"]:hover .sc-tile-pane{animation:sc-pane-breathe 2.1s ease-in-out var(--p-d,0s) infinite}',
@@ -4363,7 +4676,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'linux-htop': '@keyframes sc-term-blink{0%,49%{opacity:1}50%,100%{opacity:0}}[data-sc="linux-htop"]:hover .sc-term-cur{animation:sc-term-blink .9s steps(1) infinite}',
     'wifi-meter': '@keyframes sc-wifi-arc{0%,100%{opacity:.3;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}[data-sc="wifi-meter"]:hover .sc-wf-arc{animation:sc-wifi-arc 1.4s ease-in-out var(--w-d,0s) infinite}',
     'clip-history': '@keyframes sc-clip-glide{0%,100%{border-color:var(--sep)}50%{border-color:var(--accent)}}[data-sc="clip-history"]:hover .sc-clip-row{animation:sc-clip-glide 2s ease-in-out var(--cl-d,0s) infinite}',
-    'gaming-fps': '@keyframes sc-fps-wave{0%,100%{transform:scaleY(.55);opacity:.75}50%{transform:scaleY(1);opacity:1}}[data-sc="gaming-fps"]:hover .sc-fps-bar{animation:sc-fps-wave .9s ease-in-out var(--f-d,0s) infinite}',
+    'gaming-fps': '@keyframes sc-fps-wave{0%,100%{transform:scaleY(.48);opacity:.72}50%{transform:scaleY(1);opacity:1}}.sc-fps-bar{flex:0 1 .42rem;width:.4rem;max-width:.5rem;height:100%;border-radius:999px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 52%,var(--label)));transform-origin:bottom}[data-sc="gaming-fps"]:hover .sc-fps-bar{animation:sc-fps-wave .86s ease-in-out var(--f-d,0s) infinite}',
     'os-sound': '@keyframes sc-spk-wave{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}[data-sc="os-sound"]:hover .sc-spk-ring{animation:sc-spk-wave 1.3s ease-in-out infinite}',
     'pad-battery': '@keyframes sc-pad-pulse{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}[data-sc="pad-battery"]:hover .sc-pad-ic{animation:sc-pad-pulse 1.1s ease-in-out infinite}',
     'os-firewall': '@keyframes sc-fw-sweep{0%{transform:translateX(-100%);opacity:0}20%,80%{opacity:1}100%{transform:translateX(260%);opacity:0}}[data-sc="os-firewall"]:hover .sc-fw-beam{animation:sc-fw-sweep 1.8s ease-in-out infinite}',
@@ -4982,8 +5295,25 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPomo();
     renderFc();
   }
+  const fmtTz = tz => {
+    try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }); }
+    catch { return null; }
+  };
+  const TZ_FMT = { nyc: fmtTz('America/New_York'), ldn: fmtTz('Europe/London'), tyo: fmtTz('Asia/Tokyo'), zur: fmtTz('Europe/Zurich') };
+  const LOCAL_TZ_LBL = (() => {
+    try {
+      const part = new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' }).formatToParts(new Date()).find(p => p.type === 'timeZoneName');
+      return part ? part.value : 'Local';
+    } catch { return 'Local'; }
+  })();
+  let liveMeetSec = 32 * 60;
+  let liveEtaSec = 14 * 60;
+  let liveSteps = 1542;
+  let liveTickCount = 0;
+
   function tickW() {
     if (document.hidden) return;
+    liveTickCount++;
     const d = new Date(), h = d.getHours() % 12, m = d.getMinutes(), s = d.getSeconds();
     $$('[data-clock]', loop).forEach(c => {
       const set = (sel, deg) => { const el = $(sel, c); if (el) el.style.transform = `rotate(${deg}deg)`; };
@@ -4991,6 +5321,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const t12 = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     bt('clk', t12); bt('hhmm', `${d.getHours() % 12 || 12}:${p2(m)}`); bt('hh', p2(d.getHours())); bt('mm', p2(m));
+    bt('hhmmss', `${p2(d.getHours())}:${p2(m)}:${p2(s)}`);
+    bt('tz-short', LOCAL_TZ_LBL);
+    if (TZ_FMT.nyc) bt('wt-nyc', TZ_FMT.nyc.format(d));
+    if (TZ_FMT.ldn) bt('wt-ldn', TZ_FMT.ldn.format(d));
+    if (TZ_FMT.tyo) bt('wt-tyo', TZ_FMT.tyo.format(d));
+    if (TZ_FMT.zur) bt('wt-zur', TZ_FMT.zur.format(d));
+    // Real-time countdown to next 7:00 AM alarm
+    const next7 = new Date(d); next7.setHours(7, 0, 0, 0);
+    if (next7 <= d) next7.setDate(next7.getDate() + 1);
+    const diffMin = Math.max(1, Math.round((next7 - d) / 60000));
+    const ah = Math.floor(diffMin / 60), am = diffMin % 60;
+    bt('alarm-hm', `${ah}:${p2(am)}`);
+    bt('alarm-msg', `Next alarm in ${ah} h ${am} min`);
+    // Real-time meeting & delivery ETA countdowns
+    liveMeetSec = liveMeetSec > 1 ? liveMeetSec - 1 : 32 * 60;
+    const mm = Math.floor(liveMeetSec / 60), ms = liveMeetSec % 60;
+    bt('meet-cd', `Starts in ${mm}m ${p2(ms)}s`);
+    bt('meet-cd-short', `${p2(mm)}:${p2(ms)}`);
+    if (SC.ordStep === 3) {
+      bt('ord-eta', 'Delivered');
+    } else {
+      liveEtaSec = liveEtaSec > 1 ? liveEtaSec - 1 : 14 * 60;
+      bt('ord-eta', `${Math.floor(liveEtaSec / 60)}m ${p2(liveEtaSec % 60)}s`);
+    }
+    if (liveTickCount % 4 === 0) {
+      liveSteps = liveSteps < 2498 ? liveSteps + 1 : 1542;
+      bt('steps-live', liveSteps.toLocaleString('en-US'));
+    }
+    if (liveTickCount % 2 === 0 && typeof SC !== 'undefined') {
+      const baseFps = SC.fpsMode === 'dlss' ? [144, 118] : SC.fpsMode === 'ultra' ? [104, 86] : [238, 196];
+      const delta = ((liveTickCount / 2) % 3) - 1;
+      sct('fps-val', String(baseFps[0] + delta * 2));
+      sct('fps-low', String(baseFps[1] + delta));
+    }
     bt('dnum', String(d.getDate())); bt('dmon', d.toLocaleDateString('en-US', { month: 'long' })); bt('dday', d.toLocaleDateString('en-US', { weekday: 'long' }));
     bt('dlong', d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })); bt('dmonyear', d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
     if (POMO.running) {
@@ -5422,6 +5786,9 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('[data-sc-bind="mesh-orb1"]', loop).forEach(el => { el.style.background = c1; });
     $$('[data-sc-bind="mesh-orb2"]', loop).forEach(el => { el.style.background = c2; });
     $$('[data-sc-bind="mesh-orb3"]', loop).forEach(el => { el.style.background = c3; });
+    sct('mesh-c1', c1 === 'var(--accent)' ? 'Accent' : c1);
+    sct('mesh-c2', c2);
+    sct('mesh-c3', c3);
     sct('mesh-sub', `${SC.meshPreset} · Hover to drift orbs`);
     $$('[data-sc-act="mesh-preset"]', loop).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mp === SC.meshPreset)));
 
@@ -5519,6 +5886,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const [cSub, cMem, cProc] = CPUS[SC.cpuOs] || CPUS.mac;
     sct('cpu-sub', cSub); sct('cpu-mem', cMem); sct('cpu-proc', cProc);
+    $$('[data-sc-bind="cpu-mem-bar"]', loop).forEach(el => { el.style.width = cMem; });
     $$('[data-sc-act="cpu-os"]', loop).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.os === SC.cpuOs)));
 
     sct('spot-app', SC.spotApp);
