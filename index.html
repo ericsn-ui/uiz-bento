@@ -95,8 +95,8 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-<link rel="preload" as="style" href="./styles.css?v=29" />
-<link rel="stylesheet" href="./styles.css?v=29" />
+<link rel="preload" as="style" href="./styles.css?v=30" />
+<link rel="stylesheet" href="./styles.css?v=30" />
 <style id="uiz-critical-loader">
   html.is-preloading,html.is-preloading body{overflow:hidden!important}
   #uiz-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(120% 90% at 50% 100%,#141824 0%,#090b10 56%,#050608 100%);color:#fff;transform:translate3d(0,0,0);box-shadow:0 36px 96px rgba(0,0,0,.82);will-change:transform;visibility:visible;pointer-events:auto;transition:transform .82s cubic-bezier(.76,0,.24,1),visibility 0s linear .84s}
@@ -4450,6 +4450,18 @@
       <button id="consent-accept" class="btn btn-primary !min-h-[2.25rem] px-3.5 text-footnote" type="button">Accept All</button>
     </div>
   </aside>
+
+  <!-- CSS-Only Bottom Progressive Blur -->
+  <div class="progressive-blur bottom-blur" aria-hidden="true">
+    <div class="layer blur-1"></div>
+    <div class="layer blur-2"></div>
+    <div class="layer blur-3"></div>
+    <div class="layer blur-4"></div>
+    <div class="layer blur-5"></div>
+    <div class="layer blur-6"></div>
+    <div class="layer blur-7"></div>
+    <div class="layer blur-8"></div>
+  </div>
 
 <!-- ============================================================
      4) JAVASCRIPT: infinite loop, shared state, sheet, GSAP reveals
