@@ -99,21 +99,28 @@
 <link rel="stylesheet" href="./styles.css?v=30" />
 <style id="uiz-critical-loader">
   html.is-preloading,html.is-preloading body{overflow:hidden!important}
-  #uiz-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(120% 90% at 50% 100%,#141824 0%,#090b10 56%,#050608 100%);color:#fff;transform:translate3d(0,0,0);box-shadow:0 36px 96px rgba(0,0,0,.82);will-change:transform;visibility:visible;pointer-events:auto;transition:transform .82s cubic-bezier(.76,0,.24,1),visibility 0s linear .84s}
-  #uiz-preloader.is-glass{background:radial-gradient(130% 95% at 50% 100%,#1a273c 0%,#0d1422 52%,#060911 100%)}
-  #uiz-preloader::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);pointer-events:none}
-  #uiz-preloader.is-entering{transition:transform .42s cubic-bezier(.16,1,.3,1),visibility 0s linear 0s;transform:translate3d(0,0,0);visibility:visible;pointer-events:auto}
-  #uiz-preloader.is-lifted{transform:translate3d(0,-106%,0);pointer-events:none;visibility:hidden}
-  .uiz-pl-stage{display:grid;gap:1rem;justify-items:center;text-align:center;width:min(24rem,calc(100vw - 2rem));transition:opacity .32s cubic-bezier(.4,0,.2,1),transform .42s cubic-bezier(.4,0,.2,1)}
-  #uiz-preloader.is-stage-out .uiz-pl-stage{opacity:0;transform:translate3d(0,-28px,0) scale(.97)}
-  .uiz-pl-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.88)}
-  .uiz-pl-dot{width:.45rem;height:.45rem;border-radius:999px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.9)}
-  .uiz-pl-counter{display:flex;align-items:baseline;justify-content:center;gap:.35rem;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,system-ui,sans-serif);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.04em}
-  .uiz-pl-num{font-size:clamp(3rem,9vw,4.75rem);font-weight:800}
-  .uiz-pl-den{font-size:clamp(1.125rem,3vw,1.5rem);font-weight:600;opacity:.48}
-  .uiz-pl-track{width:100%;height:.25rem;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
-  .uiz-pl-bar{width:6%;height:100%;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.72),#fff);will-change:width}
-  @media (prefers-reduced-motion:reduce){#uiz-preloader{transition:opacity .18s ease,visibility 0s linear .2s;transform:none!important}#uiz-preloader.is-lifted{opacity:0;transform:none!important}.uiz-pl-stage,.uiz-pl-bar{transition:none}}
+  #uiz-preloader{position:fixed;inset:0;width:100vw;height:100dvh;z-index:9999;overflow:hidden;visibility:visible;pointer-events:auto;transition:visibility 0s linear 0s}
+  #uiz-preloader.is-lifted{pointer-events:none;visibility:hidden;transition:visibility 0s linear .94s}
+  .uiz-split-panel{position:absolute;left:0;right:0;width:100%;height:calc(50dvh + 1px);background:#0B0B0B;z-index:1;will-change:transform;transform:translate3d(0,0,0);transition:transform .9s cubic-bezier(.76,0,.24,1)}
+  #uiz-preloader.is-glass .uiz-split-panel{background:#090D16}
+  #uiz-preloader.is-entering .uiz-split-panel{transition:transform .42s cubic-bezier(.16,1,.3,1);transform:translate3d(0,0,0)}
+  .uiz-split-top{top:0}
+  .uiz-split-bottom{bottom:0}
+  #uiz-preloader.is-lifted .uiz-split-top{transform:translate3d(0,-102%,0)}
+  #uiz-preloader.is-lifted .uiz-split-bottom{transform:translate3d(0,102%,0)}
+  .uiz-seam-center{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+  .uiz-seam-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,system-ui,sans-serif);font-size:clamp(.85rem,1.3vw,1.05rem);font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#fff;will-change:opacity,transform;transition:opacity .25s ease-out,transform .25s ease-out}
+  .uiz-seam-brand svg{width:24px;height:24px;color:#fff;shape-rendering:geometricPrecision}
+  .uiz-seam-hairline{width:100vw;height:1px;background:#fff;transform-origin:center center;transform:scaleX(.04);will-change:transform,opacity;transition:opacity .25s ease-out}
+  .uiz-seam-meta{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:6px;will-change:opacity,transform;transition:opacity .25s ease-out,transform .25s ease-out}
+  .uiz-seam-counter{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.85rem;letter-spacing:.16em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.82)}
+  .uiz-seam-sub{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.46);margin:0}
+  #uiz-preloader.is-stage-out .uiz-seam-brand,#uiz-preloader.is-stage-out .uiz-seam-hairline,#uiz-preloader.is-stage-out .uiz-seam-meta{opacity:0}
+  @media (prefers-reduced-motion:reduce){
+    #uiz-preloader{transition:opacity .22s ease,visibility 0s linear .24s}
+    #uiz-preloader.is-lifted{opacity:0}
+    .uiz-split-panel,.uiz-seam-brand,.uiz-seam-hairline,.uiz-seam-meta{transition:none!important;transform:none!important}
+  }
 </style>
 <script>document.documentElement.classList.add('is-preloading');</script>
 <script>
@@ -262,15 +269,25 @@
      3) HTML: one 23-card bento block; the script repeats it endlessly
      ============================================================ -->
 <body class="bg-bg font-sans text-label antialiased">
+  <!-- Split-Screen Seam Preloader (Cinematic 27 Center Parting Reveal) -->
   <div id="uiz-preloader" role="status" aria-live="polite" aria-label="Loading UIzBENTO cards">
-    <div class="uiz-pl-stage">
-      <div class="uiz-pl-badge"><span class="uiz-pl-dot" aria-hidden="true"></span><span id="uiz-pl-title">ZDS · UIZ BENTO</span></div>
-      <div class="uiz-pl-counter" aria-hidden="true">
-        <span id="uiz-pl-count" class="uiz-pl-num">000</span>
-        <span id="uiz-pl-total" class="uiz-pl-den">/ 203</span>
+    <div class="uiz-split-panel uiz-split-top" aria-hidden="true"></div>
+    <div class="uiz-split-panel uiz-split-bottom" aria-hidden="true"></div>
+    <div class="uiz-seam-center">
+      <div class="uiz-seam-brand">
+        <svg viewBox="0 0 207 207" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M156.18 61.3575C153.438 58.6158 150.694 55.8741 147.953 53.13C147.66 52.837 147.367 52.544 147.076 52.2534L146.509 51.6865L146.321 51.4983L137.15 60.6691L137.841 61.3599L146.235 69.7541L146.242 69.7613L146.314 69.8327L158.65 82.1621C137.4 103.407 116.155 124.657 94.9073 145.903L94.145 146.662L103.311 155.833L104.073 155.071C125.323 133.826 146.571 112.578 167.816 91.3305L180.148 103.662L137.145 146.662L146.311 155.833L198.485 103.66L197.722 102.9C183.876 89.0509 170.024 75.2066 156.178 61.3575H156.18Z" fill="currentColor"/>
+          <path d="M133.927 82.0716L133.92 82.0645L124.835 72.9794L124.828 72.9723L123.623 74.1776L60.3084 137.492L47.9766 125.16C69.2267 103.915 90.4719 82.6695 111.72 61.4195L112.477 60.6596L112.47 60.6525L103.316 51.496L103.311 51.4912L102.549 52.2511L102.113 52.687C81.0129 73.7893 59.9106 94.8916 38.8106 115.992L26.4741 103.657L69.4768 60.6596L60.3108 51.4865L8.14209 103.66L8.90195 104.42C25.781 121.308 42.6695 138.187 59.5509 155.069L60.3131 155.831L134.003 82.1407L133.932 82.0692L133.927 82.0716Z" fill="currentColor"/>
+          <path d="M192.563 63.5085C194.159 63.5085 195.757 62.8987 196.979 61.6767C198.153 60.5024 198.801 58.9398 198.801 57.2795C198.801 55.6192 198.153 54.0566 196.979 52.8823C195.805 51.708 194.242 51.0601 192.582 51.0601C190.922 51.0601 189.359 51.7056 188.185 52.8823L188.17 52.8966C186.996 54.0709 186.348 55.6335 186.348 57.2938C186.348 58.9541 186.996 60.5167 188.17 61.691C189.38 62.9011 190.969 63.5085 192.563 63.5085ZM188.675 53.404L188.692 53.3897C189.731 52.3511 191.115 51.777 192.584 51.777C194.054 51.777 195.436 52.3487 196.477 53.3897C197.515 54.4282 198.089 55.8122 198.089 57.2819C198.089 58.7516 197.517 60.1332 196.462 61.1884C194.316 63.3346 190.824 63.3346 188.68 61.1884C187.642 60.1499 187.068 58.7659 187.068 57.2962C187.068 55.8265 187.639 54.4449 188.678 53.4064L188.675 53.404Z" fill="currentColor"/>
+          <path d="M194.421 59.6067H191.948V57.6272H194.168V56.9031H191.948V54.9546H194.421V54.2305H191.124V60.3308H194.421V59.6067Z" fill="currentColor"/>
+        </svg>
+        <span id="uiz-pl-title">ZDS · UIZ BENTO</span>
       </div>
-      <p id="uiz-pl-sub" class="text-footnote opacity-75">Loading all 203 interactive cards…</p>
-      <div class="uiz-pl-track" aria-hidden="true"><div id="uiz-pl-bar" class="uiz-pl-bar"></div></div>
+      <div id="uiz-pl-bar" class="uiz-seam-hairline" aria-hidden="true"></div>
+      <div class="uiz-seam-meta">
+        <div id="uiz-pl-count" class="uiz-seam-counter" aria-hidden="true">00%</div>
+        <p id="uiz-pl-sub" class="uiz-seam-sub">Loading 203 interactive cards</p>
+      </div>
     </div>
   </div>
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -4475,11 +4492,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yieldToMain = () => ('scheduler' in window && 'yield' in scheduler) ? scheduler.yield() : new Promise(r => setTimeout(r, 0));
 
-  /* ---------- Cinematic Curtain Lift Preloader & Glass Surface Pre-decoder ---------- */
+  /* ---------- Split-Screen Seam Preloader (Cinematic 27) & Glass Pre-decoder ---------- */
   const preloader = $('#uiz-preloader'), plTitle = $('#uiz-pl-title'), plSub = $('#uiz-pl-sub'), plBar = $('#uiz-pl-bar'),
-        plCount = $('#uiz-pl-count'), plTotal = $('#uiz-pl-total');
+        plCount = $('#uiz-pl-count');
   const TOTAL_CARDS = $$('.card', primary).length || 203;
-  if (plTotal) plTotal.textContent = `/ ${TOTAL_CARDS}`;
   const GB_URLS = {
     p1: 'https://images.pexels.com/photos/21764845/pexels-photo-21764845.jpeg?auto=compress&cs=tinysrgb&w=1920',
     p2: 'https://images.pexels.com/photos/16276584/pexels-photo-16276584.jpeg?auto=compress&cs=tinysrgb&w=1920',
@@ -4503,19 +4519,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let preloaderSeq = 0, displayedPct = 0, targetPct = 12, countRaf = 0;
   const paintCurtainCount = pct => {
     const clamped = Math.max(0, Math.min(100, pct));
-    const n = Math.round((clamped / 100) * TOTAL_CARDS);
-    if (plCount) plCount.textContent = String(n).padStart(3, '0');
-    if (plBar) plBar.style.width = `${Math.max(4, clamped)}%`;
+    if (plCount) plCount.textContent = `${String(Math.round(clamped)).padStart(2, '0')}%`;
+    if (plBar) plBar.style.transform = `scaleX(${Math.max(0.02, clamped / 100).toFixed(4)})`;
   };
   const tickCurtainProgress = () => {
     countRaf = 0;
     const diff = targetPct - displayedPct;
-    if (Math.abs(diff) < 0.6) {
+    if (Math.abs(diff) < 0.5) {
       displayedPct = targetPct;
       paintCurtainCount(displayedPct);
       return;
     }
-    displayedPct += diff * 0.22;
+    displayedPct += diff * 0.18;
     paintCurtainCount(displayedPct);
     countRaf = requestAnimationFrame(tickCurtainProgress);
   };
@@ -4549,7 +4564,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (seq !== undefined && seq !== preloaderSeq) return;
     preloader.classList.remove('is-entering');
     preloader.classList.add('is-stage-out');
-    await new Promise(r => setTimeout(r, 140));
+    await new Promise(r => setTimeout(r, 250));
     if (seq !== undefined && seq !== preloaderSeq) return;
     root.classList.remove('is-preloading');
     preloader.classList.add('is-lifted');
@@ -7399,7 +7414,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setPreloader(84, 'ZDS · UIZ BENTO', isGlass ? 'Decoding Liquid Glass optics & card media…' : 'Decoding card media & animations…', isGlass, false);
     await Promise.all([waitEagerCardImages(2000), bgReady]);
     await yieldToMain();
-    const minMs = reduceMotion ? 0 : 720;
+    const minMs = reduceMotion ? 0 : 1100;
     const waitLeft = Math.max(0, minMs - (performance.now() - bootStartedAt));
     if (waitLeft > 0) await new Promise(r => setTimeout(r, waitLeft));
     clearTimeout(bootFailsafe);
