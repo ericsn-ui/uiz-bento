@@ -1805,5 +1805,10 @@
       height: 160px;
     }
   }
+  @media (prefers-reduced-transparency: reduce) {
+    .progressive-blur {
+      display: none;
+    }
+  }
 
 @tailwind utilities;

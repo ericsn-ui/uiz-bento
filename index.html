@@ -865,7 +865,7 @@
             <li><button class="flex min-h-[3.5rem] w-full items-center gap-3 px-4 py-3 text-left" type="button" data-action="sheet" data-sheet="Alberta Kimber"><span class="avatar"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&h=160&q=80" alt="Alberta Kimber" loading="lazy" decoding="async" width="44" height="44" /></span><span class="min-w-0 flex-1"><b class="block text-callout">Alberta Kimber</b><span class="sec block truncate text-footnote">alberta@example.com</span></span><svg class="ic sec" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
             <li><button class="flex min-h-[3.5rem] w-full items-center gap-3 px-4 py-3 text-left" type="button" data-action="sheet" data-sheet="Sigit Nurochman"><span class="avatar"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=80" alt="Sigit Nurochman" loading="lazy" decoding="async" width="44" height="44" /></span><span class="min-w-0 flex-1"><b class="block text-callout">Sigit Nurochman</b><span class="sec block truncate text-footnote">sigit@example.com</span></span><svg class="ic sec" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
           </ul>
-          <div class="soft mt-auto flex items-center gap-2 !py-2 !pl-4 !pr-2"><span class="sec min-w-0 flex-1 truncate text-subhead">example.com/shared/landing-page</span>
+          <div class="soft mt-auto flex items-center gap-2 !py-2 !pl-4 !pr-2"><span class="sec min-w-0 flex-1 truncate text-subhead">uizbento.vercel.app/shared/landing-page</span>
             <button class="btn btn-secondary text-subhead" type="button" data-act="copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-bind="copied">Copy</span></button></div>
         </article>
 
@@ -1854,7 +1854,7 @@
 
         <!-- 15 Site health (sky) -->
         <article class="card t-sky tone gap-3" data-card="health" aria-label="Site health score">
-          <p class="flex items-center justify-center gap-2 text-callout"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>example.com</p>
+          <p class="flex items-center justify-center gap-2 text-callout"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>uizbento.vercel.app</p>
           <div class="relative min-h-[11rem] flex-1">
             <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 58 C20 58 24 10 50 10 S80 58 92 58" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg>
             <span class="absolute h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:26%;top:30%;background:var(--hl);border:2px solid rgba(255,255,255,.35)" aria-hidden="true"></span>
@@ -6533,7 +6533,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
       else if (a === 'clear-text') W.draft = '';
-      else if (a === 'copy') { try { await navigator.clipboard.writeText('https://example.com/shared/landing-page'); } catch {} W.copied = true; setTimeout(() => { W.copied = false; renderW(); }, 2000); }
+      else if (a === 'copy') { try { await navigator.clipboard.writeText('https://uizbento.vercel.app/shared/landing-page'); } catch {} W.copied = true; setTimeout(() => { W.copied = false; renderW(); }, 2000); }
       else if (a === 'inb-tab') W.inbTab = el.dataset.tab;
       else if (a === 'inbox-readall') INBOX.forEach(n => { n.unread = false; });
       else if (a === 'inb-open') {
