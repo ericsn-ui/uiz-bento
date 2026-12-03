@@ -252,7 +252,7 @@
   @media (prefers-reduced-motion: reduce) { #scroll-progress { display:none; } }
 
   /* ================= WIDGET SECTION (unified default palette & card padding) ================= */
-  .unit { display:grid; gap:var(--gap); }
+  .unit { display:grid; gap:var(--gap); padding-top:3.75rem; }
   .widgets { --u:5.25rem; display:grid; gap:var(--gap); grid-auto-flow:dense; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:auto; }
   .widgets > [data-s] { grid-column:span 2; min-height:calc(var(--h,3) * 4.25rem); }
   .widgets > [data-s^="3x"] { grid-column:span 1; }
@@ -262,7 +262,7 @@
     .widgets > [data-s] { grid-column:span 6; } .widgets > [data-s^="3x"] { grid-column:span 2; } .widgets > [data-s^="4x"] { grid-column:span 3; }
   }
   @media (min-width:1100px) {
-    .widgets { grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:var(--u); }
+    .widgets { grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:minmax(var(--u), auto); }
     .widgets > [data-s] { min-height:0; }
     .widgets > [data-s^="3x"] { grid-column:span 3; } .widgets > [data-s^="4x"] { grid-column:span 4; } .widgets > [data-s^="6x"] { grid-column:span 6; }
     .widgets > [data-s$="x2"] { grid-row:span 2; } .widgets > [data-s$="x3"] { grid-row:span 3; } .widgets > [data-s$="x4"] { grid-row:span 4; }
@@ -597,6 +597,9 @@
   /* ---------- Compact Density ---------- */
   html[data-density="compact"] { --gap:.625rem; --density-k:.72; --u:3.75rem; }
   html[data-density="compact"] .widgets { --u:4.5rem; }
+  html[data-density="compact"] .widgets .calgrid .btn { min-height:2.375rem; }
+  html[data-density="compact"] [data-c="seats"] .seat { width:.75rem; height:.75rem; }
+  html[data-density="compact"] [data-c="seats"] .grid-cols-8 { gap:.5rem; }
   html[data-density="compact"] .seo-bento .caldot { max-width:2.125rem; font-size:.75rem; }
   html[data-density="compact"] [data-c="aipromo"] h2 { font-size:1.0625rem; line-height:1.2; }
   html[data-density="compact"] [data-c="aipromo"] .pill { padding:0 .4rem; font-size:.75rem; line-height:1.1rem; }
@@ -656,6 +659,49 @@
   .cmd-item[aria-selected="true"] { background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent-text); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
   .cmd-kbd { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--sep); border-radius:.45rem; background:var(--tile); color:var(--secondary); padding:.1rem .4rem; font-family:var(--font-mono); font-size:.75rem; line-height:1.1; }
   .cmd-highlight { box-shadow:0 0 0 2.5px var(--accent), 0 18px 40px -16px rgba(0,0,0,.45) !important; }
+
+  /* ---------- Top Category Filter & Case Study Bar ---------- */
+  .uiz-topbar {
+    position:fixed; top:max(.75rem, env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:88;
+    display:flex; align-items:center; gap:.375rem; padding:.3125rem .375rem; border-radius:999px;
+    max-width:calc(100vw - 1rem - env(safe-area-inset-left) - env(safe-area-inset-right));
+    overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; -ms-overflow-style:none;
+    background:color-mix(in srgb, var(--surface) 84%, transparent); -webkit-backdrop-filter:blur(18px) saturate(160%); backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid var(--sep); box-shadow:0 12px 32px -14px rgba(0,0,0,.38);
+  }
+  .uiz-topbar::-webkit-scrollbar { display:none; width:0; height:0; }
+  .uiz-topbar-brand { display:inline-flex; align-items:center; gap:.45rem; padding:0 .625rem 0 .5rem; font-family:var(--font-display); font-size:.8125rem; font-weight:700; letter-spacing:.02em; white-space:nowrap; flex:none; color:var(--label); }
+  .uiz-topbar-brand svg { width:1.125rem; height:1.125rem; flex:none; }
+  .uiz-topbar [role="separator"] { width:1px; height:1.35rem; border-left:1px solid var(--sep); margin:0 .1rem; flex:none; }
+  .uiz-topbar-cats { display:flex; align-items:center; gap:.2rem; flex:none; }
+  .uiz-top-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:.35rem; min-block-size:2.25rem; padding:0 .75rem; flex:none;
+    border:1px solid transparent; border-radius:999px; background:transparent; color:var(--secondary); font:inherit; font-size:.8125rem; font-weight:600; cursor:pointer; white-space:nowrap; text-decoration:none;
+  }
+  @media (hover: hover) { .uiz-top-btn:hover { background:var(--fill); color:var(--label); } }
+  .uiz-top-btn[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); }
+  .uiz-top-btn.about-cta { background:var(--tile); color:var(--label); border-color:var(--sep); }
+  @media (hover: hover) { .uiz-top-btn.about-cta:hover { border-color:var(--accent); color:var(--accent-text); } }
+  .uiz-top-btn:focus-visible { outline:2px solid var(--accent-text); outline-offset:2px; }
+  @media (pointer: coarse) { .uiz-top-btn { min-block-size:2.5rem; } }
+
+  /* Filtered Category Grid (zero DOM reparenting) */
+  .unit.is-filtered > :is(.bento, .widgets, .seo-bento, .showcase-bento, .gta-bento) {
+    display:grid !important;
+    grid-template-columns:repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr)) !important;
+    grid-auto-rows:minmax(14rem, auto) !important;
+    grid-auto-flow:dense;
+    gap:var(--gap);
+  }
+  .unit.is-filtered :is(.sc-stack, .gta-col) { display:contents !important; }
+  .unit.is-filtered > :is(.bento, .widgets, .seo-bento, .showcase-bento, .gta-bento):not(:has(.card:not([hidden]))) { display:none !important; }
+  .unit.is-filtered .card { grid-area:auto !important; grid-column:auto !important; grid-row:auto !important; min-height:0; }
+
+  /* Case Study / Engineering Specs Modal */
+  .about-dialog { width:min(46rem, calc(100vw - 1.5rem)); max-height:min(84dvh, 46rem); }
+  .about-body { overflow-y:auto; padding:1.25rem; display:grid; gap:1rem; }
+  .about-stat { border-radius:var(--r-inner); background:var(--tile); border:1px solid var(--sep); padding:.875rem 1rem; }
+  .about-spec { border-radius:var(--r-inner); background:var(--tile); padding:.875rem 1rem; display:grid; gap:.35rem; }
 
   /* ---------- Font Fallback Stability & Image Error Handling ---------- */
   html[data-font] body,

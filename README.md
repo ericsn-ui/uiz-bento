@@ -10,7 +10,7 @@
 [![License](https://img.shields.io/github/license/ericsn-ui/uiz-bento?style=for-the-badge)](./LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/ericsn-ui/uiz-bento?style=for-the-badge)](https://github.com/ericsn-ui/uiz-bento/stargazers)
 
-**[Explore the Live Showcase →](https://uiz-bento.vercel.app/)**
+**[Explore the Live Showcase →](https://uizbento.vercel.app/)**
 
 ![Infinite Bento Preview](./og-image.png)
 
@@ -25,11 +25,13 @@ Most UI showcases are static screenshots. `UIzBENTO` is a **zero-runtime, copy-r
 | Capability | What It Does |
 | :--- | :--- |
 | **203 Interactive Cards** | Every card is responsive, keyboard-accessible, and interactive out of the box, including hover-loop animations. |
-| **One-Click Multi-Framework Copy** | Switch between **HTML**, **React (TSX)**, **Vue**, and **Svelte** in the dock or studio — hover any card and click **Copy** to grab Tailwind-styled component code with its hover animation CSS preserved. |
+| **One-Click Self-Contained Copy** | Switch between **HTML**, **React (TSX)**, **Vue**, **Svelte**, and **AI Prompt** in the dock or studio — hover any card and click **Copy** to grab Tailwind-styled component code with inline SVGs, hover animation CSS, and required token rules. |
 | **Appearance Studio (`Theme & Fonts`)** | Switch between 6 color presets (`Olive`, `Cobalt`, `Indigo`, `Ember`, `Rose`, `Mono`), `Light / Dark / Auto`, **Classic / Liquid Glass** surface materials, 5 font pairings, and `Comfortable / Compact` density — persisted in `localStorage`. |
 | **Liquid Glass & Concentric Corners (`Glass ▾`)** | Live frosted optics (`Angle`, `Light`, `Refraction`, `Depth`, `Dispersion`, `Frost`, `Splay`), 6 full-bleed backdrops (`Vista I–V` + `Mt. Rainier`), **Apple Squircle** (`corner-shape: squircle` ↔ `Round`) toggle, size presets (`Small`, `Med`, `Large`, `Sheet`), and dynamic concentric corner math (`R_in = max(Floor, R_out − Pad)`) that auto-adjusts inner radii, card padding, and internal spacing across all 203 cards. |
+| **Top Category Filter & Case Study Modal** | Filter all 203 cards in-page by domain (`Dashboard`, `Widgets`, `SEO`, `AI & Dev`, `OS & System`, `Gaming`, `Finance`, `Media`, `Utilities`) and inspect architecture, accessibility, and engineering specs in the **Case Study** modal. |
 | **Shareable Theme URLs** | Syncs active theme & backdrop state to URL query params (e.g. `?theme=cobalt&scheme=dark&font=syne&glassBg=p3`) with a one-click **Share URL** button. |
-| **Export Theme CSS** | Copy active `:root` CSS variables—including colors, density, concentric corner tokens (`--r-card`, `--r-floor`, `--r-inner`, `--r-ctrl`), and padding—directly into your stylesheet. |
+| **Multi-Format Exports (CSS / Tailwind / W3C JSON / AI)** | Copy active `:root` CSS variables, a ready-to-paste `tailwind.config.js` token extension, **W3C Design Tokens JSON**, or a structured **AI Coding Agent Prompt** directly to clipboard. |
+| **AI-Agent Registry (`/registry.json` & `/llms.txt`)** | Machine-readable component manifest and `llms.txt` spec generated on build so AI coding agents can search, inspect, and scaffold matching cards directly. |
 | **Live GitHub Star Dock** | Floating dock pill with a direct GitHub link and live repository star count. |
 | **Command Palette (`Cmd/Ctrl + K`)** | Instant keyboard search, category filtering, jump-to-card highlighting, and quick studio actions. |
 | **GSAP + ScrollTrigger Motion** | Batched stagger entrances, scrubbed media parallax, pointer-tracked radial hover glow + 3D tilt, and `prefers-reduced-motion` support. |
@@ -81,8 +83,9 @@ npx -y tailwindcss@3.4.16 -c tailwind.config.js -i src/tailwind.css -o styles.cs
 
 - **Framework Preset**: `Other`
 - **Root Directory**: `./`
-- **Build Command**: Leave empty to serve pre-compiled `styles.css`, or set `npm run build`
-- **Output Directory**: `.`
+- **Build Command**: `npm run build` (compiles `styles.css`, generates `registry.json` & `llms.txt`, and stages `public/`)
+- **Output Directory**: `public`
+- **Verification**: Run `npm test` (`scripts/verify-layout.mjs`) to validate all 203 card IDs, ARIA labels, registry sync, and CSS/build invariants.
 - **Live URL**: [uizbento.vercel.app](https://uizbento.vercel.app/)
 
 ---

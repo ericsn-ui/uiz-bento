@@ -9,7 +9,6 @@
 <title>UIzBENTO (ZDS · UIZ) — 203 Interactive Bento UI &amp; Widgets</title>
 <meta name="description" content="Explore 203 responsive Bento UI cards by ZDS · UIZ with Liquid Glass, Apple Squircle concentric corners, live theme controls, and HTML, React, Vue &amp; Svelte." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="google-site-verification" content="REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="canonical" href="https://uizbento.vercel.app/" />
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -95,8 +94,8 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-<link rel="preload" as="style" href="./styles.css?v=30" />
-<link rel="stylesheet" href="./styles.css?v=30" />
+<link rel="preload" as="style" href="./styles.css?v=32" />
+<link rel="stylesheet" href="./styles.css?v=32" />
 <style id="uiz-critical-loader">
   html.is-preloading,html.is-preloading body{overflow:hidden!important}
   #uiz-preloader{position:fixed;inset:0;width:100vw;height:100dvh;z-index:9999;overflow:hidden;visibility:visible;pointer-events:auto;transition:visibility 0s linear 0s}
@@ -125,8 +124,8 @@
 <script>document.documentElement.classList.add('is-preloading');</script>
 <script>
   /* Google Tag (GA4 / Google Ads) + Consent Mode v2 (non-blocking, privacy-first) */
-  window.UIZ_GA_ID = 'G-XXXXXXXXXX'; /* Replace with your real GA4 Measurement ID (G-...) */
-  window.UIZ_ADS_ID = '';            /* Optional: Google Ads Conversion ID (AW-...) */
+  window.UIZ_GA_ID = '';  /* Optional: set your GA4 Measurement ID (G-...) */
+  window.UIZ_ADS_ID = ''; /* Optional: set your Google Ads Conversion ID (AW-...) */
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -222,7 +221,7 @@
       const validA = new Set(['lime', 'blue', 'indigo', 'ember', 'rose', 'mono']);
       const validS = new Set(['auto', 'light', 'dark']);
       const validF = new Set(['system', 'editorial', 'geometric', 'humanist', 'swiss']);
-      const validFw = new Set(['html', 'react', 'vue', 'svelte']);
+      const validFw = new Set(['html', 'react', 'vue', 'svelte', 'ai']);
       if (!localStorage.getItem('uiz-default-v2')) {
         localStorage.removeItem('uiz-material');
         localStorage.removeItem('uiz-accent');
@@ -291,6 +290,34 @@
     </div>
   </div>
   <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Category Filter & Case Study Bar -->
+  <header id="uiz-topbar" class="uiz-topbar" aria-label="Showcase navigation and category filters">
+    <div class="uiz-topbar-brand">
+      <svg viewBox="0 0 207 207" fill="none" aria-hidden="true">
+        <path d="M156.18 61.3575C153.438 58.6158 150.694 55.8741 147.953 53.13L146.321 51.4983L137.15 60.6691L158.65 82.1621L94.145 146.662L103.311 155.833L167.816 91.3305L180.148 103.662L137.145 146.662L146.311 155.833L198.485 103.66L156.18 61.3575Z" fill="currentColor"/>
+        <path d="M133.927 82.0716L124.828 72.9723L60.3084 137.492L47.9766 125.16L112.477 60.6596L102.549 52.2511L38.8106 115.992L26.4741 103.657L69.4768 60.6596L60.3108 51.4865L8.14209 103.66L60.3131 155.831L134.003 82.1407L133.927 82.0716Z" fill="currentColor"/>
+      </svg>
+      <span>UIzBENTO</span>
+      <span id="topbar-count" class="pill !min-h-0 !py-0 !px-2 font-mono text-[11px] tnum">203</span>
+    </div>
+    <span role="separator" aria-orientation="vertical"></span>
+    <nav class="uiz-topbar-cats" aria-label="Filter cards by category">
+      <button class="uiz-top-btn" type="button" data-top-cat="all" aria-pressed="true">All</button>
+      <button class="uiz-top-btn" type="button" data-top-cat="ai" aria-pressed="false">AI &amp; Dev</button>
+      <button class="uiz-top-btn" type="button" data-top-cat="seo" aria-pressed="false">SEO</button>
+      <button class="uiz-top-btn" type="button" data-top-cat="os" aria-pressed="false">OS &amp; System</button>
+      <button class="uiz-top-btn" type="button" data-top-cat="finance" aria-pressed="false">Finance</button>
+      <button class="uiz-top-btn" type="button" data-top-cat="gaming" aria-pressed="false">Gaming</button>
+      <button class="uiz-top-btn" type="button" data-top-cat="media" aria-pressed="false">Media</button>
+      <button class="uiz-top-btn" type="button" data-top-cat="utilities" aria-pressed="false">Utilities</button>
+    </nav>
+    <span role="separator" aria-orientation="vertical"></span>
+    <button id="open-about" class="uiz-top-btn about-cta" type="button" title="Engineering Case Study, Specs &amp; AI Registry">
+      <svg class="ic sm" aria-hidden="true"><use href="#i-spark"/></svg>
+      <span>Case Study</span>
+    </button>
+  </header>
 
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1062,12 +1089,12 @@
               </div>
             </div>
           </div>
-          <div class="soft flex flex-1 flex-col justify-between gap-2 !p-3">
+          <div class="soft flex flex-1 flex-col justify-between gap-2">
             <div>
               <div class="sec calgrid mb-1.5 text-footnote font-semibold" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
               <div class="calgrid" data-bind-cal="cal" role="group" aria-label="Pick a date"></div>
             </div>
-            <div class="sec flex items-center justify-between border-t border-sep pt-2 text-[11px] font-mono">
+            <div class="sec flex items-center justify-between border-t border-sep pt-2 text-[11px] font-mono leading-snug">
               <span class="inline-flex items-center gap-1.5"><i class="inline-block h-2 w-2 rounded-full" style="background:var(--accent)" aria-hidden="true"></i>Active day synced</span>
               <span>Goal: 2,500 / day</span>
             </div>
@@ -1480,8 +1507,8 @@
 
         <!-- W57 Seats -->
         <article class="card t-black tone gap-0 p-0" data-c="seats" data-s="3x4" aria-label="Seat booking">
-          <div class="flex flex-1 flex-col items-center justify-center gap-3 card-pad"><svg viewBox="0 0 120 16" class="w-4/5 max-w-[14rem]" aria-hidden="true"><path d="M6 13Q60 -3 114 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><p class="sec text-footnote font-semibold uppercase tracking-widest">Screen</p>
-            <div class="grid grid-cols-8 gap-3" role="img" aria-label="Seat map with two seats selected"><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat on"></i><i class="seat on"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i></div></div>
+          <div class="flex flex-1 flex-col items-center justify-center gap-2 card-pad"><svg viewBox="0 0 120 16" class="w-4/5 max-w-[12.5rem]" aria-hidden="true"><path d="M6 13Q60 -3 114 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><p class="sec text-footnote font-semibold uppercase tracking-widest">Screen</p>
+            <div class="grid grid-cols-8 gap-2.5" role="img" aria-label="Seat map with two seats selected"><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat on"></i><i class="seat on"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i><i class="seat"></i></div></div>
           <div class="flex items-center justify-between gap-2 border-t border-sep card-pad"><div><p class="text-headline tnum">$120.00</p><p class="sec text-footnote">2 seats</p></div><button class="btn btn-primary" type="button" data-action="sheet" data-sheet="Book seats" title="Confirm and book seats"><svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg>Book Now</button></div>
         </article>
 
@@ -4252,6 +4279,52 @@
     </div>
   </dialog>
 
+  <!-- Case Study & Engineering Specs Modal -->
+  <dialog id="about-dialog" class="cmd-dialog about-dialog" closedby="any" aria-labelledby="about-title">
+    <div class="flex items-center justify-between gap-3 border-b border-sep px-5 py-3.5">
+      <div>
+        <p class="sec font-mono text-[11px] uppercase tracking-[.12em]">ZDS · UIZ Architecture &amp; Specs</p>
+        <h1 id="about-title" class="text-title2">UIzBENTO 2.0 — Case Study</h1>
+      </div>
+      <button id="closeAbout" class="btn btn-secondary btn-icon !min-h-[2.25rem] !w-9" type="button" autofocus aria-label="Close case study modal"><svg class="ic" style="width:1.125rem;height:1.125rem" aria-hidden="true"><use href="#i-plus" style="transform:rotate(45deg);transform-origin:center"/></svg></button>
+    </div>
+    <div class="about-body">
+      <p class="text-subhead sec leading-relaxed">A zero-runtime, accessible 203-card Bento Design System engineered in pure HTML, pre-compiled Tailwind CSS, and vanilla JavaScript — built as a live design-token playground, multi-framework code exporter, and AI-agent component registry.</p>
+      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div class="about-stat"><p class="text-title2 font-bold tnum">203</p><p class="sec text-footnote">Interactive Cards</p></div>
+        <div class="about-stat"><p class="text-title2 font-bold tnum">0</p><p class="sec text-footnote">Runtime JS Deps</p></div>
+        <div class="about-stat"><p class="text-title2 font-bold tnum">5</p><p class="sec text-footnote">Code &amp; AI Formats</p></div>
+        <div class="about-stat"><p class="text-title2 font-bold tnum">44px</p><p class="sec text-footnote">WCAG Hit Targets</p></div>
+      </div>
+      <div class="grid gap-2.5 sm:grid-cols-2">
+        <div class="about-spec">
+          <h2 class="text-headline">Concentric Corner Math</h2>
+          <p class="sec text-footnote leading-relaxed">Computes nested radii dynamically via <code class="font-mono">R_in = max(Floor, R_out − Pad)</code> with CSS <code class="font-mono">corner-shape: squircle</code> and automatic round fallback.</p>
+        </div>
+        <div class="about-spec">
+          <h2 class="text-headline">Viewport-Scoped Glass Optics</h2>
+          <p class="sec text-footnote leading-relaxed">An <code class="font-mono">IntersectionObserver</code> (<code class="font-mono">rootMargin: 500px</code>) activates frosted <code class="font-mono">backdrop-filter</code> only near the viewport to avoid GPU stalls across 609 cloned cards.</p>
+        </div>
+        <div class="about-spec">
+          <h2 class="text-headline">Self-Contained Multi-Target Copy</h2>
+          <p class="sec text-footnote leading-relaxed">Inlines <code class="font-mono">&lt;symbol&gt;</code> SVG paths, transforms JSX props, bundles hover keyframes + token rules, and exports HTML, React TSX, Vue, Svelte, Tailwind, and W3C JSON.</p>
+        </div>
+        <div class="about-spec">
+          <h2 class="text-headline">AI-Agent Native Registry</h2>
+          <p class="sec text-footnote leading-relaxed">Ships machine-readable <code class="font-mono">/registry.json</code> and <code class="font-mono">/llms.txt</code> manifests plus one-click <strong>Copy AI Prompt</strong> with active theme tokens and guardrails.</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-sep px-5 py-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="about-copy-ai" class="btn btn-primary !min-h-[2.25rem] px-3.5 text-footnote" type="button"><svg class="ic sm" aria-hidden="true"><use href="#i-spark"/></svg><span>Copy AI Prompt</span></button>
+        <a class="btn btn-secondary !min-h-[2.25rem] px-3 text-footnote" href="./registry.json" target="_blank" rel="noopener">registry.json</a>
+        <a class="btn btn-secondary !min-h-[2.25rem] px-3 text-footnote" href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
+      </div>
+      <a class="btn btn-secondary !min-h-[2.25rem] px-3 text-footnote" href="https://github.com/ericsn-ui/uiz-bento" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+    </div>
+  </dialog>
+
   <!-- Floating Theme & Font Studio Dock + Popover -->
   <div id="studio-dock" class="studio-dock" role="toolbar" focusgroup="toolbar wrap" aria-label="Theme and typography controls">
     <div role="group" aria-label="Search">
@@ -4360,23 +4433,39 @@
     </div>
 
     <div class="grid gap-2">
-      <p class="sec text-footnote font-semibold uppercase tracking-wide">Copy Framework (Hover Copy)</p>
+      <p class="sec text-footnote font-semibold uppercase tracking-wide">Copy Format (Hover Copy)</p>
       <div class="seg" role="group" aria-label="Copy framework">
         <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-fw="html" aria-pressed="true">HTML</button>
-        <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-fw="react" aria-pressed="false">React TSX</button>
+        <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-fw="react" aria-pressed="false">React</button>
         <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-fw="vue" aria-pressed="false">Vue</button>
         <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-fw="svelte" aria-pressed="false">Svelte</button>
+        <button class="btn tog !min-h-[2.375rem] text-footnote" type="button" data-set-fw="ai" aria-pressed="false">AI</button>
       </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-2 border-t border-sep pt-3">
-      <button id="studio-export-css" class="btn btn-primary w-full !rounded-2xl text-footnote" type="button" title="Copy current theme CSS variables to clipboard">
-        <svg class="ic sm" aria-hidden="true"><use href="#i-copy"/></svg>
-        <span>Export CSS</span>
-      </button>
-      <button id="studio-copy-url" class="btn btn-secondary w-full !rounded-2xl text-footnote" type="button" title="Copy shareable link with current theme">
+    <div class="grid gap-2 border-t border-sep pt-3">
+      <p class="sec text-footnote font-semibold uppercase tracking-wide">Export Tokens &amp; AI Prompt</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="studio-export-css" class="btn btn-primary w-full !min-h-[2.375rem] !rounded-2xl text-footnote" type="button" title="Copy current theme CSS variables to clipboard">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-copy"/></svg>
+          <span>Export CSS</span>
+        </button>
+        <button id="studio-export-ai" class="btn btn-secondary w-full !min-h-[2.375rem] !rounded-2xl text-footnote" type="button" title="Copy AI coding agent prompt with active design tokens">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span>AI Prompt</span>
+        </button>
+        <button id="studio-export-tw" class="btn btn-secondary w-full !min-h-[2.375rem] !rounded-2xl text-footnote" type="button" title="Copy Tailwind CSS theme config">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-code"/></svg>
+          <span>Tailwind</span>
+        </button>
+        <button id="studio-export-json" class="btn btn-secondary w-full !min-h-[2.375rem] !rounded-2xl text-footnote" type="button" title="Copy W3C Design Tokens JSON">
+          <svg class="ic sm" aria-hidden="true"><use href="#i-doc"/></svg>
+          <span>W3C JSON</span>
+        </button>
+      </div>
+      <button id="studio-copy-url" class="btn btn-secondary w-full !min-h-[2.375rem] !rounded-2xl text-footnote" type="button" title="Copy shareable link with current theme">
         <svg class="ic sm" aria-hidden="true"><use href="#i-link"/></svg>
-        <span>Share URL</span>
+        <span>Share Theme URL</span>
       </button>
     </div>
   </div>
@@ -4830,12 +4919,61 @@ document.addEventListener('DOMContentLoaded', () => {
   const UIZ_BRAND_HTML = `<!-- ${UIZ_BRAND_NOTICE} -->`;
   const UIZ_BRAND_CSS = `/* ${UIZ_BRAND_NOTICE} */`;
 
+  const inlineSvgUses = rootEl => {
+    $$('use[href^="#"], use[xlink\\:href^="#"]', rootEl).forEach(useEl => {
+      const ref = useEl.getAttribute('href') || useEl.getAttribute('xlink:href') || '';
+      const sym = ref.startsWith('#') ? document.getElementById(ref.slice(1)) : null;
+      const svg = useEl.closest('svg');
+      if (!sym || !svg) return;
+      if (!svg.hasAttribute('viewBox') && sym.hasAttribute('viewBox')) svg.setAttribute('viewBox', sym.getAttribute('viewBox'));
+      if (!svg.classList.contains('solid')) {
+        if (!svg.hasAttribute('fill')) svg.setAttribute('fill', 'none');
+        if (!svg.hasAttribute('stroke')) svg.setAttribute('stroke', 'currentColor');
+        if (!svg.hasAttribute('stroke-width')) svg.setAttribute('stroke-width', '1.75');
+        if (!svg.hasAttribute('stroke-linecap')) svg.setAttribute('stroke-linecap', 'round');
+        if (!svg.hasAttribute('stroke-linejoin')) svg.setAttribute('stroke-linejoin', 'round');
+      }
+      const useStyle = useEl.getAttribute('style');
+      if (useStyle) {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('style', useStyle);
+        g.innerHTML = sym.innerHTML;
+        useEl.replaceWith(g);
+      } else {
+        const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        tmp.innerHTML = sym.innerHTML;
+        useEl.replaceWith(...tmp.childNodes);
+      }
+    });
+  };
+
+  const getScopedHelperCss = cardEl => {
+    const cs = getComputedStyle(root);
+    const tok = ['--surface', '--tile', '--fill', '--sep', '--label', '--secondary', '--accent', '--on-accent', '--card-pad', '--card-gap', '--inner-pad', '--r-card', '--r-inner', '--r-ctrl']
+      .map(v => `${v}:${cs.getPropertyValue(v).trim()}`).filter(s => !s.endsWith(':')).join(';');
+    const rules = [`:root{${tok}}`, '.card{display:flex;flex-direction:column;gap:var(--card-gap);padding:var(--card-pad);border-radius:var(--r-card);background:var(--surface);color:var(--label);overflow:hidden}'];
+    if (cardEl.querySelector('.sec')) rules.push('.sec{color:var(--secondary)}');
+    if (cardEl.querySelector('.tile')) rules.push('.tile{background:var(--tile);border-radius:var(--r-inner);padding:var(--inner-pad)}');
+    if (cardEl.querySelector('.soft')) rules.push('.soft{background:var(--tile);border-radius:var(--r-inner);padding:var(--inner-pad)}');
+    if (cardEl.querySelector('.pill')) rules.push('.pill{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;background:var(--fill);padding:.125rem .625rem;font-size:.8125rem;font-weight:600}');
+    if (cardEl.querySelector('.btn')) rules.push('.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 1rem;border:0;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-secondary{background:var(--fill);color:var(--label)}');
+    if (cardEl.querySelector('.meter')) rules.push('.meter{position:relative;height:.75rem;border-radius:999px;background:var(--fill)}.meter>i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--accent)}');
+    if (cardEl.querySelector('.ic')) rules.push('.ic{width:1.25rem;height:1.25rem;flex:none}.ic.sm{width:1rem;height:1rem}.ic.solid{fill:currentColor;stroke:none}.f{fill:currentColor;stroke:none;opacity:.2}');
+    return rules.join('\n');
+  };
+
   const formatCardCode = (cardEl, fw, hoverCss) => {
     const html = cardEl.outerHTML;
+    if (fw === 'ai') {
+      const label = cardEl.getAttribute('aria-label') || 'Bento Card';
+      const baseCss = getScopedHelperCss(cardEl);
+      const allCss = [baseCss, hoverCss].filter(Boolean).join('\n');
+      return `# ZDS · UIZ Bento Card Prompt — ${label}\n\nUse this self-contained UIzBENTO card and design tokens as the exact visual & accessibility reference:\n- Keep 44px minimum interactive hit targets, \`tabular-nums\` on numeric readouts, \`prefers-reduced-motion\` support, and concentric corners (\`R_in = max(Floor, R_out - Pad)\`).\n- Registry & Agent Docs: https://uizbento.vercel.app/registry.json | https://uizbento.vercel.app/llms.txt\n\n## Component Markup (Inline SVG)\n\`\`\`html\n${html}\n\`\`\`\n\n## Design Tokens & Scoped CSS\n\`\`\`css\n${allCss}\n\`\`\``;
+    }
     if (fw === 'react') {
       const jsx = toReactJsx(html)
         .replace(/^<article\b/, '<article\n      data-hovered={hovered ? "1" : "0"}\n      onMouseEnter={() => setHovered(true)}\n      onMouseLeave={() => setHovered(false)}');
-      const cssNote = hoverCss ? `\n\n/* Hover Interactive Animation CSS (globals.css) */\n/* ${hoverCss} */` : '';
+      const cssNote = hoverCss ? `\n\n/* Scoped Tokens & Hover Animation CSS (globals.css) */\n/*\n${hoverCss}\n*/` : '';
       return `${UIZ_BRAND_CSS}\nimport { useState } from 'react';\n\nexport function ZdsUizBentoCard() {\n  const [hovered, setHovered] = useState(false);\n  return (\n    ${jsx}\n  );\n}${cssNote}`;
     }
     if (fw === 'vue') {
@@ -4864,16 +5002,18 @@ document.addEventListener('DOMContentLoaded', () => {
     clean.style.removeProperty('--my');
     if (!clean.getAttribute('style')?.trim()) clean.removeAttribute('style');
     clean.setAttribute('data-brand', 'ZDS-UIZ');
+    inlineSvgUses(clean);
     const fw = root.dataset.fw || 'html';
     const scKey = clean.dataset.sc || '';
     const glassCss = root.dataset.material === 'glass'
       ? '.card{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.46));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 12px 32px -12px rgba(15,23,42,.14)}'
       : '';
-    const combinedCss = [glassCss, HOVER_LOOP_CSS[scKey] || ''].filter(Boolean).join('\n');
+    const baseCss = getScopedHelperCss(clean);
+    const combinedCss = [baseCss, glassCss, HOVER_LOOP_CSS[scKey] || ''].filter(Boolean).join('\n');
     const code = formatCardCode(clean, fw, combinedCss);
     try { await navigator.clipboard.writeText(code); } catch {}
     const label = card.getAttribute('aria-label') || 'card';
-    const fwBadge = { html: 'HTML', react: 'TSX', vue: 'Vue', svelte: 'Svelte' }[fw] || 'HTML';
+    const fwBadge = { html: 'HTML', react: 'TSX', vue: 'Vue', svelte: 'Svelte', ai: 'AI Prompt' }[fw] || 'HTML';
     window.uizTrack?.('copy_component', { framework: fw, card: scKey || label });
     btn.classList.add('is-copied');
     btn.innerHTML = `<svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg><span>Copied ${fwBadge}</span>`;
@@ -5011,7 +5151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  let P = 0, lastWrapAt = 0, stRefreshTimer = 0, onScrollProgress = null, onRevealInView = null;
+  let P = 0, lastWrapAt = 0, stRefreshTimer = 0, onScrollProgress = null, onRevealInView = null, activeTopCat = 'all';
   const scheduleScrollRefresh = () => {
     if (!window.ScrollTrigger) return;
     clearTimeout(stRefreshTimer);
@@ -5040,11 +5180,12 @@ document.addEventListener('DOMContentLoaded', () => {
     scheduleScrollRefresh();
   };
   const applyLoopMode = (paused, fromInit = false) => {
+    const effPaused = paused || activeTopCat !== 'all';
     const wasPaused = before.hidden;
     const rel = P ? ((window.scrollY - P) % P + P) % P : window.scrollY;
-    before.hidden = paused;
-    after.hidden = paused;
-    if (paused) {
+    before.hidden = effPaused;
+    after.hidden = effPaused;
+    if (effPaused) {
       P = 0;
       if (!fromInit && !wasPaused) { lastWrapAt = performance.now(); window.scrollTo(0, rel); }
     } else {
@@ -6581,7 +6722,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const schemeMql = matchMedia('(prefers-color-scheme: dark)');
   const THEME_LABELS = { lime: 'Olive', blue: 'Cobalt', indigo: 'Indigo', ember: 'Ember', rose: 'Rose', mono: 'Monochrome' };
   const FONT_LABELS = { system: 'Apple Native', editorial: 'Editorial Serif', geometric: 'Geometric Studio', humanist: 'Humanist Literary', swiss: 'Swiss Avant' };
-  const FW_LABELS = { html: 'HTML', react: 'TSX', vue: 'Vue', svelte: 'Svelte' };
+  const FW_LABELS = { html: 'HTML', react: 'TSX', vue: 'Vue', svelte: 'Svelte', ai: 'AI' };
   const GB_LABELS = { p1: 'Vista I', p2: 'Vista II', p3: 'Vista III', p4: 'Vista IV', p5: 'Vista V', rainier: 'Rainier' };
   const studioState = {
     accent: root.dataset.accent || 'lime',
@@ -6810,9 +6951,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if (quickFwBtn) {
     quickFwBtn.addEventListener('click', () => {
-      const order = ['html', 'react', 'vue', 'svelte'];
+      const order = ['html', 'react', 'vue', 'svelte', 'ai'];
       const next = order[(order.indexOf(studioState.fw) + 1) % order.length];
-      applyStudio({ fw: next }, `Copy framework set to ${FW_LABELS[next]}`);
+      applyStudio({ fw: next }, `Copy format set to ${FW_LABELS[next]}`);
     });
   }
   if (toggleLoopBtn) {
@@ -6824,31 +6965,92 @@ document.addEventListener('DOMContentLoaded', () => {
   if (resetStudioBtn) {
     resetStudioBtn.addEventListener('click', () => applyStudio({ accent: 'mono', scheme: 'auto', font: 'system', density: 'comfortable', loopPaused: false, fw: 'html', material: 'classic', glassBg: 'p1' }, 'Studio preferences reset to Mono · Classic · Comfortable'));
   }
+  const collectThemeTokens = () => {
+    const cs = getComputedStyle(root);
+    const vars = [
+      '--accent', '--accent-text', '--accent-soft', '--on-accent',
+      '--surface', '--tile', '--fill', '--sep',
+      '--label', '--secondary', '--card-pad', '--card-gap', '--inner-pad',
+      '--r-card', '--r-floor', '--r-inner', '--r-ctrl',
+      '--font-display', '--font-body', '--font-mono'
+    ];
+    const map = {};
+    vars.forEach(v => { const val = cs.getPropertyValue(v).trim(); if (val) map[v] = val; });
+    const resolvedScheme = studioState.scheme === 'auto' ? (schemeMql.matches ? 'dark' : 'light') : studioState.scheme;
+    return { map, resolvedScheme };
+  };
+  const buildAiSystemPrompt = () => {
+    const { map, resolvedScheme } = collectThemeTokens();
+    const cssLines = Object.entries(map).map(([k, v]) => `  ${k}: ${v};`).join('\n');
+    return `# UIzBENTO (ZDS · UIZ) Design System Prompt\n\nBuild Bento UI components matching this exact active configuration:\n- Theme: ${THEME_LABELS[studioState.accent] || studioState.accent} (${resolvedScheme})\n- Surface Material: ${studioState.material === 'glass' ? 'Liquid Glass (frosted backdrop-filter + specular borders)' : 'Classic Solid'}\n- Typography: ${FONT_LABELS[studioState.font] || studioState.font}\n- Density: ${studioState.density}\n- Concentric Corner Formula: R_in = max(min(Floor, R_out - 4px), R_out - Pad)\n- Accessibility Guardrails: min 44px touch targets, tabular-nums on metrics, semantic <article> + aria-label, prefers-reduced-motion support.\n- Machine-Readable Registry: https://uizbento.vercel.app/registry.json\n- Agent Guide: https://uizbento.vercel.app/llms.txt\n\n## Active CSS Custom Properties\n\`\`\`css\n:root {\n${cssLines}\n}\n\`\`\``;
+  };
+  const flashCopyBtn = (btn, labelHtml, restoreHtml, msg) => {
+    if (!btn) return;
+    btn.innerHTML = labelHtml;
+    if (dockStatus && msg) dockStatus.textContent = msg;
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => { btn.innerHTML = restoreHtml; }, 1800);
+  };
   const exportCssBtn = $('#studio-export-css');
   if (exportCssBtn) {
+    const orig = exportCssBtn.innerHTML;
     exportCssBtn.addEventListener('click', async () => {
-      const cs = getComputedStyle(root);
-      const vars = [
-        '--accent', '--accent-text', '--accent-soft', '--on-accent',
-        '--surface', '--tile', '--fill', '--sep',
-        '--label', '--secondary', '--card-pad', '--card-gap', '--inner-pad',
-        '--r-card', '--r-floor', '--r-inner', '--r-ctrl',
-        '--font-display', '--font-body'
-      ];
-      const lines = vars
-        .map(v => [v, cs.getPropertyValue(v).trim()])
-        .filter(([, val]) => val)
-        .map(([v, val]) => `  ${v}: ${val};`);
-      const resolvedScheme = studioState.scheme === 'auto' ? (schemeMql.matches ? 'dark' : 'light') : studioState.scheme;
+      const { map, resolvedScheme } = collectThemeTokens();
+      const lines = Object.entries(map).map(([v, val]) => `  ${v}: ${val};`);
       const cssBlock = `${UIZ_BRAND_CSS}\n/* Theme: ${THEME_LABELS[studioState.accent] || studioState.accent} · ${resolvedScheme} · ${FONT_LABELS[studioState.font] || studioState.font} (${studioState.density}) */\n:root {\n${lines.join('\n')}\n}`;
       try { await navigator.clipboard.writeText(cssBlock); } catch {}
       window.uizTrack?.('export_css', { theme: studioState.accent, material: studioState.material });
-      exportCssBtn.innerHTML = '<svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg><span>Copied Theme CSS!</span>';
-      if (dockStatus) dockStatus.textContent = 'Copied current theme CSS variables to clipboard';
-      clearTimeout(exportCssBtn._copyTimer);
-      exportCssBtn._copyTimer = setTimeout(() => {
-        exportCssBtn.innerHTML = '<svg class="ic sm" aria-hidden="true"><use href="#i-copy"/></svg><span>Export CSS</span>';
-      }, 1800);
+      flashCopyBtn(exportCssBtn, '<svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg><span>Copied CSS!</span>', orig, 'Copied current theme CSS variables to clipboard');
+    });
+  }
+  const exportAiBtn = $('#studio-export-ai');
+  if (exportAiBtn) {
+    const orig = exportAiBtn.innerHTML;
+    exportAiBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(buildAiSystemPrompt()); } catch {}
+      window.uizTrack?.('export_ai_prompt', { theme: studioState.accent, material: studioState.material });
+      flashCopyBtn(exportAiBtn, '<svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg><span>Copied Prompt!</span>', orig, 'Copied AI coding agent prompt with active design tokens');
+    });
+  }
+  const exportTwBtn = $('#studio-export-tw');
+  if (exportTwBtn) {
+    const orig = exportTwBtn.innerHTML;
+    exportTwBtn.addEventListener('click', async () => {
+      const { map } = collectThemeTokens();
+      const tw = `${UIZ_BRAND_CSS}\nexport default {\n  theme: {\n    extend: {\n      colors: {\n        bg: 'var(--bg)',\n        surface: '${map['--surface'] || 'var(--surface)'}',\n        tile: '${map['--tile'] || 'var(--tile)'}',\n        label: '${map['--label'] || 'var(--label)'}',\n        secondary: '${map['--secondary'] || 'var(--secondary)'}',\n        accent: '${map['--accent'] || 'var(--accent)'}',\n        'on-accent': '${map['--on-accent'] || 'var(--on-accent)'}',\n        sep: '${map['--sep'] || 'var(--sep)'}'\n      },\n      borderRadius: {\n        card: '${map['--r-card'] || '1.75rem'}',\n        inner: '${map['--r-inner'] || '0.75rem'}',\n        ctrl: '${map['--r-ctrl'] || '0.5rem'}'\n      },\n      spacing: {\n        'card-pad': '${map['--card-pad'] || '1.25rem'}',\n        'card-gap': '${map['--card-gap'] || '0.75rem'}'\n      },\n      fontFamily: {\n        display: [${map['--font-display'] || 'system-ui'}],\n        sans: [${map['--font-body'] || 'system-ui'}],\n        mono: [${map['--font-mono'] || 'ui-monospace'}]\n      }\n    }\n  }\n};`;
+      try { await navigator.clipboard.writeText(tw); } catch {}
+      window.uizTrack?.('export_tailwind', { theme: studioState.accent });
+      flashCopyBtn(exportTwBtn, '<svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg><span>Copied TW!</span>', orig, 'Copied Tailwind theme config to clipboard');
+    });
+  }
+  const exportJsonBtn = $('#studio-export-json');
+  if (exportJsonBtn) {
+    const orig = exportJsonBtn.innerHTML;
+    exportJsonBtn.addEventListener('click', async () => {
+      const { map, resolvedScheme } = collectThemeTokens();
+      const dt = {
+        $schema: 'https://tr.designtokens.org/format/',
+        $metadata: { system: 'ZDS · UIZ (UIzBENTO)', theme: studioState.accent, scheme: resolvedScheme, density: studioState.density, material: studioState.material },
+        color: {
+          accent: { $value: map['--accent'], $type: 'color' },
+          onAccent: { $value: map['--on-accent'], $type: 'color' },
+          surface: { $value: map['--surface'], $type: 'color' },
+          tile: { $value: map['--tile'], $type: 'color' },
+          label: { $value: map['--label'], $type: 'color' },
+          secondary: { $value: map['--secondary'], $type: 'color' },
+          separator: { $value: map['--sep'], $type: 'color' }
+        },
+        dimension: {
+          cardRadius: { $value: map['--r-card'], $type: 'dimension' },
+          innerRadius: { $value: map['--r-inner'], $type: 'dimension' },
+          controlRadius: { $value: map['--r-ctrl'], $type: 'dimension' },
+          cardPadding: { $value: map['--card-pad'], $type: 'dimension' },
+          cardGap: { $value: map['--card-gap'], $type: 'dimension' }
+        }
+      };
+      try { await navigator.clipboard.writeText(JSON.stringify(dt, null, 2)); } catch {}
+      window.uizTrack?.('export_w3c_json', { theme: studioState.accent });
+      flashCopyBtn(exportJsonBtn, '<svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg><span>Copied JSON!</span>', orig, 'Copied W3C Design Tokens JSON to clipboard');
     });
   }
   const copyUrlBtn = $('#studio-copy-url');
@@ -7271,6 +7473,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   if (cmdInput) cmdInput.placeholder = `Search ${cardItems.length} bento cards or run an action…`;
   const CMD_ACTIONS = [
+    { type: 'action', cats: ['actions'], cat: 'actions', title: 'Open Case Study & Engineering Specs', sub: 'About · Architecture, Concentric Math & AI Registry', run: () => { $('#open-about')?.click(); } },
+    { type: 'action', cats: ['actions'], cat: 'actions', title: 'Copy AI Coding Agent Prompt', sub: 'AI · Export active theme tokens & rules for agents', run: () => { $('#studio-export-ai')?.click(); } },
+    { type: 'action', cats: ['actions'], cat: 'actions', title: 'Export W3C Design Tokens JSON', sub: 'Tokens · Copy Design Tokens Format JSON', run: () => { $('#studio-export-json')?.click(); } },
+    { type: 'action', cats: ['actions'], cat: 'actions', title: 'Export Tailwind Config Extend', sub: 'Tokens · Copy theme.extend snippet', run: () => { $('#studio-export-tw')?.click(); } },
     { type: 'action', cats: ['actions'], cat: 'actions', title: 'Jump to GTA V & Game Store SEO Bento', sub: 'Navigation · 7-Card Asymmetric Storefront Bento', run: () => {
       const g = $('.gta-bento', primary);
       if (!g) return;
@@ -7325,6 +7531,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (item.type === 'action') { item.run(); return; }
     const card = item.el;
     if (!card) return;
+    if (activeTopCat !== 'all' && card.hidden) applyTopFilter('all');
     if (!card.classList.contains('revealed')) { card.classList.add('revealed'); card.style.opacity = '1'; }
     if (window.gsap) { gsap.killTweensOf(card); gsap.set(card, { clearProps: 'transform,opacity,visibility,willChange' }); gsap.set(card.children, { clearProps: 'transform,opacity' }); }
     card.scrollIntoView({ behavior: motionMql.matches ? 'auto' : 'smooth', block: 'center' });
@@ -7394,6 +7601,64 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cmdDlg && cmdDlg.open) cmdDlg.close(); else openCmd();
     }
   });
+
+  const topbar = $('#uiz-topbar'), topbarCount = $('#topbar-count');
+  const applyTopFilter = (cat = 'all') => {
+    activeTopCat = cat;
+    const isAll = cat === 'all';
+    if (topbar) {
+      $$('[data-top-cat]', topbar).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topCat === cat)));
+    }
+    primary.classList.toggle('is-filtered', !isAll);
+    let shown = 0;
+    cardItems.forEach(item => {
+      const card = item.el;
+      const match = isAll || item.cats.includes(cat);
+      card.hidden = !match;
+      if (match) {
+        shown++;
+        if (!isAll) {
+          card.classList.add('revealed');
+          card.style.opacity = '1';
+          if (window.gsap) { gsap.killTweensOf(card); gsap.set(card, { clearProps: 'transform,opacity,visibility,willChange' }); gsap.set(card.children, { clearProps: 'transform,opacity' }); }
+        }
+      }
+    });
+    if (topbarCount) topbarCount.textContent = isAll ? String(cardItems.length) : `${shown} / ${cardItems.length}`;
+    applyLoopMode(studioState.loopPaused, false);
+    if (!isAll) window.scrollTo({ top: 0, behavior: motionMql.matches ? 'auto' : 'smooth' });
+    scheduleScrollRefresh();
+    if (dockStatus) dockStatus.textContent = isAll ? `Showing all ${cardItems.length} cards` : `Filtered to ${shown} ${CAT_LABELS[cat] || cat} cards`;
+  };
+  if (topbar) {
+    topbar.addEventListener('click', e => {
+      const btn = e.target.closest('[data-top-cat]');
+      if (btn) applyTopFilter(btn.dataset.topCat || 'all');
+    });
+  }
+
+  /* ---------- 8. Case Study & Engineering Specs Modal ---------- */
+  const aboutDlg = $('#about-dialog'), openAboutBtn = $('#open-about'), closeAboutBtn = $('#closeAbout'), aboutCopyAiBtn = $('#about-copy-ai');
+  if (openAboutBtn && aboutDlg) openAboutBtn.addEventListener('click', () => {
+    if (themePopover && themePopover.matches(':popover-open, .\\:popover-open')) { try { themePopover.hidePopover(); } catch {} }
+    if (glassPopover && glassPopover.matches(':popover-open, .\\:popover-open')) { try { glassPopover.hidePopover(); } catch {} }
+    aboutDlg.showModal();
+  });
+  if (closeAboutBtn && aboutDlg) closeAboutBtn.addEventListener('click', () => aboutDlg.close());
+  if (aboutDlg && !('closedBy' in HTMLDialogElement.prototype)) {
+    const out = e => { const r = aboutDlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+    let downOut = false;
+    aboutDlg.addEventListener('pointerdown', e => { downOut = out(e); });
+    aboutDlg.addEventListener('pointerup', e => { if (downOut && out(e)) aboutDlg.close(); });
+  }
+  if (aboutCopyAiBtn) {
+    const orig = aboutCopyAiBtn.innerHTML;
+    aboutCopyAiBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(buildAiSystemPrompt()); } catch {}
+      window.uizTrack?.('about_copy_ai_prompt');
+      flashCopyBtn(aboutCopyAiBtn, '<svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg><span>Copied Prompt!</span>', orig, 'Copied AI coding agent prompt to clipboard');
+    });
+  }
 
   /* Cinematic Curtain Lift: wait until all cards, eager media, fonts & Glass backdrop are loaded */
   (async () => {

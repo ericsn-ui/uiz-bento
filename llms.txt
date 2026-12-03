@@ -1,0 +1,26 @@
+# UIzBENTO (ZDS · UIZ)
+
+> Zero-runtime, accessible 203-card Bento UI component library in pure HTML, Tailwind CSS 3.4, and vanilla JavaScript.
+
+## Core Resources
+- Showcase: https://uizbento.vercel.app/
+- Machine-Readable Component Registry (203 cards + markup + icons): https://uizbento.vercel.app/registry.json
+- Repository: https://github.com/ericsn-ui/uiz-bento
+- License: MIT
+
+## Card Sections
+- `dashboard`: 23 cards
+- `widgets`: 61 cards
+- `seo`: 24 cards
+- `showcase`: 88 cards
+- `gta-seo`: 7 cards
+
+## Design System Rules for AI Agents
+- **Concentric Corner Formula**: `--r-inner: max(min(var(--r-floor), calc(var(--r-card) - 4px)), calc(var(--r-card) - var(--card-pad)))` with `corner-shape: squircle` progressive enhancement.
+- **Themes & URL Query State**: Supports `?theme=mono|olive|cobalt|indigo|ember|rose&scheme=auto|light|dark&font=system|editorial|geometric|humanist|swiss&density=comfortable|compact&material=classic|glass&fw=html|react|vue|svelte|ai`.
+- **Accessibility Baseline**:
+  - Use semantic `<article class="card" aria-label="...">` roots.
+  - Minimum `44px` (`2.75rem`) interactive control targets (`.btn`, `.switch`).
+  - Use `tabular-nums` (`.tnum`) on numeric KPIs, timers, and currency readouts.
+  - Respect `prefers-reduced-motion: reduce` and `forced-colors: active`.
+- **Self-Contained Export**: When copying or adapting cards from `registry.json`, inline the referenced SVG `<symbol>` paths from `icons` and include active `:root` CSS custom properties.

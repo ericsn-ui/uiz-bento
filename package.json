@@ -3,8 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "npm run build:css && mkdir -p public && cp index.html styles.css favicon.svg og-image.png robots.txt sitemap.xml public/",
-    "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o styles.css --minify"
+    "build": "npm run build:css && node scripts/generate-registry.mjs && mkdir -p public && cp index.html styles.css favicon.svg og-image.png robots.txt sitemap.xml registry.json llms.txt public/",
+    "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o styles.css --minify",
+    "test": "node scripts/verify-layout.mjs",
+    "verify": "npm run build && npm test"
   },
   "devDependencies": {
     "tailwindcss": "3.4.16"
