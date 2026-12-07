@@ -94,8 +94,8 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-<link rel="preload" as="style" href="./styles.css?v=32" />
-<link rel="stylesheet" href="./styles.css?v=32" />
+<link rel="preload" as="style" href="./styles.css?v=35" />
+<link rel="stylesheet" href="./styles.css?v=35" />
 <style id="uiz-critical-loader">
   html.is-preloading,html.is-preloading body{overflow:hidden!important}
   #uiz-preloader{position:fixed;inset:0;width:100vw;height:100dvh;z-index:9999;overflow:hidden;visibility:visible;pointer-events:auto;transition:visibility 0s linear 0s}
@@ -2711,10 +2711,10 @@
             <span class="pill accent font-semibold" data-sc-bind="tok-theme">Olive</span>
           </div>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-footnote font-mono">
-            <li class="soft flex items-center justify-between gap-2 !py-2.5"><span class="sec">--accent</span><span class="inline-flex items-center gap-1.5 font-semibold"><i class="h-3 w-3 rounded-full border border-sep" style="background:var(--accent)" aria-hidden="true"></i><span data-sc-bind="tok-accent">#a3e635</span></span></li>
-            <li class="soft flex items-center justify-between gap-2 !py-2.5"><span class="sec">--surface</span><span class="inline-flex items-center gap-1.5 font-semibold"><i class="h-3 w-3 rounded-full border border-sep" style="background:var(--surface)" aria-hidden="true"></i><span data-sc-bind="tok-surface">#1c1c1e</span></span></li>
-            <li class="soft flex items-center justify-between gap-2 !py-2.5"><span class="sec">--font</span><span class="truncate font-semibold" data-sc-bind="tok-font">SF Pro</span></li>
-            <li class="soft flex items-center justify-between gap-2 !py-2.5"><span class="sec">--card-pad</span><span class="font-semibold tnum" data-sc-bind="tok-pad">1.25rem</span></li>
+            <li class="soft min-w-0 flex items-center justify-between gap-2 !py-2.5"><span class="sec shrink-0">--accent</span><span class="min-w-0 inline-flex items-center gap-1.5 font-semibold"><i class="h-3 w-3 shrink-0 rounded-full border border-sep" style="background:var(--accent)" aria-hidden="true"></i><span class="truncate" data-sc-bind="tok-accent">#a3e635</span></span></li>
+            <li class="soft min-w-0 flex items-center justify-between gap-2 !py-2.5"><span class="sec shrink-0">--surface</span><span class="min-w-0 inline-flex items-center gap-1.5 font-semibold"><i class="h-3 w-3 shrink-0 rounded-full border border-sep" style="background:var(--surface)" aria-hidden="true"></i><span class="truncate" data-sc-bind="tok-surface">#1c1c1e</span></span></li>
+            <li class="soft min-w-0 flex items-center justify-between gap-2 !py-2.5"><span class="sec shrink-0">--font</span><span class="min-w-0 truncate font-semibold" data-sc-bind="tok-font">SF Pro</span></li>
+            <li class="soft min-w-0 flex items-center justify-between gap-2 !py-2.5"><span class="sec shrink-0">--card-pad</span><span class="min-w-0 truncate font-semibold tnum" data-sc-bind="tok-pad">20px</span></li>
           </ul>
           <button class="btn btn-primary w-full !rounded-2xl" type="button" data-sc-act="copy-tokens" title="Copy current CSS design tokens to clipboard"><svg class="ic sm" aria-hidden="true"><use href="#i-copy"/></svg><span data-sc-bind="tok-copy-lbl">Copy CSS Tokens</span></button>
         </article>
@@ -4315,13 +4315,13 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-sep px-5 py-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="about-copy-ai" class="btn btn-primary !min-h-[2.25rem] px-3.5 text-footnote" type="button"><svg class="ic sm" aria-hidden="true"><use href="#i-spark"/></svg><span>Copy AI Prompt</span></button>
-        <a class="btn btn-secondary !min-h-[2.25rem] px-3 text-footnote" href="./registry.json" target="_blank" rel="noopener">registry.json</a>
-        <a class="btn btn-secondary !min-h-[2.25rem] px-3 text-footnote" href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-sep px-4 py-2.5 sm:px-5 sm:py-3">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="about-copy-ai" class="btn btn-primary !min-h-[2rem] sm:!min-h-[2.25rem] px-3 sm:px-3.5 text-footnote" type="button"><svg class="ic sm" aria-hidden="true"><use href="#i-spark"/></svg><span>Copy AI Prompt</span></button>
+        <a class="btn btn-secondary !min-h-[2rem] sm:!min-h-[2.25rem] px-2.5 sm:px-3 text-footnote" href="./registry.json" target="_blank" rel="noopener">registry.json</a>
+        <a class="btn btn-secondary !min-h-[2rem] sm:!min-h-[2.25rem] px-2.5 sm:px-3 text-footnote" href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
       </div>
-      <a class="btn btn-secondary !min-h-[2.25rem] px-3 text-footnote" href="https://github.com/ericsn-ui/uiz-bento" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+      <a class="btn btn-secondary !min-h-[2rem] sm:!min-h-[2.25rem] px-2.5 sm:px-3 text-footnote" href="https://github.com/ericsn-ui/uiz-bento" target="_blank" rel="noopener noreferrer">GitHub<span class="hidden sm:inline"> Source</span></a>
     </div>
   </dialog>
 
@@ -4356,8 +4356,8 @@
     <div role="group" aria-label="GitHub repository">
       <a id="dock-github-star" class="dock-star" href="https://github.com/ericsn-ui/uiz-bento" target="_blank" rel="noopener noreferrer" title="Star UIzBENTO on GitHub" aria-label="Star UIzBENTO on GitHub">
         <svg class="ic sm solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.95c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        <svg class="ic sm" style="color:var(--accent-text)" aria-hidden="true"><use href="#i-star"/></svg>
-        <span id="gh-star-count" class="tnum text-footnote">Star</span>
+        <svg class="hidden md:inline-block ic sm" style="color:var(--accent-text)" aria-hidden="true"><use href="#i-star"/></svg>
+        <span id="gh-star-count" class="hidden md:inline tnum text-footnote">Star</span>
       </a>
     </div>
   </div>
@@ -5980,11 +5980,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const THEME_N = { lime: 'Olive', blue: 'Cobalt', indigo: 'Indigo', ember: 'Ember', rose: 'Rose', mono: 'Mono' };
     const FONT_N = { system: 'SF Pro', editorial: 'Newsreader', geometric: 'Bricolage', humanist: 'Lora', swiss: 'Syne' };
     const accKey = root.dataset.accent || 'lime', fontKey = root.dataset.font || 'system';
+    const sampleCard = loop.querySelector('[data-sc="tokens"]') || loop.querySelector('.card');
+    const padPx = sampleCard ? parseFloat(getComputedStyle(sampleCard).paddingLeft) : NaN;
+    const padStr = Number.isFinite(padPx) && padPx > 0 ? `${Math.round(padPx)}px` : (cs.getPropertyValue('--card-pad').trim() || '20px');
     sct('tok-theme', THEME_N[accKey] || accKey);
     sct('tok-accent', cs.getPropertyValue('--accent').trim() || '#a3e635');
     sct('tok-surface', cs.getPropertyValue('--surface').trim() || '#1c1c1e');
     sct('tok-font', FONT_N[fontKey] || fontKey);
-    sct('tok-pad', cs.getPropertyValue('--card-pad').trim() || '1.25rem');
+    sct('tok-pad', padStr);
   };
   const renderScPlan = () => {
     const yr = SC.bill === 'yr';

@@ -170,7 +170,6 @@
   .card-copy-btn:hover { border-color:var(--accent); box-shadow:0 6px 20px color-mix(in srgb, var(--accent) 26%, transparent); transform:translate3d(0,0,0) scale(1.06); }
   .card-copy-btn:active { transform:translate3d(0,0,0) scale(.94); }
   .card-copy-btn.is-copied { padding:0 .65rem; background:var(--accent); color:var(--on-accent); border-color:transparent; box-shadow:0 6px 20px color-mix(in srgb, var(--accent) 36%, transparent); }
-  @media (hover: none) { .card-copy-btn { opacity:.85; pointer-events:auto; transform:none; } }
   .sec { color:var(--secondary); }
   .tile { background:var(--tile); border-radius:var(--r-inner); padding:var(--inner-pad); }
   .pill { display:inline-flex; align-items:center; gap:.25rem; border-radius:999px; background:var(--fill); padding:.125rem .625rem; font-size:.8125rem; line-height:1.375rem; font-weight:600; white-space:nowrap; }
@@ -546,11 +545,12 @@
     border:1px solid transparent; border-radius:999px; background:transparent; color:var(--label); font:inherit; font-size:.875rem; font-weight:600; cursor:pointer; white-space:nowrap; text-decoration:none; }
   .studio-dock button.dock-ic { padding:0; width:2.5rem; }
   @media (max-width: 767.98px) {
-    .studio-dock { gap:.2rem; padding:.3rem; }
-    .studio-dock [role="group"] { gap:.15rem; }
-    .studio-dock [role="separator"] { height:1.25rem; margin:0 .05rem; }
-    .studio-dock :is(button, a.dock-star) { min-inline-size:2.25rem; min-block-size:2.375rem; padding:0 .625rem; font-size:.8125rem; gap:.35rem; }
-    .studio-dock button.dock-ic { width:2.375rem; padding:0; }
+    .studio-dock { gap:.15rem; padding:.25rem; }
+    .studio-dock [role="group"] { gap:.125rem; }
+    .studio-dock [role="separator"] { height:1.125rem; margin:0 .05rem; }
+    .studio-dock :is(button, a.dock-star) { min-inline-size:2.125rem; min-block-size:2.25rem; padding:0 .5rem; font-size:.75rem; gap:.3rem; }
+    .studio-dock button.dock-ic,
+    .studio-dock a.dock-star { width:2.25rem; padding:0; }
   }
   @media (pointer: coarse) and (min-width: 768px) { .studio-dock :is(button, a.dock-star) { min-inline-size:2.75rem; min-block-size:2.75rem; } .studio-dock button.dock-ic { width:2.75rem; } }
   @media (hover: hover) { .studio-dock :is(button, a.dock-star):hover { background:var(--fill); } }
@@ -685,17 +685,36 @@
   .uiz-top-btn:focus-visible { outline:2px solid var(--accent-text); outline-offset:2px; }
   @media (pointer: coarse) { .uiz-top-btn { min-block-size:2.5rem; } }
 
-  /* Filtered Category Grid (zero DOM reparenting) */
+  /* Filtered Category Grid (zero DOM reparenting; preserves multi-col card spans) */
   .unit.is-filtered > :is(.bento, .widgets, .seo-bento, .showcase-bento, .gta-bento) {
-    display:grid !important;
-    grid-template-columns:repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr)) !important;
-    grid-auto-rows:minmax(14rem, auto) !important;
-    grid-auto-flow:dense;
-    gap:var(--gap);
+    grid-auto-rows:auto !important;
+    grid-auto-flow:dense !important;
+    align-items:stretch;
   }
   .unit.is-filtered :is(.sc-stack, .gta-col) { display:contents !important; }
+  .unit.is-filtered .gta-split:not(:has(.card:not([hidden]))) { display:none !important; }
   .unit.is-filtered > :is(.bento, .widgets, .seo-bento, .showcase-bento, .gta-bento):not(:has(.card:not([hidden]))) { display:none !important; }
-  .unit.is-filtered .card { grid-area:auto !important; grid-column:auto !important; grid-row:auto !important; min-height:0; }
+  .unit.is-filtered > :is(.bento, .widgets, .seo-bento):not(:has(> .card:not([hidden]) ~ .card:not([hidden]))) > .card:not([hidden]) { grid-column:1 / -1 !important; }
+  .unit.is-filtered .card { grid-row:auto !important; min-height:0; }
+  @media (min-width:640px) and (max-width:1099.98px) {
+    .unit.is-filtered .showcase-bento :is(.sc-12,.sc-9,.sc-8,.sc-7,.sc-6).sc-stack > .card { grid-column:span 6; }
+    .unit.is-filtered .showcase-bento :is(.sc-5,.sc-4,.sc-3,.sc-2).sc-stack > .card { grid-column:span 3; }
+  }
+  @media (min-width:1100px) {
+    .unit.is-filtered .bento > .card,
+    .unit.is-filtered .seo-bento > .card { grid-area:auto !important; grid-column:span 4 !important; grid-row:auto !important; }
+    .unit.is-filtered .bento > [data-w="2"] { grid-column:span 2 !important; }
+    .unit.is-filtered .bento > [data-w="8"] { grid-column:span 8 !important; }
+    .unit.is-filtered .showcase-bento .sc-2.sc-stack > .card { grid-column:span 2; }
+    .unit.is-filtered .showcase-bento .sc-3.sc-stack > .card { grid-column:span 3; }
+    .unit.is-filtered .showcase-bento .sc-4.sc-stack > .card { grid-column:span 4; }
+    .unit.is-filtered .showcase-bento .sc-5.sc-stack > .card { grid-column:span 5; }
+    .unit.is-filtered .showcase-bento .sc-6.sc-stack > .card { grid-column:span 6; }
+    .unit.is-filtered .showcase-bento .sc-7.sc-stack > .card { grid-column:span 7; }
+    .unit.is-filtered .showcase-bento .sc-8.sc-stack > .card { grid-column:span 8; }
+    .unit.is-filtered .showcase-bento .sc-9.sc-stack > .card { grid-column:span 9; }
+    .unit.is-filtered .showcase-bento .sc-12.sc-stack > .card { grid-column:span 12; }
+  }
 
   /* Case Study / Engineering Specs Modal */
   .about-dialog { width:min(46rem, calc(100vw - 1.5rem)); max-height:min(84dvh, 46rem); }
